@@ -1,0 +1,14 @@
+jax
+jaxlib
+numpyro
+optax
+arviz
+matplotlib
+numpy
+scipy
+pandas
+pyyaml
+jsonschema
+jupyterlab
+ipykernel
+pytest

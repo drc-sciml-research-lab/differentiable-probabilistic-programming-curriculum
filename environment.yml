@@ -1,0 +1,31 @@
+name: diffprobprog
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - jupyterlab
+  - ipykernel
+  - pyyaml
+  - jsonschema
+  - pytest
+  - pip:
+      - jax
+      - jaxlib
+      - numpyro
+      - optax
+      - arviz
+      - equinox
+      - diffrax
+      - blackjax
+      - distrax
+      - jaxtyping
+      - chex
+      - mkdocs
+      - mkdocs-material
+      - ruff
+      - nbstripout

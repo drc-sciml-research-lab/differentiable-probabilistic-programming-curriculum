@@ -1,0 +1,18 @@
+id: R02
+title: Bayesian model criticism
+criteria:
+  - name: prior_predictive_reasoning
+    weight: 0.20
+    description: Priors are checked against plausible data-generating behaviour.
+  - name: posterior_diagnostics
+    weight: 0.25
+    description: Sampling diagnostics or VI diagnostics are interpreted correctly.
+  - name: posterior_predictive_checking
+    weight: 0.25
+    description: Posterior predictive behaviour is compared against observed structure.
+  - name: model_comparison
+    weight: 0.15
+    description: Alternative models are compared on assumptions and predictive behaviour.
+  - name: written_critique
+    weight: 0.15
+    description: Limitations, misspecification, and uncertainty are communicated clearly.

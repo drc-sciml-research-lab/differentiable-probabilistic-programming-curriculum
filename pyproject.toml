@@ -1,0 +1,40 @@
+[project]
+name = "diffprobprog-curriculum"
+version = "0.1.0"
+description = "Curriculum spine for differentiable and probabilistic programming with JAX and NumPyro."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Davian Chin" }]
+license = { text = "MIT" }
+dependencies = [
+    "jax",
+    "jaxlib",
+    "numpyro",
+    "optax",
+    "arviz",
+    "matplotlib",
+    "numpy",
+    "scipy",
+    "pandas",
+    "pyyaml",
+    "jsonschema",
+    "jupyterlab",
+    "ipykernel",
+    "pytest",
+]
+
+[project.optional-dependencies]
+scientific = ["equinox", "diffrax", "jaxtyping", "chex", "blackjax", "distrax"]
+docs = ["mkdocs", "mkdocs-material"]
+dev = ["ruff", "mypy", "pre-commit", "nbstripout"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

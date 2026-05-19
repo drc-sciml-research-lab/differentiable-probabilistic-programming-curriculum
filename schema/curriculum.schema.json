@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/diffprobprog-curriculum.schema.json",
+  "title": "Differentiable and Probabilistic Programming Curriculum Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "curriculum",
+    "parts",
+    "modules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "curriculum": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "subtitle",
+        "default_duration_weeks",
+        "audience",
+        "primary_frameworks"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "maintainer": {
+          "type": "string"
+        },
+        "default_duration_weeks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "primary_frameworks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "secondary_frameworks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pedagogy": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/module"
+      }
+    },
+    "capstone_tracks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capstone_track"
+      }
+    },
+    "rubrics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rubric_ref"
+      }
+    }
+  },
+  "$defs": {
+    "part": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^P\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "required": [
+        "id",
+        "slug",
+        "part_id",
+        "title",
+        "level",
+        "duration_weeks",
+        "summary",
+        "learning_outcomes",
+        "theory_topics",
+        "practical_topics",
+        "frameworks",
+        "prerequisites",
+        "labs",
+        "notebooks",
+        "assessment"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^M\\d{2}$"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "part_id": {
+          "type": "string",
+          "pattern": "^P\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "foundations",
+            "core",
+            "intermediate",
+            "advanced",
+            "capstone"
+          ]
+        },
+        "duration_weeks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 20
+        },
+        "learning_outcomes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 10
+          },
+          "minItems": 2
+        },
+        "theory_topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "practical_topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "frameworks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^M\\d{2}$"
+          }
+        },
+        "labs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/file_ref"
+          },
+          "minItems": 1
+        },
+        "notebooks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^notebooks/.+\\.ipynb$"
+          },
+          "minItems": 1
+        },
+        "assessment": {
+          "$ref": "#/$defs/assessment"
+        }
+      }
+    },
+    "file_ref": {
+      "type": "object",
+      "required": [
+        "title",
+        "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "path": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "required": [
+        "type",
+        "deliverable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "deliverable": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "capstone_track": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "recommended_modules"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^C\\d{2}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "recommended_modules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^M\\d{2}$"
+          }
+        }
+      }
+    },
+    "rubric_ref": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^R\\d{2}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
