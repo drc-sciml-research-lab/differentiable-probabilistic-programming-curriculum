@@ -1,0 +1,32 @@
+module_id: M4
+rubric_id: M4-default-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.8
+required_reviews:
+- self_audit
+required_sections:
+- problem_statement_and_hypotheses
+- stability_and_convergence_audit
+- diffrax_adjoint_comparison
+- steady_state_implicit_adjoint
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material numerical-analysis gaps.
+  '2': Correct core solver benchmark with minor omissions.
+  '3': Rigorous, float64-verified, and clearly analyzed.
+criteria:
+- id: stability_theory
+  weight: 0.3
+  description: Accurately characterizes A-/L-stability and Prothero-Robinson explicit blowup.
+- id: convergence_verification
+  weight: 0.25
+  description: Verifies empirical orders of Euler (~1), Heun (~2), and Kvaerno3 (~3) in float64.
+- id: adjoint_comparison
+  weight: 0.3
+  description: Benchmarks RecursiveCheckpointAdjoint, BacksolveAdjoint, and ImplicitAdjoint against exact analytic derivatives.
+- id: reproducibility_and_clarity
+  weight: 0.15
+  description: Clean plots, tolerances logged, and limitations documented.

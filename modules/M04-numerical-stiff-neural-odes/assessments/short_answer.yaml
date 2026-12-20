@@ -1,0 +1,57 @@
+module_id: M4
+status: active
+min_rubric_score: 0.8
+items:
+- id: M4-SA-001
+  kind: derivation_proof
+  status: active
+  objective_ref: M4-LO1
+  prompt: |
+    Derive the stability function R(z) for explicit Euler and implicit (backward) Euler on
+    y' = lam * y, prove why explicit Euler requires dt <= 2 / lam for real negative lam,
+    and explain why backward Euler is both A-stable and L-stable.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Explicit R(z) = 1 + z => |1 - lam*dt| <= 1 => dt <= 2/lam.
+  - Implicit R(z) = 1/(1 - z) => |R(z)| <= 1 for Re(z) <= 0 and R(z) -> 0 as Re(z) -> -inf.
+- id: M4-SA-002
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M4-LO3
+  prompt: |
+    A Neural ODE repository trains a stiff reaction network (lambda = 500) using
+    `BacksolveAdjoint()` and reports exploding loss gradients despite clean forward curves.
+    Diagnose the mathematical mechanism and name the exact Diffrax replacement.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Identifies backward integration reversing stable e^(-lam t) into unstable e^(+lam(t1 - t)).
+  - Replaces with RecursiveCheckpointAdjoint() (exact discrete O(log N) checkpointed adjoint).
+- id: M4-SA-003
+  kind: derivation_and_modeling
+  status: active
+  objective_ref: M4-LO2
+  prompt: |
+    Explain how measuring global error slope in log2(err) vs log2(dt) distinguishes Euler,
+    Heun, and Kvaerno3, and why float32 fails this check prematurely.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Global error C * dt^p gives slope p (1, 2, 3).
+  - float32 round-off flattens cubic errors near ~1e-6.
+- id: M4-SA-004
+  kind: evaluation
+  status: active
+  objective_ref: M4-LO5
+  prompt: |
+    Contrast when to select RecursiveCheckpointAdjoint vs ImplicitAdjoint vs BacksolveAdjoint
+    across memory budget, stiffness, and steady-state problems.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - RecursiveCheckpointAdjoint for general/stiff trajectories; ImplicitAdjoint for steady-state roots; BacksolveAdjoint only for non-stiff/reversible systems with tight memory.

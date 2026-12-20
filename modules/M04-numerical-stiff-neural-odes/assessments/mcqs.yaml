@@ -1,0 +1,275 @@
+module_id: M4
+schema_ref: ../../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M4-MCQ-001
+  status: active
+  objective_ref: M4-LO1
+  bloom_level: apply
+  difficulty: foundational
+  stem: 'For the stiff equation $y'' = -\lambda(y - \cos t) - \sin t$ with $\lambda = 100$, what is the maximum step size $\Delta t$ for which explicit Euler remains stable?'
+  options:
+    A:
+      text: '$\Delta t \le 2/\lambda = 0.02$; at $\Delta t = 0.05$, $|1 - \lambda\Delta t| = 4 > 1$ causes exponential blowup.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Explicit Euler stability demands $|1 + z| \le 1$ on $z = -\lambda \Delta t$.'
+    B:
+      text: '$\Delta t \le 1.0$, independent of $\lambda$.'
+      correct: false
+      misconception_id: M4-MISC-01
+      feedback: 'Explicit methods have bounded stability regions shrinking inversely with stiffness $\lambda$.'
+    C:
+      text: '$\Delta t \le 2\lambda = 200$.'
+      correct: false
+      misconception_id: M4-MISC-02
+      feedback: 'This inverts the stability bound $2 / \lambda$.'
+    D:
+      text: 'Explicit Euler is unconditionally A-stable for all $\Delta t > 0$.'
+      correct: false
+      misconception_id: M4-MISC-03
+      feedback: 'No explicit Runge–Kutta method is A-stable.'
+- id: M4-MCQ-002
+  status: active
+  objective_ref: M4-LO1
+  bloom_level: understand
+  difficulty: intermediate
+  stem: 'How does **L-stability** strengthen **A-stability** for stiff ODE solvers such as `diffrax.Kvaerno3`?'
+  options:
+    A:
+      text: 'In addition to $|R(z)| \le 1$ for $\operatorname{Re}(z) \le 0$, L-stability requires $\lim_{\operatorname{Re}(z) \to -\infty} R(z) = 0$ so fast stiff modes damp immediately instead of ringing.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Crank–Nicolson (trapezoidal) is A-stable with $R(-\infty) = -1$ (oscillates), whereas `Kvaerno3` is L-stable.'
+    B:
+      text: 'L-stability means explicit Euler works for $\lambda = 10^6$.'
+      correct: false
+      misconception_id: M4-MISC-04
+      feedback: 'No explicit method is A- or L-stable.'
+    C:
+      text: 'L-stability eliminates the need for nonlinear Newton solves in implicit stages.'
+      correct: false
+      misconception_id: M4-MISC-05
+      feedback: 'Implicit ESDIRK stages still solve nonlinear equations via `optimistix`.'
+    D:
+      text: 'L-stability guarantees $R(z) = 1$ for all $z$.'
+      correct: false
+      misconception_id: M4-MISC-06
+      feedback: '$R(-\infty)$ must approach $0$, not $1$.'
+- id: M4-MCQ-003
+  status: active
+  objective_ref: M4-LO2
+  bloom_level: apply
+  difficulty: foundational
+  stem: 'If you halve the constant step size $\Delta t \to \Delta t / 2$ on a smooth IVP, by approximately what factor does the global error drop for `Euler`, `Heun`, and `Kvaerno3` respectively?'
+  options:
+    A:
+      text: '$2\times$ (`Euler`, order 1), $4\times$ (`Heun`, order 2), and $8\times$ (`Kvaerno3`, order 3).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Global error scales as $\Delta t^p$, yielding log-log slopes $1, 2, 3$.'
+    B:
+      text: '$2\times$ for all three solvers.'
+      correct: false
+      misconception_id: M4-MISC-07
+      feedback: 'Higher-order methods converge quadratically and cubically.'
+    C:
+      text: '$1\times, 2\times, 3\times$ (linearly with order).'
+      correct: false
+      misconception_id: M4-MISC-08
+      feedback: 'Error scales as $2^p$, not $p$.'
+    D:
+      text: '$8\times$ for `Euler` and $2\times$ for `Kvaerno3`.'
+      correct: false
+      misconception_id: M4-MISC-09
+      feedback: 'The ordering is reversed.'
+- id: M4-MCQ-004
+  status: active
+  objective_ref: M4-LO3
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'Why does `BacksolveAdjoint()` (optimize-then-discretize) suffer gradient bias or instability on stiff ODEs whereas `RecursiveCheckpointAdjoint()` remains exact?'
+  options:
+    A:
+      text: '`BacksolveAdjoint` integrates the forward stiff mode $e^{-\lambda t}$ backward in time (where it grows like $e^{+\lambda(t_1 - t)}$), whereas `RecursiveCheckpointAdjoint` differentiates the discrete forward solve exactly with $O(\log N)$ checkpointing.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Discretize-then-optimize avoids the reverse-time instability identified by Gholami et al. (2019) and Kim et al. (2021).'
+    B:
+      text: 'Because `RecursiveCheckpointAdjoint` skips all Jacobian evaluations.'
+      correct: false
+      misconception_id: M4-MISC-10
+      feedback: 'It computes exact reverse-mode VJPs through the checkpointed discrete steps.'
+    C:
+      text: 'Because `BacksolveAdjoint` works only for order-1 `Euler`.'
+      correct: false
+      misconception_id: M4-MISC-11
+      feedback: 'It works with arbitrary solvers, yet still integrates the unstable continuous backward ODE.'
+    D:
+      text: 'Because Diffrax disables `float64` in `BacksolveAdjoint`.'
+      correct: false
+      misconception_id: M4-MISC-12
+      feedback: 'Both adjoints respect `float64`; the flaw is mathematical/numerical instability of the reversed stiff trajectory.'
+- id: M4-MCQ-005
+  status: active
+  objective_ref: M4-LO3
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'Which Diffrax adjoint is specifically designed for steady-state equilibrium problems solved with `t1 = jnp.inf` and `diffrax.Event(diffrax.steady_state_event())`?'
+  options:
+    A:
+      text: '`diffrax.ImplicitAdjoint()`, which differentiates the equilibrium condition $f(y^*, \theta) = 0$ via the Implicit Function Theorem.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. It connects `M2` implicit differentiation directly to `Diffrax` equilibrium solves.'
+    B:
+      text: '`diffrax.BacksolveAdjoint()`, integrating backward from $+\infty$.'
+      correct: false
+      misconception_id: M4-MISC-13
+      feedback: 'Backward integration from $\infty$ is ill-posed and cannot differentiate equilibrium roots cleanly.'
+    C:
+      text: '`diffrax.Euler()` with `dt0 = 1000`.'
+      correct: false
+      misconception_id: M4-MISC-14
+      feedback: '`Euler` is a solver, not an adjoint method.'
+    D:
+      text: 'Forward finite differences with `h = 1e-1`.'
+      correct: false
+      misconception_id: M4-MISC-15
+      feedback: 'Coarse finite differences produce large truncation bias.'
+- id: M4-MCQ-006
+  status: active
+  objective_ref: M4-LO4
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'Why does `dpp_core.stiff_odes` enforce `float64` for convergence-order slope verification?'
+  options:
+    A:
+      text: 'Because `float32` round-off hits a noise floor near `1e-6`, flattening the log-log convergence slope of 3rd-order `Kvaerno3` prematurely.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. `ADR-0003` mandates `float64` for solver convergence verification.'
+    B:
+      text: 'Because `Kvaerno3` refuses to execute on `float32` arrays.'
+      correct: false
+      misconception_id: M4-MISC-16
+      feedback: 'It runs on `float32`, but round-off masks true cubic order at small `dt`.'
+    C:
+      text: 'Because `Euler` becomes order 3 in `float64`.'
+      correct: false
+      misconception_id: M4-MISC-17
+      feedback: 'Precision affects the round-off floor, never the theoretical order of `Euler` (1).'
+    D:
+      text: 'Because `jnp.cos` is undefined in `float32`.'
+      correct: false
+      misconception_id: M4-MISC-18
+      feedback: '`jnp.cos` works in both dtypes.'
+- id: M4-MCQ-007
+  status: active
+  objective_ref: M4-LO4
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'In the Prothero–Robinson test ODE, what makes the benchmark especially diagnostic compared to homogeneous decay $y'' = -\lambda y$?'
+  options:
+    A:
+      text: 'Its exact solution $y(t) = \cos t$ varies smoothly on an $O(1)$ timescale while stiff transients decay at rate $\lambda \gg 1$, exposing order reduction and explicit instability directly.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Stiff systems in SciML pair slow manifold dynamics with fast relaxing modes.'
+    B:
+      text: 'It has no analytic solution.'
+      correct: false
+      misconception_id: M4-MISC-19
+      feedback: 'Its exact solution is $y(t) = \cos t$ for every $\lambda$.'
+    C:
+      text: 'Its solution grows exponentially to $+\infty$ for all solvers.'
+      correct: false
+      misconception_id: M4-MISC-20
+      feedback: 'The true solution stays bounded in $[-1, 1]$.'
+    D:
+      text: 'It is non-stiff when $\lambda = 1000$.'
+      correct: false
+      misconception_id: M4-MISC-21
+      feedback: 'Larger $\lambda$ makes the equation proportionally *more* stiff.'
+- id: M4-MCQ-008
+  status: active
+  objective_ref: M4-LO5
+  bloom_level: evaluate
+  difficulty: intermediate
+  stem: 'Which memory-vs-accuracy trade-off holds for `RecursiveCheckpointAdjoint` compared to `DirectAdjoint` on long ODE integrations of $N$ steps?'
+  options:
+    A:
+      text: '`RecursiveCheckpointAdjoint` stores $O(\log N)$ checkpoints (recomputing segments during backprop) with exact discrete gradients, whereas `DirectAdjoint` stores all $O(N)$ steps.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. That is why Diffrax uses `RecursiveCheckpointAdjoint` as its safe, memory-efficient default.'
+    B:
+      text: '`RecursiveCheckpointAdjoint` drops gradient accuracy to order 0.'
+      correct: false
+      misconception_id: M4-MISC-22
+      feedback: 'Recomputation yields exact discrete gradients identical to `DirectAdjoint`.'
+    C:
+      text: '`DirectAdjoint` supports `lax.while_loop` adaptive stepping natively.'
+      correct: false
+      misconception_id: M4-MISC-23
+      feedback: 'Diffrax disables reverse-mode `DirectAdjoint` through `while_loop`; `RecursiveCheckpointAdjoint` solves that cleanly.'
+    D:
+      text: 'Both use $O(N^2)$ memory.'
+      correct: false
+      misconception_id: M4-MISC-24
+      feedback: 'Checkpoint memory is $O(\log N)$, not $O(N^2)$.'
+- id: M4-MCQ-009
+  status: active
+  objective_ref: M4-LO3
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'In `compare_diffrax_adjoints`, what is the exact closed-form solution of $y_1'' = -\theta y_1$, $y_2'' = -\lambda(y_2 - y_1)$ with $y(0) = (1, 0)$?'
+  options:
+    A:
+      text: '$y_2(t) = \frac{\lambda}{\lambda - \theta}(e^{-\theta t} - e^{-\lambda t})$ (for $\lambda \ne \theta$).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Differentiating this expression yields an exact analytic benchmark for stiff adjoint gradients.'
+    B:
+      text: '$y_2(t) = e^{-(\lambda + \theta)t}$.'
+      correct: false
+      misconception_id: M4-MISC-25
+      feedback: 'That violates $y_2(0) = 0$.'
+    C:
+      text: '$y_2(t) = \theta t$.'
+      correct: false
+      misconception_id: M4-MISC-26
+      feedback: 'Linear growth contradicts dissipative decay.'
+    D:
+      text: '$y_2(t) = 0$ identically.'
+      correct: false
+      misconception_id: M4-MISC-27
+      feedback: 'The forcing $\lambda y_1$ drives $y_2$ positive immediately for $t > 0$.'
+- id: M4-MCQ-010
+  status: active
+  objective_ref: M4-LO5
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'When solving a stiff Neural ODE with `Diffrax`, why is `PIDController(rtol=1e-7, atol=1e-9)` paired with `Kvaerno3` strongly recommended over fixed-step `Euler`?'
+  options:
+    A:
+      text: 'Adaptive step control shrinks `dt` during rapid initial transients and expands safely on the slow manifold while L-stability suppresses stiff modes.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Combining L-stable ESDIRK solvers with adaptive PID control and `RecursiveCheckpointAdjoint` gives both robustness and speed.'
+    B:
+      text: 'Because `PIDController` eliminates the need for `t0` and `t1`.'
+      correct: false
+      misconception_id: M4-MISC-28
+      feedback: 'Integration bounds are always required.'
+    C:
+      text: 'Because `Kvaerno3` cannot ever diverge even with `atol = 1e6`.'
+      correct: false
+      misconception_id: M4-MISC-29
+      feedback: 'Excessively loose tolerances still destroy accuracy.'
+    D:
+      text: 'Because fixed-step `Euler` is strictly faster and more accurate for $\lambda = 10^4$.'
+      correct: false
+      misconception_id: M4-MISC-30
+      feedback: 'Fixed-step `Euler` requires $\Delta t \le 2 \times 10^{-4}$ (5000× more steps) just to stay stable!'

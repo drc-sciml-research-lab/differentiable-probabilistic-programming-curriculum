@@ -14,6 +14,7 @@ on:
       - "tests/test_m01_assessments.py"
       - "tests/test_m02_assessments.py"
       - "tests/test_m03_assessments.py"
+      - "tests/test_m04_assessments.py"
       - "tests/test_m05_assessments.py"
       - "tests/test_m09_assessments.py"
       - "tests/test_m10_assessments.py"
@@ -33,6 +34,7 @@ on:
       - "tests/test_m01_assessments.py"
       - "tests/test_m02_assessments.py"
       - "tests/test_m03_assessments.py"
+      - "tests/test_m04_assessments.py"
       - "tests/test_m05_assessments.py"
       - "tests/test_m09_assessments.py"
       - "tests/test_m10_assessments.py"
@@ -85,6 +87,8 @@ jobs:
             modules/M02-jax-autodiff/tests/test_m02.py \
             tests/test_m03_assessments.py \
             modules/M03-functional-analysis-besov/tests/test_m03.py \
+            tests/test_m04_assessments.py \
+            modules/M04-numerical-stiff-neural-odes/tests/test_m04.py \
             tests/test_m05_assessments.py \
             modules/M05-stochastic-levy-lfsm/tests/test_m05.py \
             tests/test_m09_assessments.py \

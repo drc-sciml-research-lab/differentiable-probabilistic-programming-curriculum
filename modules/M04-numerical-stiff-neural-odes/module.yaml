@@ -1,0 +1,76 @@
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M4
+slug: numerical-stiff-neural-odes
+title: Numerical Analysis, Stiff Solvers & Differentiable ODEs
+depth: 2
+tier: foundations
+status: active
+hours:
+  min: 20
+  max: 24
+tracks:
+- full_research
+- sciml_modeling
+prerequisites:
+  hard:
+  - M2
+  soft:
+  - id: M3
+    relation: corequisite
+    rationale: Operator spectrum and semigroup stability inform stiff solver A-/L-stability intuition
+track_prereq_overrides: {}
+deliverable:
+  kind: benchmark_lab
+  artifact: Diffrax stiff-ODE lab comparing BacksolveAdjoint, RecursiveCheckpointAdjoint, and ImplicitAdjoint on bias, stability, and peak memory
+  stack:
+  - jax
+  - equinox
+  - diffrax
+mastery_gate:
+  mcq_min_score: 0.85
+  short_answer_rubric_min: 0.8
+  automated_tests:
+  - convergence_order_verification
+  - adjoint_gradient_bias_bound
+  - stiff_stability_regime
+pedagogy:
+  mode: productive_failure_and_consolidation
+  entry_bypass: "Step 0 accordion in workbooks/stiff_neural_odes_lab.py collapses A-/L-stability and adjoint math."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M4-LO1
+  verb: Characterize
+  statement: Characterize A-stability, L-stability, and the explicit Euler stability limit dt <= 2 / lambda on stiff ODEs.
+- id: M4-LO2
+  verb: Verify
+  statement: Verify empirical global convergence orders of Euler (~1), Heun (~2), and Kvaerno3 (~3) via log-log slope regression in float64.
+- id: M4-LO3
+  verb: Contrast
+  statement: Contrast BacksolveAdjoint (optimize-then-discretize) vs. RecursiveCheckpointAdjoint (discretize-then-optimize) and ImplicitAdjoint on stiff ODE gradient bias.
+- id: M4-LO4
+  verb: Implement
+  statement: Implement Prothero-Robinson stiff benchmarks and steady-state equilibrium differentiation using Diffrax 0.7 Kvaerno3 and ImplicitAdjoint.
+- id: M4-LO5
+  verb: Audit
+  statement: Audit solver tolerances, memory-vs-accuracy trade-offs, and reverse-time stiffness instabilities honestly.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (jax.random.key), deterministic fixtures, recorded hardware/XLA metadata
+  max_notebook_runtime_seconds: 120
+  max_test_suite_seconds: 90
+  target_hardware: cpu
+  memory_limit_mb: 4096
+artifacts:
+  notes: notes/
+  workbooks: workbooks/stiff_neural_odes_lab.py
+  simulations: simulations/stiff_adjoint_benchmark.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  calibrated_exemplars: assessments/rubrics/calibrated_exemplars.md
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m04.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md
