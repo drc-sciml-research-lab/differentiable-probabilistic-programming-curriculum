@@ -1,0 +1,78 @@
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M10
+slug: statistical-physics-criticality
+title: Statistical Physics, Criticality & Neural Dynamics
+depth: 6
+tier: applied_and_inverse
+status: active
+hours:
+  min: 24
+  max: 28
+tracks:
+- full_research
+- regularity_diagnostics
+prerequisites:
+  hard:
+  - M8
+  - M9
+  soft: []
+track_prereq_overrides:
+  regularity_diagnostics:
+    waived_hard:
+    - M8
+    replaced_by_artifact: dpp_core.simulators.phantom_brain_wrapper
+deliverable:
+  kind: mini_research_project
+  artifact: Criticality-tunable phantom-brain simulator parameterised by (sigma, beta, alpha) with CSN power-law and Besov/FLOM mimicry audit
+  stack:
+  - jax
+  - equinox
+  - diffrax
+mastery_gate:
+  mcq_min_score: 0.85
+  rubric_min_score: 0.8
+  automated_tests:
+  - branching_critical_point_sanity
+  - csn_null_rejection_test
+  - subsampling_bias_reproduction
+pedagogy:
+  mode: cure_mini_project_and_pf
+  entry_bypass: "Step 0 accordion in workbooks/criticality_phantom_brain_lab.py collapses Wilting-Priesemann MR derivation."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M10-LO1
+  verb: Construct
+  statement: Construct a criticality-tunable (sigma, beta, alpha) Poisson branching phantom-brain simulator with optional non-Markovian trace and binomial subsampling.
+- id: M10-LO2
+  verb: Evaluate
+  statement: Evaluate putative power-law avalanche distributions using Clauset-Shalizi-Newman (CSN) MLE, KS fit, and Vuong log-likelihood ratio tests against exponential and lognormal nulls.
+- id: M10-LO3
+  verb: Reproduce
+  statement: Reproduce severe downward bias in naive lag-1 branching ratio estimates under binomial electrode subsampling (p_obs << 1).
+- id: M10-LO4
+  verb: Implement
+  statement: Implement the Wilting-Priesemann (2018) multistep regression (MR) estimator skipping k=0 to recover true sigma invariantly under subsampling.
+- id: M10-LO5
+  verb: Falsify
+  statement: Falsify power-law and criticality mimicry driven by i.i.d. alpha-stable bursts or unmodeled subsampling via the unified M9+M10 mimicry audit.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (jax.random.key), deterministic fixtures, recorded hardware/XLA metadata
+  max_notebook_runtime_seconds: 120
+  max_test_suite_seconds: 90
+  target_hardware: cpu
+  memory_limit_mb: 4096
+artifacts:
+  notes: notes/
+  workbooks: workbooks/criticality_phantom_brain_lab.py
+  simulations: simulations/criticality_mimicry_benchmark.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  calibrated_exemplars: assessments/rubrics/calibrated_exemplars.md
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m10.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md

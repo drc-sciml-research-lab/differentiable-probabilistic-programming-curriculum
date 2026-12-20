@@ -1,0 +1,275 @@
+module_id: M10
+schema_ref: ../../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M10-MCQ-001
+  status: active
+  objective_ref: M10-LO1
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'In a driven Poisson branching process $A_{t+1} \sim \mathrm{Poisson}(\sigma A_t + h)$ with constant drive $h > 0$, what happens as $\sigma \to 1^-$?'
+  options:
+    A:
+      text: 'The stationary mean $h / (1 - \sigma)$ and autocorrelation time $-1/\ln\sigma$ both diverge, producing scale-free fluctuations and critical avalanches.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Criticality sits at the boundary $\sigma = 1$ between decaying subcritical activity and runaway supercritical growth.'
+    B:
+      text: 'The mean shrinks smoothly to $0$ while autocorrelation collapses to a delta spike.'
+      correct: false
+      misconception_id: M10-MISC-01
+      feedback: 'That describes $\sigma \to 0^+$, not $\sigma \to 1^-$.'
+    C:
+      text: 'The system becomes strictly independent across time steps.'
+      correct: false
+      misconception_id: M10-MISC-02
+      feedback: 'Independence occurs at $\sigma = 0$; at $\sigma \to 1^-$ correlation length diverges.'
+    D:
+      text: 'Binomial subsampling ceases to introduce any observation variance.'
+      correct: false
+      misconception_id: M10-MISC-03
+      feedback: 'Subsampling shot noise $p(1-p)\mathbb{E}[A]$ actually *grows* as $\mathbb{E}[A]$ diverges near criticality.'
+- id: M10-MCQ-002
+  status: active
+  objective_ref: M10-LO1
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'In `simulate_phantom_brain`, what is the role of setting `alpha < 2.0` on the external drive?'
+  options:
+    A:
+      text: 'It injects heavy-tailed $\alpha$-stable bursts so learners can test whether diagnostics mistake i.i.d. heavy-tail mimicry for critical branching.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. True branching criticality and heavy-tailed external drive both generate huge excursions, requiring joint M9+M10 audits.'
+    B:
+      text: 'It forces $\sigma = 1.0$ analytically.'
+      correct: false
+      misconception_id: M10-MISC-04
+      feedback: 'Branching ratio $\sigma$ and external-drive tail index $\alpha$ are independent simulation parameters.'
+    C:
+      text: 'It disables binomial subsampling.'
+      correct: false
+      misconception_id: M10-MISC-05
+      feedback: 'Subsampling is controlled independently by `subsampling_frac`.'
+    D:
+      text: 'It converts the Poisson step into a Gaussian random walk.'
+      correct: false
+      misconception_id: M10-MISC-06
+      feedback: 'Only $\alpha = 2$ corresponds to Gaussian tails; $\alpha < 2$ makes tails heavier, not Gaussian.'
+- id: M10-MCQ-003
+  status: active
+  objective_ref: M10-LO2
+  bloom_level: evaluate
+  difficulty: foundational
+  stem: 'Why does Clauset–Shalizi–Newman (CSN, 2009) reject ordinary least-squares regression on a log-log histogram for claiming a power law?'
+  options:
+    A:
+      text: 'Histogram binning and log-OLS violate homoscedasticity/normalization, giving severely biased $\hat{\tau}$ and accepting exponential or lognormal data as power laws.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. CSN requires MLE above a KS-selected $x_{\min}$ plus direct Vuong likelihood-ratio comparisons against plausible null distributions.'
+    B:
+      text: 'Because MLE cannot be written in closed form for continuous power laws.'
+      correct: false
+      misconception_id: M10-MISC-07
+      feedback: 'The continuous Pareto MLE has the exact closed form $\hat{\tau} = 1 + n / \sum \ln(x_i / x_{\min})$.'
+    C:
+      text: 'Because log-log plots cannot display numbers larger than $10^3$.'
+      correct: false
+      misconception_id: M10-MISC-08
+      feedback: 'Log-log axes handle arbitrarily many orders of magnitude; the issue is statistical estimation and hypothesis testing.'
+    D:
+      text: 'Because power laws are always indistinguishable from exponentials under likelihood ratios.'
+      correct: false
+      misconception_id: M10-MISC-09
+      feedback: 'Exponential tails decay vastly faster than power laws, so Vuong LLR strongly separates them with even moderate tail sample sizes.'
+- id: M10-MCQ-004
+  status: active
+  objective_ref: M10-LO2
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'In a CSN Vuong test `llr_vs_exp = sum(log p_powerlaw(x) - log p_exp(x))`, what does a large *negative* `llr_vs_exp` with $p < 0.01$ indicate?'
+  options:
+    A:
+      text: 'The exponential null fits the tail significantly better than the power-law hypothesis, falsifying the power-law claim.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Negative LLR favors the alternative distribution (exponential); positive LLR favors the power law.'
+    B:
+      text: 'The data are guaranteed to come from a critical branching process with $\tau = 1.5$.'
+      correct: false
+      misconception_id: M10-MISC-10
+      feedback: 'Negative LLR rejects the power law in favor of exponential decay.'
+    C:
+      text: 'The sample size is too small to run the test.'
+      correct: false
+      misconception_id: M10-MISC-11
+      feedback: 'A small $p$-value ($< 0.01$) indicates strong statistical evidence favoring the exponential null, not lack of power.'
+    D:
+      text: 'There is a floating-point sign bug because log-likelihoods are always positive.'
+      correct: false
+      misconception_id: M10-MISC-12
+      feedback: 'Log-densities are routinely negative, and their difference can have either sign depending on which model assigns higher probability.'
+- id: M10-MCQ-005
+  status: active
+  objective_ref: M10-LO3
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'When recording a critical branching process ($\sigma = 0.98$) through severe binomial subsampling ($p_{\text{obs}} = 0.05$), why does the naive lag-1 estimator $\hat{\sigma}_{\text{naive}} = r_1^{\text{obs}} / r_0^{\text{obs}}$ collapse dramatically below $0.98$?'
+  options:
+    A:
+      text: 'Because $r_0^{\text{obs}} = p_{\text{obs}}^2 \operatorname{Var}(A) + p_{\text{obs}}(1 - p_{\text{obs}})\mathbb{E}[A]$ includes an extra shot-noise term while $r_1^{\text{obs}} = p_{\text{obs}}^2 \operatorname{Var}(A)\sigma$ does not.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. As $p_{\text{obs}} \to 0$, the $O(p_{\text{obs}})$ shot-noise term swamps the $O(p_{\text{obs}}^2)$ signal variance, driving $\hat{\sigma}_{\text{naive}} \to 0$.'
+    B:
+      text: 'Because subsampling changes the underlying brain''s true dynamical branching ratio $\sigma$.'
+      correct: false
+      misconception_id: M10-MISC-13
+      feedback: 'Electrode subsampling only affects observations, never the latent collective dynamics.'
+    C:
+      text: 'Because $r_1^{\text{obs}}$ becomes strictly negative under binomial thinning.'
+      correct: false
+      misconception_id: M10-MISC-14
+      feedback: '$r_1^{\text{obs}}$ remains positive and proportional to $p_{\text{obs}}^2 \sigma$; the bias comes from the inflated $r_0^{\text{obs}}$ denominator.'
+    D:
+      text: 'Because `np.dot` loses precision for integers.'
+      correct: false
+      misconception_id: M10-MISC-15
+      feedback: 'The bias is an exact mathematical identity of binomial thinning, present even with infinite precision.'
+- id: M10-MCQ-006
+  status: active
+  objective_ref: M10-LO4
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'How does the Wilting–Priesemann (2018) multistep regression (MR) estimator eliminate binomial subsampling bias?'
+  options:
+    A:
+      text: 'By fitting $\log r_k^{\text{obs}} = \log b + k \log \hat{\sigma}_{\text{MR}}$ strictly over lags $k \ge 1$ where $r_k^{\text{obs}} > 0$, absorbing $p_{\text{obs}}^2\operatorname{Var}(A)$ into the intercept and skipping $k = 0$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Because every lag $k \ge 1$ scales by the exact same factor $p_{\text{obs}}^2$, the log-slope recovers $\sigma$ invariantly.'
+    B:
+      text: 'By multiplying $\hat{\sigma}_{\text{naive}}$ by $1 / p_{\text{obs}}$ using the known electrode fraction.'
+      correct: false
+      misconception_id: M10-MISC-16
+      feedback: 'MR does not require knowing $p_{\text{obs}}$ at all — a huge practical win in neuroscience!'
+    C:
+      text: 'By weighting lag $k = 0$ ten times higher than lags $k \ge 1$.'
+      correct: false
+      misconception_id: M10-MISC-17
+      feedback: 'Lag $k = 0$ is the exact source of observation-noise bias and must be strictly excluded.'
+    D:
+      text: 'By replacing the time series with its random permutation.'
+      correct: false
+      misconception_id: M10-MISC-18
+      feedback: 'Shuffling destroys all temporal correlations ($r_k \to 0$ for $k \ge 1$), which is useful for false-LRD detection, not MR estimation.'
+- id: M10-MCQ-007
+  status: active
+  objective_ref: M10-LO4
+  bloom_level: analyze
+  difficulty: research
+  stem: 'When computing $\log r_k^{\text{obs}}$ for the MR estimator in finite samples, what happens if you include noisy negative values or zero-crossings at large lags?'
+  options:
+    A:
+      text: '$\log r_k$ becomes `NaN` or severely biased; restricting to contiguous positive lags $k \ge 1$ prevents bias and numerical failure.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. At large lags where $r_k$ hits the sampling-noise floor, truncation to contiguous positive lags keeps the exponential decay fit accurate.'
+    B:
+      text: 'Taking $\log(|r_k|)$ fixes the bias completely because noise flips signs symmetrically.'
+      correct: false
+      misconception_id: M10-MISC-19
+      feedback: 'Rectifying noisy negative tails produces a flat floor that biases $\hat{\sigma}_{\text{MR}}$ artificially upward toward $1$.'
+    C:
+      text: 'Finite-sample $r_k$ is mathematically guaranteed to be positive for every lag $k$.'
+      correct: false
+      misconception_id: M10-MISC-20
+      feedback: 'Even for positive population $r_k > 0$, finite-sample fluctuations frequently cross below $0$ at large lags.'
+    D:
+      text: 'The intercept absorbs negative $r_k$ automatically.'
+      correct: false
+      misconception_id: M10-MISC-21
+      feedback: 'Real logarithms are undefined on non-positive inputs.'
+- id: M10-MCQ-008
+  status: active
+  objective_ref: M10-LO5
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'A recording yields an apparent avalanche power law with $\hat{\tau} \approx 1.5$ and high wavelet Hurst $\hat{H} = 0.78$, yet the random increment shuffle gives $\hat{H}_{\text{shuf}} = 0.77$ ($\hat{d} = +0.01$). What is the right diagnosis?'
+  options:
+    A:
+      text: 'Heavy-tail mimicry: marginal $\alpha$-stable bursts ($\alpha \approx 1.3$) with near-zero temporal memory, NOT verified critical branching.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Combining `M9` shuffle checks with `M10` MR/CSN diagnostics separates genuine collective criticality from i.i.d. heavy-tailed bursts.'
+    B:
+      text: 'Conclusive proof of a critical branching network with $\sigma = 1.00$.'
+      correct: false
+      misconception_id: M10-MISC-22
+      feedback: 'When $\hat{d} \approx 0$, temporal correlations vanish under shuffling — ruling out persistent branching avalanches as the sole explanation.'
+    C:
+      text: 'Pure Gaussian white noise ($H = 0.5, \alpha = 2.0$).'
+      correct: false
+      misconception_id: M10-MISC-23
+      feedback: 'Gaussian white noise gives $\hat{H}_{\text{shuf}} \approx 0.50$, not $0.77$.'
+    D:
+      text: 'A bug in `dpp_core` because $\hat{H}_{\text{shuf}}$ must always equal $0$.'
+      correct: false
+      misconception_id: M10-MISC-24
+      feedback: 'For i.i.d. $\alpha$-stable noise, $\hat{H}_{\text{shuf}} \to 1/\alpha \in [0.5, \infty)$.'
+- id: M10-MCQ-009
+  status: active
+  objective_ref: M10-LO2
+  bloom_level: evaluate
+  difficulty: intermediate
+  stem: 'Why should a CSN power-law audit test against a *truncated lognormal* in addition to an exponential null?'
+  options:
+    A:
+      text: 'Because a heavy-tailed lognormal mimics a straight line over 1–2 decades on a log-log plot far better than an exponential does.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Rejecting an exponential is only the minimal bar; many empirical "power laws" fail to beat a lognormal under Vuong LLR.'
+    B:
+      text: 'Because exponential distributions are never positive.'
+      correct: false
+      misconception_id: M10-MISC-25
+      feedback: 'Exponential distributions are strictly supported on $[x_{\min}, \infty)$.'
+    C:
+      text: 'Because lognormals have strictly lower variance than exponentials for all $\sigma$.'
+      correct: false
+      misconception_id: M10-MISC-26
+      feedback: 'Lognormals with moderate/large $\sigma$ have much *heavier* sub-exponential tails than exponentials.'
+    D:
+      text: 'Because power laws are special cases of the exponential distribution.'
+      correct: false
+      misconception_id: M10-MISC-27
+      feedback: 'They belong to entirely distinct tail families (algebraic vs. exponential decay).'
+- id: M10-MCQ-010
+  status: active
+  objective_ref: M10-LO3
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'What is the Track 3 (`regularity_diagnostics`) prerequisite override for `M10`?'
+  options:
+    A:
+      text: '`M8` (Neural SDEs / fNODEs) is waived and replaced by the pre-wrapped simulator bridge `dpp_core.simulators.phantom_brain_wrapper`.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Track 3 enforces subgraph closure (`I3_CLOSED_TRACK`) while keeping focus on statistical criticality and regularity diagnostics.'
+    B:
+      text: '`M9` is waived and no heavy-tail diagnostics are needed.'
+      correct: false
+      misconception_id: M10-MISC-28
+      feedback: '`M9` is strictly required in Track 3 to detect heavy-tail mimicry.'
+    C:
+      text: 'Both `M1` and `M5` are waived.'
+      correct: false
+      misconception_id: M10-MISC-29
+      feedback: '`M1`, `M3`, `M5`, and `M9` are all mandatory prerequisites in Track 3.'
+    D:
+      text: 'All assessments are waived automatically.'
+      correct: false
+      misconception_id: M10-MISC-30
+      feedback: 'Mastery gates remain mandatory for every module in the track.'

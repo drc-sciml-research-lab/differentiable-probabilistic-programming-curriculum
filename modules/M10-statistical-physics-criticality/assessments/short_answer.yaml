@@ -1,0 +1,63 @@
+module_id: M10
+status: active
+min_rubric_score: 0.8
+items:
+- id: M10-SA-001
+  kind: derivation_proof
+  status: active
+  objective_ref: M10-LO4
+  prompt: |
+    Derive r_0^obs and r_k^obs (k >= 1) for a stationary branching process A_{t+1} ~ Poisson(sigma A_t + h)
+    observed through independent binomial thinning a_t ~ Binomial(A_t, p_obs). Prove why sigma_naive -> 0
+    as p_obs -> 0 while the Wilting-Priesemann MR log-slope remains unbiased.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Applies law of total variance at k=0: Var(a_t) = p^2 Var(A_t) + p(1-p) E[A_t].
+  - Applies conditional independence at k>=1: Cov(a_t, a_{t+k}) = p^2 Var(A_t) sigma^k.
+  - Shows taking log over k>=1 pushes p^2 Var(A_t) into intercept while isolating log(sigma).
+- id: M10-SA-002
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M10-LO2
+  prompt: |
+    A paper plots a histogram of 300 neuronal avalanche sizes on log-log axes, fits OLS to get
+    tau = 1.52 +/- 0.04, and concludes "the brain is tuned to criticality." List three flaws
+    and give the exact CSN + MR + shuffle protocol required to verify or falsify the claim.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Rejects log-histogram OLS in favor of CSN MLE + KS x_min selection.
+  - Requires Vuong LLR against exponential AND truncated lognormal nulls.
+  - Requires Wilting-Priesemann MR (for subsampling) and M9 shuffle audit (for alpha-stable mimicry).
+- id: M10-SA-003
+  kind: derivation_and_modeling
+  status: active
+  objective_ref: M10-LO1
+  prompt: |
+    Compare the role of sigma (branching), beta (Markov vs adaptation trace), and alpha
+    (external drive tail index) in `simulate_phantom_brain`. How can two different parameter
+    triples mimic each other in a single summary statistic?
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Shows subcritical sigma + alpha < 2 bursts mimics power-law excursions.
+  - Shows critical sigma + p_obs << 1 mimics subcritical lag-1 autocorrelation.
+  - Connects directly to M11 joint identifiability ridge maps.
+- id: M10-SA-004
+  kind: evaluation
+  status: active
+  objective_ref: M10-LO5
+  prompt: |
+    Explain why failing to reject a lognormal null (p_vs_lognorm > 0.05) even after strongly
+    rejecting an exponential null (llr_vs_exp >> 0, p < 0.001) should be reported as an
+    inconclusive power-law result (negative/nuanced result) rather than a confirmed critical state.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Recognizes both power-law and lognormal are heavy-tailed relative to exponential.
+  - Connects finite-sample tail size to lack of statistical power to separate power-law from lognormal.

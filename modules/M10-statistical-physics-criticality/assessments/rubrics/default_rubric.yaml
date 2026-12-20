@@ -1,0 +1,32 @@
+module_id: M10
+rubric_id: M10-default-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.8
+required_reviews:
+- self_audit
+required_sections:
+- problem_statement_and_hypotheses
+- simulator_and_subsampling_setup
+- csn_falsification_results
+- mimicry_audit_and_mr_recovery
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material statistical-physics or inference gaps.
+  '2': Correct core result with minor omissions.
+  '3': Rigorous, falsification-checked, reproducible, and clearly documented.
+criteria:
+- id: statistical_physics_rigour
+  weight: 0.35
+  description: Accurately models branching criticality, derives binomial subsampling bias, and explains power-law vs heavy-tail mimicry.
+- id: csn_and_mr_correctness
+  weight: 0.3
+  description: Passes critical-point sanity, CSN exponential/lognormal rejection, and Wilting-Priesemann MR invariance under p_obs << 1.
+- id: falsification_and_negative_results
+  weight: 0.2
+  description: Explicitly reports inconclusive lognormal vs power-law LLR and flags heavy-tail mimicry via M9 shuffle checks.
+- id: reproducibility_and_clarity
+  weight: 0.15
+  description: Deterministic PRNG seeds, clear diagnostic plots, and concise reporting.
