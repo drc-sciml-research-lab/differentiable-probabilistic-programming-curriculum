@@ -1,0 +1,68 @@
+# Short-answer, proof, and "spot the flaw" prompts for M3.
+module_id: M3
+status: active
+min_rubric_score: 0.8
+items:
+- id: M3-SA-001
+  kind: derivation_proof
+  status: active
+  objective_ref: M3-LO1
+  prompt: |
+    Prove that for 0 < p < 1, |u + v|^p <= |u|^p + |v|^p and derive the sharp
+    quasi-triangle constant K_p = 2^(1/p - 1) in ||x + y||_{ell^p} <= K_p (||x||_{ell^p} + ||y||_{ell^p}).
+    Exhibit explicit vectors attaining equality and sketch why the unit ball is non-convex.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Proves subadditivity of t -> t^p for 0 < p < 1.
+  - Applies convexity of t -> t^(1/p) to (a + b)/2 to obtain (a + b)^(1/p) <= 2^(1/p - 1)(a^(1/p) + b^(1/p)).
+  - Verifies equality on disjoint unit vectors e_1, e_2.
+  - Notes midpoint (0.5, 0.5) has ||(0.5, 0.5)||_p = 2^(1/p - 1) > 1 for p < 1, proving non-convexity.
+- id: M3-SA-002
+  kind: derivation_proof
+  status: active
+  objective_ref: M3-LO2
+  prompt: |
+    Compare the Besov sequence norm term 2^(m(s + 1/2 - 1/p)) ||d_m||_{ell^p} for:
+    (a) a dense Weierstrass signal W_gamma with |d_{m,k}| ~ 2^(-m(gamma + 1/2)), and
+    (b) a piecewise-smooth jump with O(1) active wavelets of size 2^(-m/2).
+    Prove why s*(p) = gamma in (a) and s*(p) = 1/p in (b).
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Computes ||d_m||_{ell^p} ~ 2^(m/p - m*gamma - m/2) for (a) => exponent s - gamma.
+  - Computes ||d_m||_{ell^p} ~ 2^(-m/2) for (b) => exponent s - 1/p.
+  - Connects sparse wavelet compression directly to why B^s_{p,q} (p < 1) outclasses L^2 on jumps.
+- id: M3-SA-003
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M3-LO3
+  prompt: |
+    A developer writes a periodized `db3` DWT in JAX using `padding="SAME"` and claims:
+    "Because the input and output arrays have matching shapes, Parseval energy is conserved."
+    Explain why Parseval fails, derive the exact circular padding length (L - 2) for
+    stride-2 VALID convolution, and show how to verify orthogonality in a pytest gate.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Explains zero-padding breaks shift-by-2 inner products across the wraparound boundary.
+  - Derives ((N + L - 2) - L)/2 + 1 = N/2 with circular left-pad of L - 2 samples.
+  - Specifies asserting |(||c_J||_2^2 + sum ||d_l||_2^2) - ||x||_2^2| / ||x||_2^2 < 1e-12 in float64.
+- id: M3-SA-004
+  kind: derivation_and_modeling
+  status: active
+  objective_ref: M3-LO4
+  prompt: |
+    Explain the connection between the discrete Gagliardo W^{s,p} seminorm convergence
+    condition s < H for Hölder-H paths and the finite-moment condition p < alpha from M1.
+    Why does setting p = 2 destroy regularity diagnostics on heavy-tailed alpha = 1.3 paths?
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Shows radial singularity r^((H-s)p - 1) requires s < H near r = 0.
+  - Shows expectation E[|f(u) - f(v)|^p] requires p < alpha for alpha-stable increments.
+  - Concludes both s < H AND p < alpha are simultaneously required (foreshadowing M5/M9).

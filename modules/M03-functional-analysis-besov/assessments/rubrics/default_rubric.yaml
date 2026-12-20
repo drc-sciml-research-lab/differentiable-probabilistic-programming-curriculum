@@ -1,0 +1,32 @@
+module_id: M3
+rubric_id: M3-default-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.8
+required_reviews:
+- self_audit
+required_sections:
+- problem_statement_and_hypotheses
+- quasi_banach_and_besov_setup
+- parseval_and_regularity_verification
+- weierstrass_vs_jump_contrast
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material functional-analytic or numerical gaps.
+  '2': Correct core result with minor omissions or incomplete edge-case checks.
+  '3': Rigorous, Parseval-verified, edge-case tested, and clearly documented.
+criteria:
+- id: functional_analysis_rigour
+  weight: 0.35
+  description: Proves quasi-triangle constant 2^(1/p-1), Besov sequence equivalence, and s*(p)=gamma vs 1/p distinction.
+- id: filterbank_and_norm_correctness
+  weight: 0.3
+  description: Periodized Haar/db3 lax.conv_general_dilated DWT conserves Parseval energy < 1e-12; Besov and Gagliardo estimators match theory.
+- id: numerical_stability_and_ad
+  weight: 0.2
+  description: Smooths |d|^p via sqrt(d^2 + eps) in logsumexp space so AD stays finite for p < 1; uses float64.
+- id: reproducibility_and_clarity
+  weight: 0.15
+  description: Clear contrast plots (Weierstrass, jump, quasi-Banach unit ball), deterministic fixtures, and limitations.

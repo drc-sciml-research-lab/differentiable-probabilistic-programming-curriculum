@@ -12,6 +12,7 @@ on:
       - "tests/test_scaffold_module.py"
       - "tests/test_m00_assessments.py"
       - "tests/test_m01_assessments.py"
+      - "tests/test_m03_assessments.py"
       - "tests/test_m09_assessments.py"
       - ".github/workflows/test-labs-cpu.yml"
       - "pyproject.toml"
@@ -25,6 +26,7 @@ on:
       - "tests/test_scaffold_module.py"
       - "tests/test_m00_assessments.py"
       - "tests/test_m01_assessments.py"
+      - "tests/test_m03_assessments.py"
       - "tests/test_m09_assessments.py"
       - ".github/workflows/test-labs-cpu.yml"
       - "pyproject.toml"
@@ -69,5 +71,7 @@ jobs:
             modules/M00-entry-diagnostic/tests/test_m00.py \
             tests/test_m01_assessments.py \
             modules/M01-measure-lp-foundations/tests/test_m01.py \
+            tests/test_m03_assessments.py \
+            modules/M03-functional-analysis-besov/tests/test_m03.py \
             tests/test_m09_assessments.py \
             modules/M09-lrd-heavy-tails-variance-trap/tests/test_m09.py

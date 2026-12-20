@@ -1,0 +1,276 @@
+# Distractor-mapped diagnostic MCQ bank for M3 (validated against mcq.schema.json).
+module_id: M3
+schema_ref: ../../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M3-MCQ-001
+  status: active
+  objective_ref: M3-LO1
+  bloom_level: apply
+  difficulty: foundational
+  stem: 'In the quasi-Banach space $\ell^p$ with $p = 0.5$, what is the exact sharp constant $K_p$ in the quasi-triangle inequality $\|x + y\|_{\ell^p} \le K_p (\|x\|_{\ell^p} + \|y\|_{\ell^p})$?'
+  options:
+    A:
+      text: '$K_{0.5} = 2^{1/0.5 - 1} = 2$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. For disjoint unit vectors $e_1, e_2$, $\|e_1 + e_2\|_{\ell^{0.5}} = (1 + 1)^2 = 4$ while $\|e_1\|_{\ell^{0.5}} + \|e_2\|_{\ell^{0.5}} = 2$, attaining $K_{0.5} = 2$.'
+    B:
+      text: '$K_{0.5} = 1$, because Minkowski''s inequality holds for all $p > 0$.'
+      correct: false
+      misconception_id: M3-MISC-01
+      feedback: 'Minkowski''s inequality holds only for $p \ge 1$; for $p < 1$ it reverses and the unit ball becomes non-convex.'
+    C:
+      text: '$K_{0.5} = \sqrt{2}$.'
+      correct: false
+      misconception_id: M3-MISC-02
+      feedback: 'That confuses $2^{1/p - 1}$ with $2^{1/2}$ ($p = 2/3$ gives $2^{0.5} = \sqrt{2}$, not $p = 0.5$).'
+    D:
+      text: '$K_{0.5} = 4$.'
+      correct: false
+      misconception_id: M3-MISC-03
+      feedback: '$4$ is $\|e_1 + e_2\|_{\ell^{0.5}}$, before dividing by $\|e_1\|_{\ell^{0.5}} + \|e_2\|_{\ell^{0.5}} = 2$.'
+- id: M3-MCQ-002
+  status: active
+  objective_ref: M3-LO1
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'Why must sample-path regularity spaces for $\alpha$-stable processes with $\alpha \le 1$ allow $0 < p < 1$?'
+  options:
+    A:
+      text: 'Because $\mathbb{E}[|X|^p] < \infty$ only for $p < \alpha \le 1$, so Banach norms ($p \ge 1$) diverge identically.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Fractional lower-order moments ($0 < p < \alpha$) place ultra-heavy-tailed paths in quasi-Banach spaces such as $L^p$ and $B^s_{p,q}$.'
+    B:
+      text: 'Because Hilbert spaces ($p = 2$) have no orthogonal wavelets.'
+      correct: false
+      misconception_id: M3-MISC-04
+      feedback: 'Orthogonal wavelets live naturally in $L^2$; the issue is infinite moments of the stochastic process, not wavelet existence.'
+    C:
+      text: 'Because the unit ball for $p < 1$ is strictly convex, simplifying optimization.'
+      correct: false
+      misconception_id: M3-MISC-05
+      feedback: 'The unit ball for $0 < p < 1$ is strictly **non-convex** (pinched inward toward the axes).'
+    D:
+      text: 'Because `lax.conv_general_dilated` only accepts $p < 1$.'
+      correct: false
+      misconception_id: M3-MISC-06
+      feedback: 'Convolution is linear and independent of $p$; $p$ enters only when aggregating detail magnitudes.'
+- id: M3-MCQ-003
+  status: active
+  objective_ref: M3-LO2
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'For a piecewise-smooth function with an isolated jump discontinuity $f(t) = \mathbf{1}_{[1/4, 3/4)}(t)$, what is the critical Besov regularity exponent $s^*(p)$ as a function of $p \in (0, \infty)$?'
+  options:
+    A:
+      text: '$s^*(p) = 1/p$ (so $0.5$ at $p = 2$, $1.0$ at $p = 1$, and $2.0$ at $p = 0.5$).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Only $O(1)$ wavelets straddle each jump, each of size $2^{-m/2}$, so $\|d_m\|_{\ell^p} \asymp 2^{-m/2}$ and $2^{m(s + 1/2 - 1/p)}\|d_m\|_{\ell^p} \asymp 2^{m(s - 1/p)}$.'
+    B:
+      text: '$s^*(p) = 0.5$ for every $p > 0$.'
+      correct: false
+      misconception_id: M3-MISC-07
+      feedback: '$0.5$ is the Hilbert-space ($p = 2$) regularity only; sparsity boosts Besov smoothness as $p$ decreases below $2$.'
+    C:
+      text: '$s^*(p) = 0$ for all $p > 0$ because a jump is discontinuous.'
+      correct: false
+      misconception_id: M3-MISC-08
+      feedback: 'Continuity is governed by $B^s_{\infty,\infty}$ (Hölder), not $L^p$-based Besov spaces where jumps still carry positive regularity $1/p$.'
+    D:
+      text: '$s^*(p) = p$, increasing as $p \to \infty$.'
+      correct: false
+      misconception_id: M3-MISC-09
+      feedback: 'As $p \to \infty$, $B^s_{\infty,\infty}$ sees the single worst jump coefficient ($s^*(\infty) = 0$), not $\infty$.'
+- id: M3-MCQ-004
+  status: active
+  objective_ref: M3-LO2
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'How does the Besov regularity exponent $s^*(p)$ of a Weierstrass function $W_\gamma(t) = \sum_{k=0}^\infty 2^{-k\gamma}\cos(2\pi 2^k t)$ ($\gamma \in (0, 1)$) differ from a piecewise-smooth jump?'
+  options:
+    A:
+      text: 'It stays constant at $s^*(p) = \gamma$ for all $p$, because roughness is dense across all $2^m$ wavelets at resolution $m$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Every wavelet coefficient at scale $m$ has magnitude $\asymp 2^{-m(\gamma + 1/2)}$, so changing $p$ cannot exploit sparsity.'
+    B:
+      text: 'It obeys $s^*(p) = \gamma / p$.'
+      correct: false
+      misconception_id: M3-MISC-10
+      feedback: 'Only sparse isolated singularities gain a $1/p$ bonus; dense self-similar roughness cancels $2^{m/p}$ identically.'
+    C:
+      text: 'It diverges to $+\infty$ when $p < 1$.'
+      correct: false
+      misconception_id: M3-MISC-11
+      feedback: 'Quasi-Banach exponents never smooth out a uniformly nowhere-differentiable Weierstrass signal.'
+    D:
+      text: 'It equals $1$ independently of $\gamma$ because $\cos$ is infinitely smooth.'
+      correct: false
+      misconception_id: M3-MISC-12
+      feedback: 'Each finite partial sum is $C^\infty$, but the infinite lacunary series converges only in $C^\gamma$ (Hölder $\gamma$).'
+- id: M3-MCQ-005
+  status: active
+  objective_ref: M3-LO3
+  bloom_level: apply
+  difficulty: foundational
+  stem: 'When implementing a length-$L$ (even $L$, e.g. `db3` with $L=6$) periodized orthogonal DWT via stride-2 `VALID` convolution (`lax.conv_general_dilated`), what padding preserves exact output length $N/2$ and Parseval energy $\|x\|_2^2 = \|c_J\|_2^2 + \sum \|d_\ell\|_2^2$?'
+  options:
+    A:
+      text: 'Circularly prepend the last $L - 2$ samples to the left of the array before stride-2 `VALID` convolution.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Output length is $((N + L - 2) - L)/2 + 1 = N/2$, and periodic wrapping keeps all even-shifted filter rows strictly orthonormal.'
+    B:
+      text: 'Zero-pad $L - 2$ zeros on the left and use stride-2 `VALID` convolution.'
+      correct: false
+      misconception_id: M3-MISC-13
+      feedback: 'Zero-padding breaks orthogonality at the boundary and leaks $\ell^2$ energy out of the Parseval sum.'
+    C:
+      text: 'Use `padding="SAME"` with stride 1 and drop odd outputs.'
+      correct: false
+      misconception_id: M3-MISC-14
+      feedback: 'Zero-padded `SAME` convolution alters boundary inner products and violates exact Parseval conservation.'
+    D:
+      text: 'Trim the first $L$ samples and accept decreasing energy at each level.'
+      correct: false
+      misconception_id: M3-MISC-15
+      feedback: 'Trimming discards energy and breaks invertibility; valid boundary-free DWT works for *slopes* (as in `M9`), not Parseval norms.'
+- id: M3-MCQ-006
+  status: active
+  objective_ref: M3-LO3
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'If an orthogonal wavelet filter bank transforms a signal $x$ of length $1024$ through $J = 5$ periodic levels, what must the ratio $(\|c_5\|_2^2 + \sum_{\ell=1}^5 \|d_\ell\|_2^2) / \|x\|_2^2$ equal in `float64`?'
+  options:
+    A:
+      text: 'Exactly $1.0$ up to `float64` round-off ($\sim 10^{-14}$).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Every level applies a unitary block matrix, so the full multilevel transform is strictly norm-preserving.'
+    B:
+      text: '$2^5 = 32$, because stride-2 downsampling doubles energy per level.'
+      correct: false
+      misconception_id: M3-MISC-16
+      feedback: 'Orthonormal filters already satisfy $\|h_0\|_2 = \|h_1\|_2 = 1$, so no extra factor of $2$ appears in Parseval''s identity.'
+    C:
+      text: '$1/32$, because only $1/2^5$ coefficients remain in $c_5$.'
+      correct: false
+      misconception_id: M3-MISC-17
+      feedback: 'The detail subbands hold the remaining $1 - 1/32$ coefficients, keeping the total count equal to $1024$.'
+    D:
+      text: 'It equals $1.0$ only for Haar, never for `db3`.'
+      correct: false
+      misconception_id: M3-MISC-18
+      feedback: 'Both Haar and `db3` are orthonormal QMF wavelets satisfying Parseval''s identity identically.'
+- id: M3-MCQ-007
+  status: active
+  objective_ref: M3-LO4
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'In the Besov wavelet norm term $2^{m(s + 1/2 - 1/p)} \|d_m\|_{\ell^p}$ on $[0, 1]$, why does the factor $+1/2$ appear?'
+  options:
+    A:
+      text: 'Because $L^2$-normalized wavelets scale like $2^{m/2}\psi(2^m t - k)$, so $d_{m,k}$ carries an extra $2^{-m/2}$ relative to local Hölder increments.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Converting from $L^2$ orthonormal coefficients to $L^p$ scaling multiplies by $2^{m(1/2 - 1/p)}$, leaving $2^{m s}$ for smoothness.'
+    B:
+      text: 'Because it accounts for the Nyquist factor $1/2$ in real FFTs.'
+      correct: false
+      misconception_id: M3-MISC-19
+      feedback: 'The $+1/2$ comes strictly from $L^2$-normalization of $\psi_{m,k}$, not FFT symmetry.'
+    C:
+      text: 'Because it is an empirical fudge factor tuned for `db3` only.'
+      correct: false
+      misconception_id: M3-MISC-20
+      feedback: 'The exact exponent $s + d/2 - d/p$ (with dimension $d = 1$) holds for every orthonormal wavelet basis in $\mathbb{R}^d$.'
+    D:
+      text: 'Because we always restrict to $p = 2$.'
+      correct: false
+      misconception_id: M3-MISC-21
+      feedback: 'When $p = 2$, $1/2 - 1/p = 0$ cancels out! The $+1/2$ is precisely what stays active when $p \ne 2$.'
+- id: M3-MCQ-008
+  status: active
+  objective_ref: M3-LO4
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'For a function satisfying $|f(u) - f(v)| \asymp |u - v|^H$ on $[0, 1]$, when does the Gagliardo seminorm $[f]_{W^{s,p}}^p = \iint_{[0,1]^2} \frac{|f(u) - f(v)|^p}{|u - v|^{1 + sp}}\,du\,dv$ converge?'
+  options:
+    A:
+      text: 'If and only if $s < H$ (for fixed finite $p$ such that moments exist).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Setting $r = |u - v|$, the integrand scales like $r^{(H - s)p - 1}$, which is integrable near $r = 0$ iff $(H - s)p > 0 \iff s < H$.'
+    B:
+      text: 'Whenever $s \le H$, including $s = H$.'
+      correct: false
+      misconception_id: M3-MISC-22
+      feedback: 'At $s = H$, the radial integrand behaves like $r^{-1}$, diverging logarithmically near the diagonal $u = v$.'
+    C:
+      text: 'Whenever $s > H$, because a larger denominator suppresses differences.'
+      correct: false
+      misconception_id: M3-MISC-23
+      feedback: 'As $r \to 0^+$, raising $r^{1 + sp}$ to a larger power makes the denominator shrink faster and blows up the integral.'
+    D:
+      text: 'Only when $p = 2$ and $s = 1/2$.'
+      correct: false
+      misconception_id: M3-MISC-24
+      feedback: 'The Gagliardo integral converges for any $0 < s < H$ and any $p$ for which the increments remain in $L^p$.'
+- id: M3-MCQ-009
+  status: active
+  objective_ref: M3-LO4
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'When computing the quasi-Banach norm $\left(\sum_k (d_k^2 + \varepsilon)^{p/2}\right)^{1/p}$ with $0 < p < 1$ in JAX, why is the smoothing parameter $\varepsilon > 0$ (plus `logsumexp`) critical for autodiff?'
+  options:
+    A:
+      text: 'Raw $|d_k|^p$ has an infinite derivative ($p |d_k|^{p-1} \to \infty$) at $d_k = 0$, causing `NaN`/`inf` gradients and underflow; $\varepsilon > 0$ in `logsumexp` keeps gradients smooth and finite.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. This exact smoothing pattern carries directly into the Besov/FLOM wavelet estimator in `M9`.'
+    B:
+      text: 'Because `logsumexp` makes a non-convex quasi-norm strictly convex.'
+      correct: false
+      misconception_id: M3-MISC-25
+      feedback: '`logsumexp` only improves numerical stability and prevents overflow/underflow; it does not change the geometry of the $\ell^p$ ball.'
+    C:
+      text: 'Because adding $\varepsilon$ turns `db3` into a Haar wavelet.'
+      correct: false
+      misconception_id: M3-MISC-26
+      feedback: 'The wavelet filter bank is untouched; $\varepsilon$ only smooths the origin singularity in $|d_k|^p$.'
+    D:
+      text: 'Because JAX disables `vmap` unless $\varepsilon > 0$.'
+      correct: false
+      misconception_id: M3-MISC-27
+      feedback: '`vmap` works independently of $\varepsilon$; the issue is singular derivatives at $d_k = 0$ and numerical overflow.'
+- id: M3-MCQ-010
+  status: active
+  objective_ref: M3-LO5
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'Why can a wavelet with 3 vanishing moments (`db3`) annihilate a quadratic polynomial identically while Haar (1 vanishing moment) cannot?'
+  options:
+    A:
+      text: 'Because $\sum_k k^m h_{1,k} = 0$ for $m = 0, 1, 2$ in `db3`, whereas Haar satisfies this only for $m = 0$ (constants).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. A wavelet detecting Hölder/Besov regularity up to order $s$ requires $r > s$ vanishing moments to remain blind to smooth polynomial trends.'
+    B:
+      text: 'Because Haar is not orthogonal whereas `db3` is.'
+      correct: false
+      misconception_id: M3-MISC-28
+      feedback: 'Both Haar and `db3` are orthonormal wavelets; the difference is the number of vanishing moments ($1$ vs. $3$).'
+    C:
+      text: 'Because `db3` operates in the frequency domain while Haar operates in time.'
+      correct: false
+      misconception_id: M3-MISC-29
+      feedback: 'Both are compactly supported FIR time-domain filter banks (lengths 2 and 6).'
+    D:
+      text: 'Because Haar ignores constant signals too.'
+      correct: false
+      misconception_id: M3-MISC-30
+      feedback: 'Haar annihilates constants ($m = 0$ gives $-1 + 1 = 0$), which is why it *cannot* annihilate linear or quadratic polynomials.'
