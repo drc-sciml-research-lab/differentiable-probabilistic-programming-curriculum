@@ -1,0 +1,58 @@
+module_id: M2
+status: active
+min_rubric_score: 0.8
+items:
+- id: M2-SA-001
+  kind: derivation_proof
+  status: active
+  objective_ref: M2-LO2
+  prompt: |
+    Derive the Implicit Function Theorem backward pass for z* = F(z*, theta) and scalar loss
+    L(z*). Show how (I - J_z^T) v = g arises and why solving v = g + J_z^T v matrix-free via
+    jax.vjp converges whenever ||J_z||_2 < 1.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Differentiates z* = F(z*, theta) to get (I - J_z) dz*/dtheta = J_theta.
+  - Applies chain rule g^T (I - J_z)^(-1) J_theta and defines v = (I - J_z^T)^(-1) g.
+  - Notes ||J_z^T||_2 = ||J_z||_2 < 1 guarantees Banach contraction convergence.
+- id: M2-SA-002
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M2-LO1
+  prompt: |
+    A developer writes a JIT-compiled helper that appends inputs to a global Python list and
+    reuses `key = jax.random.key(0)` inside `vmap`. Diagnose both silent bugs and fix them.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Global list append runs only during tracing (dropped on cached calls).
+  - Reusing key(0) gives identical draws across all vmap lanes; fix with jr.split(key, batch).
+- id: M2-SA-003
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M2-LO3
+  prompt: |
+    Why does complex_step_grad fail on `f(x) = jnp.maximum(x, 0.0)` (ReLU) even when `float64`
+    is enabled, and which gradient check should replace it?
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Identifies non-holomorphicity / lack of complex extension for comparisons like ReLU/abs.
+  - Recommends directional finite differences via jax.test_util.check_grads / assert_grads_match.
+- id: M2-SA-004
+  kind: benchmark_analysis
+  status: active
+  objective_ref: M2-LO5
+  prompt: |
+    Compare unrolled lax.scan vs @jax.custom_vjp IFT across memory, compile time, and gradient
+    accuracy when K grows from 20 to 500 iterations.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Unrolled activation memory scales as O(K); IFT stays O(1).
+  - IFT matches exact equilibrium sensitivity without truncation bias as K grows.

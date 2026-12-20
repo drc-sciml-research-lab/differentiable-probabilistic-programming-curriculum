@@ -19,7 +19,7 @@ SORT_FLAG    := $(if $(filter 1 true yes,$(SORT_KEYS)),--sort-keys,)
 DRY_RUN_FLAG := $(if $(filter 1 true yes,$(DRY_RUN)),--dry-run,)
 FORCE_FLAG   := $(if $(filter 1 true yes,$(FORCE)),--force,)
 
-.PHONY: help install-validator sync dag-validate dag-compile dag-check-sync dag-check test-dag test-core test-cert test-m00 test-m01 test-m03 test-m05 test-m09 test-m10 test-m11 test-m13 test-all test scaffold-module cert-dry-run lint ci
+.PHONY: help install-validator sync dag-validate dag-compile dag-check-sync dag-check test-dag test-core test-cert test-m00 test-m01 test-m02 test-m03 test-m05 test-m09 test-m10 test-m11 test-m13 test-all test scaffold-module cert-dry-run lint ci
 
 help: ## Show available targets and overridable variables
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "  %-20s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -87,6 +87,9 @@ test-m00: ## Run M00 entry diagnostic and assessment tests (pure Python + NumPy)
 test-m01: ## Run M01 measure, L^p, and CF inversion tests on CPU float64
 	JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 $(PYTHON) -m pytest -v tests/test_m01_assessments.py modules/M01-measure-lp-foundations/tests/test_m01.py
 
+test-m02: ## Run M02 JAX autodiff, custom-VJP IFT, and recompilation tests on CPU float64
+	JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 $(PYTHON) -m pytest -v tests/test_m02_assessments.py modules/M02-jax-autodiff/tests/test_m02.py
+
 test-m03: ## Run M03 functional analysis, Besov, and Gagliardo tests on CPU float64
 	JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 $(PYTHON) -m pytest -v tests/test_m03_assessments.py modules/M03-functional-analysis-besov/tests/test_m03.py
 
@@ -105,7 +108,7 @@ test-m11: ## Run M11 inverse problems, NPE, ridge, and SBC tests on CPU float64
 test-m13: ## Run M13 Dependency Atlas capstone, blind audit, and track cert tests on CPU float64
 	JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 $(PYTHON) -m pytest -v tests/test_m13_assessments.py modules/M13-capstone-dependency-atlas/tests/test_m13.py
 
-test-all: test-dag test-core test-cert test-m00 test-m01 test-m03 test-m05 test-m09 test-m10 test-m11 test-m13 ## Run every repository and module test suite
+test-all: test-dag test-core test-cert test-m00 test-m01 test-m02 test-m03 test-m05 test-m09 test-m10 test-m11 test-m13 ## Run every repository and module test suite
 
 cert-dry-run: ## Issue and offline-verify a synthetic Foundations Micro-Credential PDF + JSON-LD
 	$(PYTHON) scripts/verify_certificate.py --dry-run-issue --dag "$(DAG_JSON)"

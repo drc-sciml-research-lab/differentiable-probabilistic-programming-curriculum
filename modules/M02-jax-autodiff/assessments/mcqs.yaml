@@ -1,0 +1,275 @@
+module_id: M2
+schema_ref: ../../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M2-MCQ-001
+  status: active
+  objective_ref: M2-LO1
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'Why does JAX require pure functions (no in-place array mutation or global mutable state) inside `jit`, `vmap`, and `grad`?'
+  options:
+    A:
+      text: 'Because JAX traces Python once into a functional IR (`jaxpr`); side effects run only at trace time and break replay, vectorization, and differentiation.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Hidden mutation or `print`/counter side effects are omitted or frozen after XLA compilation.'
+    B:
+      text: 'Because Python forbids mutating lists inside any function.'
+      correct: false
+      misconception_id: M2-MISC-01
+      feedback: 'Python allows mutation freely; it is JAX''s functional tracing semantics that disallow side effects.'
+    C:
+      text: 'Because pure functions execute only on GPUs.'
+      correct: false
+      misconception_id: M2-MISC-02
+      feedback: 'Purity applies identically across CPU, GPU, and TPU backends.'
+    D:
+      text: 'Because `jaxpr` eliminates floating-point round-off error.'
+      correct: false
+      misconception_id: M2-MISC-03
+      feedback: 'Floating-point precision is governed by dtype (`float32` vs `float64`), not purity.'
+- id: M2-MCQ-002
+  status: active
+  objective_ref: M2-LO1
+  bloom_level: apply
+  difficulty: foundational
+  stem: 'When calling a `@jax.jit`-compiled function sequentially on 4 arrays of shapes `(16,)`, `(16,)`, `(32,)`, and `(64,)`, how many XLA traces/compilations occur?'
+  options:
+    A:
+      text: '3 compilations — one per unique abstract shape `(16,)`, `(32,)`, and `(64,)`.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. The second `(16,)` call hits the compiled cache; each new shape triggers a fresh trace and compile.'
+    B:
+      text: '1 compilation shared across all 4 shapes.'
+      correct: false
+      misconception_id: M2-MISC-04
+      feedback: 'Standard `jax.jit` specializes on concrete array shapes unless padded to a static bound.'
+    C:
+      text: '4 compilations — JAX never caches compiled kernels.'
+      correct: false
+      misconception_id: M2-MISC-05
+      feedback: 'Repeated identical `(shape, dtype, static_arg)` signatures reuse the cached executable.'
+    D:
+      text: '0 compilations on CPU.'
+      correct: false
+      misconception_id: M2-MISC-06
+      feedback: 'XLA still traces and compiles on CPU.'
+- id: M2-MCQ-003
+  status: active
+  objective_ref: M2-LO1
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'Why must JAX code pass explicit split keys (`k1, k2 = jr.split(key)`) instead of reusing the same `key` across two draws?'
+  options:
+    A:
+      text: 'Because JAX PRNG functions are pure and deterministic: reusing the same `key` produces identical or strongly correlated random variates.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Splitting derives cryptographically independent subkeys deterministically while staying pure under `jit` and `vmap`.'
+    B:
+      text: 'Because reusing a key raises a `TypeError` at runtime.'
+      correct: false
+      misconception_id: M2-MISC-07
+      feedback: 'JAX does NOT raise an error when you accidentally reuse a key — making it a silent statistical bug!'
+    C:
+      text: 'Because `jr.split` queries OS entropy `/dev/urandom` on each call.'
+      correct: false
+      misconception_id: M2-MISC-08
+      feedback: '`jr.split` is 100% deterministic; given the same seed it yields bit-identical subkeys.'
+    D:
+      text: 'Because typed keys only work in `float32`.'
+      correct: false
+      misconception_id: M2-MISC-09
+      feedback: 'Typed keys work identically in `float32` and `float64`.'
+- id: M2-MCQ-004
+  status: active
+  objective_ref: M2-LO2
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'For a scalar loss $\mathcal{L}(z^*)$ evaluated at a fixed point $z^* = F(z^*, \theta)$, which adjoint equation defines the IFT backward pass?'
+  options:
+    A:
+      text: 'Solve $(I - J_z^\top) v = g$ where $g = \nabla_{z^*}\mathcal{L}$, then compute $\nabla_\theta \mathcal{L} = J_\theta^\top v$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Differentiating $z^* = F(z^*, \theta)$ gives $(I - J_z)\,dz^* = J_\theta\,d\theta$, whose transpose yields $(I - J_z^\top) v = g$.'
+    B:
+      text: 'Solve $(I + J_z) v = g$ directly without transposing.'
+      correct: false
+      misconception_id: M2-MISC-10
+      feedback: 'Both the sign (`-`, not `+`) and the transpose (`J_z^T` for reverse mode) are wrong.'
+    C:
+      text: 'Differentiate through all $K$ forward `while_loop` iterations automatically.'
+      correct: false
+      misconception_id: M2-MISC-11
+      feedback: 'JAX does not support reverse-mode AD through unbounded `jax.lax.while_loop` directly.'
+    D:
+      text: 'Set $\nabla_\theta \mathcal{L} = J_\theta^\top g$, ignoring $J_z$.'
+      correct: false
+      misconception_id: M2-MISC-12
+      feedback: 'Ignoring $(I - J_z^\top)^{-1}$ drops all indirect sensitivity through the equilibrium $z^*$.'
+- id: M2-MCQ-005
+  status: active
+  objective_ref: M2-LO2
+  bloom_level: evaluate
+  difficulty: intermediate
+  stem: 'What is the main memory advantage of `@jax.custom_vjp` IFT differentiation over unrolling $K = 200$ fixed-point iterations via `jax.lax.scan`?'
+  options:
+    A:
+      text: 'IFT saves only $z^*$ ($O(1)$ activation memory independent of iteration count $K$), whereas unrolled reverse-mode stores all $K$ intermediate iterates.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Both forward and backward loops run in constant memory regardless of how many iterations convergence takes.'
+    B:
+      text: 'IFT skips the forward solve completely.'
+      correct: false
+      misconception_id: M2-MISC-13
+      feedback: 'IFT still requires converging to $z^*$ in the forward pass before linearizing around it.'
+    C:
+      text: 'IFT works even when the Jacobian $I - J_z$ is singular.'
+      correct: false
+      misconception_id: M2-MISC-14
+      feedback: 'Singularity of $I - J_z$ violates the Implicit Function Theorem hypotheses.'
+    D:
+      text: 'Unrolled `lax.scan` requires zero memory for backward mode.'
+      correct: false
+      misconception_id: M2-MISC-15
+      feedback: 'Standard reverse-mode AD saves intermediate activations along the scan unless checkpointed or differentiated implicitly.'
+- id: M2-MCQ-006
+  status: active
+  objective_ref: M2-LO3
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'Why is the complex-step derivative $f''(x) \approx \operatorname{Im}[f(x + i h)] / h$ valid for $f(z) = \theta_0 \tanh(Wz + x) + \theta_1$ at $h = 10^{-20}$?'
+  options:
+    A:
+      text: 'Because $\tanh$ is real-analytic (holomorphic near $\mathbb{R}$) and complex step avoids subtractive cancellation in $f(x+h) - f(x)$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Matches `@jax.custom_vjp` IFT derivatives to `~1e-13` in `float64`.'
+    B:
+      text: 'Because complex step works identically on `abs(x)` and `max(x, 0)`.'
+      correct: false
+      misconception_id: M2-MISC-16
+      feedback: 'Non-holomorphic functions like `abs`, `max`, `ReLU`, and real comparisons break the Cauchy–Riemann equations and fail complex step.'
+    C:
+      text: 'Because `h = 1e-20` eliminates all truncation error even for finite differences.'
+      correct: false
+      misconception_id: M2-MISC-17
+      feedback: 'Real finite differences at `h = 1e-20` return identically `0.0` in `float64` because `x + h == x`!'
+    D:
+      text: 'Because complex numbers disable `jax.config.jax_enable_x64`.'
+      correct: false
+      misconception_id: M2-MISC-18
+      feedback: 'Complex step in `complex128` strictly requires `x64` enabled.'
+- id: M2-MCQ-007
+  status: active
+  objective_ref: M2-LO3
+  bloom_level: understand
+  difficulty: intermediate
+  stem: 'In `DampedFixedPointSolver(eqx.Module)`, why are `damping`, `tol`, and `max_iter` marked `eqx.field(static=True)`?'
+  options:
+    A:
+      text: 'So `eqx.filter_jit` and `eqx.filter_grad` treat them as static Python hyperparameters rather than differentiable JAX arrays.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Mixing non-array metadata with array leaves causes trace/grad errors unless filtered or marked static.'
+    B:
+      text: 'To prevent them from being read inside `__call__`.'
+      correct: false
+      misconception_id: M2-MISC-19
+      feedback: 'Static fields are read normally inside `__call__` as compile-time constants.'
+    C:
+      text: 'To force gradients w.r.t. `max_iter` to be computed.'
+      correct: false
+      misconception_id: M2-MISC-20
+      feedback: 'Integer iteration limits are non-differentiable and must stay static.'
+    D:
+      text: 'To double the precision of `w_mat`.'
+      correct: false
+      misconception_id: M2-MISC-21
+      feedback: '`static=True` controls PyTree partitioning, not floating-point precision.'
+- id: M2-MCQ-008
+  status: active
+  objective_ref: M2-LO4
+  bloom_level: apply
+  difficulty: foundational
+  stem: 'For a function $f: \mathbb{R}^{1000} \to \mathbb{R}^1$ (e.g. a training loss over 1000 parameters), which AD mode computes the full gradient $\nabla f$ in a single pass?'
+  options:
+    A:
+      text: 'Reverse-mode AD (`jax.grad` / `jax.vjp`), at cost $O(1)$ times a forward pass.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Reverse mode scales with output dimension ($m = 1$), whereas forward mode would require 1000 passes.'
+    B:
+      text: 'Forward-mode AD (`jax.jvp`), at cost $1$ pass.'
+      correct: false
+      misconception_id: M2-MISC-22
+      feedback: 'Each JVP yields one directional derivative (column of $J$), costing 1000 passes for the full gradient.'
+    C:
+      text: 'Central finite differences, at cost $2$ passes.'
+      correct: false
+      misconception_id: M2-MISC-23
+      feedback: 'Central differences require $2n = 2000$ evaluations and lose precision to cancellation.'
+    D:
+      text: 'Both modes require $1000$ passes identically.'
+      correct: false
+      misconception_id: M2-MISC-24
+      feedback: 'The whole power of backpropagation / reverse-mode AD is $O(1)$ cost for scalar-valued objectives.'
+- id: M2-MCQ-009
+  status: active
+  objective_ref: M2-LO4
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'What happens if you pass a `lambda` or Python function capturing a changing shape into `@jax.jit` inside a training loop?'
+  options:
+    A:
+      text: 'Every new shape or new `nondiff_argnums` constant forces XLA recompilation, slowing loops dramatically.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Always pad dynamic batches to fixed buckets or pass dynamic data as traced arrays instead of static constants.'
+    B:
+      text: 'JAX automatically fuses all shapes into one dynamic GPU kernel with zero overhead.'
+      correct: false
+      misconception_id: M2-MISC-25
+      feedback: 'XLA specializes executables statically by shape/dtype.'
+    C:
+      text: 'It silently skips executing the loop body.'
+      correct: false
+      misconception_id: M2-MISC-26
+      feedback: 'It executes correctly, just orders of magnitude slower due to repeated compilation.'
+    D:
+      text: 'It switches automatically from `float64` to `float32`.'
+      correct: false
+      misconception_id: M2-MISC-27
+      feedback: 'Recompilation does not silently alter dtype.'
+- id: M2-MCQ-010
+  status: active
+  objective_ref: M2-LO5
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'In `_solve_fp_bwd`, why does matrix-free fixed-point iteration `v_next = (1 - lam) * v + lam * (g + vjp_z(v))` converge cleanly when `||J_z||_2 < 1`?'
+  options:
+    A:
+      text: 'Because `||J_z^T||_2 = ||J_z||_2 < 1`, so the adjoint operator is also a strict contraction with unique solution $(I - J_z^\top)^{-1} g$, without ever materializing the $D \times D$ Jacobian matrix!'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Matrix-free VJPs make implicit differentiation scale to high-dimensional neural equilibrium layers.'
+    B:
+      text: 'Because `J_z^T` is always identically zero at a fixed point.'
+      correct: false
+      misconception_id: M2-MISC-28
+      feedback: 'At a fixed point $z^* = F(z^*)$, the residual is zero, not the Jacobian $J_z$.'
+    C:
+      text: 'Because `while_loop` ignores damping in the backward pass.'
+      correct: false
+      misconception_id: M2-MISC-29
+      feedback: 'Damping stabilizes convergence identically in both forward and adjoint loops.'
+    D:
+      text: 'Because `jax.vjp` automatically computes `np.linalg.inv(I - J_z)`.'
+      correct: false
+      misconception_id: M2-MISC-30
+      feedback: '`jax.vjp` applies vector-Jacobian products matrix-free; it never forms or inverts a dense matrix unless explicitly asked.'

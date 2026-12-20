@@ -1,0 +1,32 @@
+module_id: M2
+rubric_id: M2-default-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.8
+required_reviews:
+- self_audit
+required_sections:
+- problem_statement_and_hypotheses
+- ift_derivation_and_custom_vjp
+- gradcheck_and_recompilation_audit
+- unrolled_vs_ift_benchmark
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material AD or JAX purity gaps.
+  '2': Correct core solver with minor omissions.
+  '3': Rigorous, O(1)-memory, float64-gradchecked, and clearly benchmarked.
+criteria:
+- id: jax_purity_and_prng
+  weight: 0.25
+  description: Strictly pure transforms, typed PRNG splitting, and accurate XLA recompilation counting.
+- id: ift_and_custom_vjp
+  weight: 0.35
+  description: Derives and implements Equinox damped fixed-point solver with @jax.custom_vjp matching complex-step to <1e-10.
+- id: benchmark_and_tradeoffs
+  weight: 0.25
+  description: Compares unrolled lax.scan vs IFT on accuracy and CPU latency across damping/contraction regimes.
+- id: reproducibility_and_clarity
+  weight: 0.15
+  description: Clear plots, deterministic keys, and honest limitations (non-contractive maps, non-holomorphic branches).

@@ -1,0 +1,72 @@
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M2
+slug: jax-autodiff
+title: Functional-Pure Computing, JAX & Automatic Differentiation
+depth: 1
+tier: foundations
+status: active
+hours:
+  min: 16
+  max: 20
+tracks:
+- full_research
+- sciml_modeling
+prerequisites:
+  hard:
+  - M0
+  soft: []
+track_prereq_overrides: {}
+deliverable:
+  kind: jax_library_module
+  artifact: Equinox damped fixed-point solver with custom VJP (IFT) and XLA memory/latency micro-benchmark
+  stack:
+  - jax
+  - equinox
+mastery_gate:
+  mcq_min_score: 0.85
+  short_answer_rubric_min: 0.8
+  automated_tests:
+  - custom_vjp_vs_complex_step_gradcheck
+  - jit_recompilation_count
+  - prng_determinism
+pedagogy:
+  mode: worked_example_and_pf
+  entry_bypass: "Step 0 accordion in workbooks/jax_autodiff_lab.py collapses the IFT adjoint derivation."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M2-LO1
+  verb: Explain
+  statement: Explain pure-functional transformations (jit, vmap, grad, jacfwd/jacrev) and explicit typed PRNG key splitting in JAX.
+- id: M2-LO2
+  verb: Derive
+  statement: Derive the Implicit Function Theorem (IFT) VJP equation (I - J_z^T) v = g for differentiating fixed-point loops in O(1) activation memory.
+- id: M2-LO3
+  verb: Construct
+  statement: Construct an Equinox damped fixed-point solver with @jax.custom_vjp matching complex-step derivatives to < 1e-10 in float64.
+- id: M2-LO4
+  verb: Diagnose
+  statement: Diagnose XLA recompilation storms triggered by dynamic shapes/dtypes and measure exact trace counts with count_jit_compilations.
+- id: M2-LO5
+  verb: Benchmark
+  statement: Benchmark unrolled lax.scan differentiation against O(1)-memory custom-VJP IFT differentiation on latency, memory, and accuracy.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (jax.random.key), deterministic fixtures, recorded hardware/XLA metadata
+  max_notebook_runtime_seconds: 120
+  max_test_suite_seconds: 90
+  target_hardware: cpu
+  memory_limit_mb: 4096
+artifacts:
+  notes: notes/
+  workbooks: workbooks/jax_autodiff_lab.py
+  simulations: simulations/ift_recompilation_benchmark.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  calibrated_exemplars: assessments/rubrics/calibrated_exemplars.md
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m02.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md
