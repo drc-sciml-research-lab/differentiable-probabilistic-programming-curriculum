@@ -1,0 +1,255 @@
+module_id: M8
+schema_ref: ../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M8-MCQ-001
+  status: active
+  objective_ref: M8-LO1
+  stem: 'For Euler-Maruyama applied to geometric Brownian motion $dS_t = \mu S_t\,dt + \sigma S_t\,dW_t$, what are the theoretical strong ($L^2$ pathwise) and weak (expectation) convergence orders?'
+  options:
+    A:
+      text: 'Strong order $0.5$ and weak order $1.0$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Pathwise error scales as $O(\Delta t^{1/2})$, while errors in smooth expectations $\mathbb{E}[\phi(S_T)]$ cancel leading zero-mean fluctuations to give $O(\Delta t)$.'
+    B:
+      text: 'Strong order $1.0$ and weak order $0.5$.'
+      correct: false
+      misconception_id: M8-MISC-01
+      feedback: 'Strong convergence is always bounded above by weak convergence; Euler-Maruyama has weak order $1.0$ and strong order $0.5$.'
+    C:
+      text: 'Both strong and weak order equal $1.0$ identically for Euler-Maruyama.'
+      correct: false
+      misconception_id: M8-MISC-02
+      feedback: 'Strong order $1.0$ requires the Milstein correction term $\frac{1}{2}\sigma\sigma''((\Delta W)^2 - \Delta t)$.'
+    D:
+      text: 'Both strong and weak order equal $2.0$ like trapezoidal ODE quadrature.'
+      correct: false
+      misconception_id: M8-MISC-03
+      feedback: 'Brownian roughness ($H=1/2$) limits Euler-Maruyama strong order to $0.5$ and weak order to $1.0$.'
+- id: M8-MCQ-002
+  status: active
+  objective_ref: M8-LO1
+  stem: 'Why must coarse and fine Brownian increments be coupled (summed from the same underlying fine path) when estimating Euler-Maruyama strong convergence order?'
+  options:
+    A:
+      text: 'Strong error measures $\sqrt{\mathbb{E}[\lvert S_T^{\Delta t} - S_T \rvert^2]}$ on the same realization $\omega$; independent draws measure only sampling variance $O(1)$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Without coupling the same Wiener path, $S_T^{\Delta t}$ and $S_T$ remain uncorrelated and the error never shrinks as $\Delta t \to 0$.'
+    B:
+      text: 'Because `jax.lax.scan` crashes if two arrays have different PRNG keys.'
+      correct: false
+      misconception_id: M8-MISC-04
+      feedback: 'JAX permits arbitrary independent keys; coupling is strictly a probabilistic requirement of pathwise strong convergence.'
+    C:
+      text: 'To eliminate the Itô-Stratonovich drift correction $\frac{1}{2}\sigma^2$.'
+      correct: false
+      misconception_id: M8-MISC-05
+      feedback: 'The Itô exact solution always carries $-\frac{1}{2}\sigma^2 t$ regardless of how paths are coupled.'
+    D:
+      text: 'Because antithetic variates $(dW, -dW)$ cannot be used on exact GBM solutions.'
+      correct: false
+      misconception_id: M8-MISC-06
+      feedback: 'Antithetic pairs $(dW, -dW)$ apply cleanly to both Euler-Maruyama and exact GBM trajectories.'
+- id: M8-MCQ-003
+  status: active
+  objective_ref: M8-LO2
+  stem: 'Why does `jump_girsanov_guard` raise a `ValueError` whenever $\alpha < 2.0$ or `has_jumps=True`?'
+  options:
+    A:
+      text: 'Because Brownian Girsanov''s theorem requires equivalence to Wiener measure (continuous paths); jump-driven Lévy laws are mutually singular with Wiener measure, invalidating Gaussian path-space KL.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. The Radon-Nikodym derivative $d\mathbb{P}_{\text{Lévy}}/d\mathbb{P}_{\text{Wiener}}$ does not exist when discontinuous jumps are present.'
+    B:
+      text: 'Because Diffrax forbids differentiating any function containing `ValueError`.'
+      correct: false
+      misconception_id: M8-MISC-07
+      feedback: 'The guard encodes a measure-theoretic boundary condition before optimization ever begins.'
+    C:
+      text: 'Because $\alpha$-stable laws have zero density everywhere on $\mathbb{R}$.'
+      correct: false
+      misconception_id: M8-MISC-08
+      feedback: 'Univariate $\alpha$-stable distributions have smooth, positive marginal densities on $\mathbb{R}$; the singularity is between path-space measures.'
+    D:
+      text: 'Because Euler-Maruyama cannot simulate jump increments numerically.'
+      correct: false
+      misconception_id: M8-MISC-09
+      feedback: 'Euler-Maruyama simulates symmetric $\alpha$-stable jumps cleanly using $\Delta t^{1/\alpha}$ scaling.'
+- id: M8-MCQ-004
+  status: active
+  objective_ref: M8-LO2
+  stem: 'How does an $\alpha$-stable Lévy increment $L_{t+\Delta t} - L_t$ scale with the time step $\Delta t$?'
+  options:
+    A:
+      text: 'As $\Delta t^{1/\alpha}$ (recovering Brownian $\Delta t^{1/2}$ at $\alpha = 2$ and Cauchy $\Delta t^1$ at $\alpha = 1$).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Self-similarity of strictly stable Lévy processes dictates $(L_{\Delta t}) \stackrel{d}{=} \Delta t^{1/\alpha} L_1$.'
+    B:
+      text: 'As $\Delta t^{\alpha}$, shrinking slower for $\alpha = 2$ than for $\alpha = 1$.'
+      correct: false
+      misconception_id: M8-MISC-10
+      feedback: 'That inverts the exponent: at $\alpha = 2$ increments scale as $\Delta t^{1/2}$, not $\Delta t^2$.'
+    C:
+      text: 'Always as $\Delta t^{1/2}$ regardless of $\alpha \in (0, 2]$.'
+      correct: false
+      misconception_id: M8-MISC-11
+      feedback: 'Using $\Delta t^{1/2}$ for $\alpha < 2$ breaks infinite divisibility and makes the terminal distribution depend artificially on grid refinement $N$.'
+    D:
+      text: 'As $\Delta t^0 = 1$ (independent of step size).'
+      correct: false
+      misconception_id: M8-MISC-12
+      feedback: 'Unscaled i.i.d. draws blow up in distribution as the number of steps $N \to \infty$.'
+- id: M8-MCQ-005
+  status: active
+  objective_ref: M8-LO3
+  stem: 'Why can standard MSE / $L^2$ training loss produce exploding gradients or non-convergent updates on heavy-tailed $\alpha = 1.3$ Lévy-SDE samples?'
+  options:
+    A:
+      text: 'Because $\mathbb{E}[\lvert X \rvert^p] = \infty$ for all $p \ge \alpha$, so quadratic losses ($p = 2$) have infinite variance and arbitrarily large outlier gradients.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Replacing MSE with bounded ECF terms plus smoothed FLOM ($p < \alpha$) ensures finite expectations and stable gradients.'
+    B:
+      text: 'Because JAX automatically zeroes out gradients whenever $\alpha < 2$.'
+      correct: false
+      misconception_id: M8-MISC-13
+      feedback: 'JAX faithfully differentiates MSE into huge outlier-dominated gradients rather than zeroing them.'
+    C:
+      text: 'Because $\alpha = 1.3$ distributions have compact support $[-1, 1]$.'
+      correct: false
+      misconception_id: M8-MISC-14
+      feedback: 'Every $\alpha$-stable law with $\alpha < 2$ has power-law tails $\mathbb{P}(\lvert X \rvert > x) \sim c x^{-\alpha}$ over all of $\mathbb{R}$.'
+    D:
+      text: 'Because characteristic functions diverge to $\infty$ at real frequencies $\omega$.'
+      correct: false
+      misconception_id: M8-MISC-15
+      feedback: '$\lvert \mathbb{E}[e^{i\omega X}] \rvert \le 1$ is strictly bounded everywhere for every probability distribution, including Cauchy ($\alpha = 1$).'
+- id: M8-MCQ-006
+  status: active
+  objective_ref: M8-LO3
+  stem: 'Why does `ecf_flom_loss` compute $(x^2 + \varepsilon^2)^{p/2}$ with $\varepsilon = 10^{-4}$ instead of raw $\lvert x \rvert^p$ when $p = 0.6$?'
+  options:
+    A:
+      text: 'Because the derivative of $\lvert x \rvert^p$ for $0 < p < 1$ blows up as $\lvert x \rvert^{p-1} \to \infty$ at $x = 0$, whereas $(x^2 + \varepsilon^2)^{p/2}$ stays smooth with finite gradient everywhere.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Smoothing with $\varepsilon^2$ removes the cusp singularity at the origin while preserving the $O(\lvert x \rvert^p)$ tail behavior.'
+    B:
+      text: 'To turn a heavy-tailed $\alpha = 1.3$ distribution into a Gaussian distribution.'
+      correct: false
+      misconception_id: M8-MISC-16
+      feedback: 'Adding $\varepsilon^2 = 10^{-8}$ affects only a tiny neighborhood around $x=0$ and leaves the tail exponent unchanged.'
+    C:
+      text: 'Because `jnp.abs` does not exist in `jax.numpy`.'
+      correct: false
+      misconception_id: M8-MISC-17
+      feedback: '`jnp.abs` exists, yet differentiating `jnp.abs(x)**0.6` at `x=0` produces `NaN`/`Inf`.'
+    D:
+      text: 'To force the loss to equal zero when `pred_samples` is empty.'
+      correct: false
+      misconception_id: M8-MISC-18
+      feedback: 'The regularization addresses derivative blowup at $x = 0$, not empty arrays.'
+- id: M8-MCQ-007
+  status: active
+  objective_ref: M8-LO4
+  stem: 'In Diffrax, what object supplies reproducible, queryable Brownian increments across arbitrary adaptive or fixed step grids in a `NeuralSDE`?'
+  options:
+    A:
+      text: '`diffrax.VirtualBrownianTree`, which deterministically reconstructs consistent Wiener increments from a PRNG key via Lévy-bridge subdivision.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. `VirtualBrownianTree` provides $O(\log N)$-state deterministic access to the same continuous Brownian path regardless of step rejections.'
+    B:
+      text: 'A global mutable `np.random.randn()` call inside the vector field.'
+      correct: false
+      misconception_id: M8-MISC-19
+      feedback: 'Impure global NumPy RNG breaks JAX tracing, reproducibility, and path consistency across solver retries.'
+    C:
+      text: '`diffrax.Kvaerno3` without any `ControlTerm`.'
+      correct: false
+      misconception_id: M8-MISC-20
+      feedback: '`Kvaerno3` is a deterministic stiff ODE solver; stochastic forcing requires a Brownian path object inside a `ControlTerm`.'
+    D:
+      text: 'Passing `alpha = 1.0` into `jax.lax.lgamma`.'
+      correct: false
+      misconception_id: M8-MISC-21
+      feedback: '`lgamma` evaluates log-Gamma values and does not generate stochastic Brownian paths.'
+- id: M8-MCQ-008
+  status: active
+  objective_ref: M8-LO4
+  stem: 'What architectural limitation distinguishes a deterministic `CaputoFNODE` from a `LevyNeuralSDE` when scored on terminal samples of heavy-tailed anomalous diffusion via `ecf_flom_loss`?'
+  options:
+    A:
+      text: 'A deterministic `CaputoFNODE` maps a fixed initial condition $u_0$ to a single Dirac-delta terminal value (zero spread), so it captures algebraic memory drift but cannot match jump-induced dispersion or heavy tails.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Deterministic fractional ODEs require a stochastic forcing term (or latent initial-state distribution) to match heavy-tailed sample distributions.'
+    B:
+      text: '`CaputoFNODE` always produces Cauchy-distributed jumps automatically even without randomness.'
+      correct: false
+      misconception_id: M8-MISC-22
+      feedback: 'Without stochastic noise or jumps, a Caputo IVP solver produces a single deterministic trajectory.'
+    C:
+      text: '`CaputoFNODE` cannot be integrated on a Stynes graded mesh.'
+      correct: false
+      misconception_id: M8-MISC-23
+      feedback: '`CaputoFNODE` uses `make_graded_mesh` with `r = (2 - beta)/beta` directly inside `caputo_l1_solve`.'
+    D:
+      text: '`LevyNeuralSDE` is restricted strictly to $\alpha = 2.0$.'
+      correct: false
+      misconception_id: M8-MISC-24
+      feedback: '`LevyNeuralSDE` explicitly supports $\alpha < 2$ via Nolan $S^0$ `sample_alpha_stable` increments.'
+- id: M8-MCQ-009
+  status: active
+  objective_ref: M8-LO5
+  stem: 'Which model family is best suited for a system exhibiting continuous-path stochastic volatility with finite variance and Markovian dynamics?'
+  options:
+    A:
+      text: 'Brownian `NeuralSDE` (Diffrax `VirtualBrownianTree` + Itô/Stratonovich solver), where $\alpha = 2$ and $\beta = 1$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. When paths are continuous, finite-variance, and Markovian, Brownian Neural SDEs satisfy Wiener-measure assumptions cleanly.'
+    B:
+      text: 'Pure jump Cauchy `LevyNeuralSDE` with $\alpha = 1.0$.'
+      correct: false
+      misconception_id: M8-MISC-25
+      feedback: 'Cauchy jumps produce discontinuous trajectories and infinite mean/variance, mismatching continuous finite-variance dynamics.'
+    C:
+      text: 'Deterministic constant-coefficient linear ODE with zero diffusion.'
+      correct: false
+      misconception_id: M8-MISC-26
+      feedback: 'Zero diffusion cannot model stochastic volatility or pathwise uncertainty.'
+    D:
+      text: 'Brownian Girsanov KL applied to a Poisson compound-jump process.'
+      correct: false
+      misconception_id: M8-MISC-27
+      feedback: 'Girsanov KL against Wiener measure fails whenever jumps are present.'
+- id: M8-MCQ-010
+  status: active
+  objective_ref: M8-LO5
+  stem: 'When benchmarking `NeuralSDE` vs. `LevyNeuralSDE` on heavy-tailed $\alpha = 1.45$ synthetic data, why is matching the empirical characteristic function (ECF) insufficient on its own without checking temporal autocorrelation / memory?'
+  options:
+    A:
+      text: 'Marginal terminal-time ECF matches only the one-time distribution at $t=1$; distinguishing Markovian jumps ($\beta=1$) from fractional memory ($\beta<1$) requires multi-time lag/codifference or path diagnostics.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Two very different temporal dynamics can share identical single-time marginals; memory must be tested with lag-dependent statistics or multi-time paths.'
+    B:
+      text: 'Because the characteristic function does not uniquely determine a 1D marginal distribution.'
+      correct: false
+      misconception_id: M8-MISC-28
+      feedback: 'By Lévy''s uniqueness theorem, the full characteristic function uniquely determines the 1D marginal distribution.'
+    C:
+      text: 'Because `sin` and `cos` are not differentiable in JAX.'
+      correct: false
+      misconception_id: M8-MISC-29
+      feedback: '`jnp.sin` and `jnp.cos` are infinitely smooth everywhere in JAX.'
+    D:
+      text: 'Because `optax.adam` cannot minimize non-negative loss functions.'
+      correct: false
+      misconception_id: M8-MISC-30
+      feedback: '`optax.adam` minimizes arbitrary smooth non-negative objectives including `ecf_flom_loss`.'

@@ -19,7 +19,7 @@ SORT_FLAG    := $(if $(filter 1 true yes,$(SORT_KEYS)),--sort-keys,)
 DRY_RUN_FLAG := $(if $(filter 1 true yes,$(DRY_RUN)),--dry-run,)
 FORCE_FLAG   := $(if $(filter 1 true yes,$(FORCE)),--force,)
 
-.PHONY: help install-validator sync dag-validate dag-compile dag-check-sync dag-check test-dag test-core test-cert test-m00 test-m01 test-m02 test-m03 test-m04 test-m05 test-m06 test-m07 test-m09 test-m10 test-m11 test-m13 test-all test scaffold-module cert-dry-run lint ci
+.PHONY: help install-validator sync dag-validate dag-compile dag-check-sync dag-check test-dag test-core test-cert test-m00 test-m01 test-m02 test-m03 test-m04 test-m05 test-m06 test-m07 test-m08 test-m09 test-m10 test-m11 test-m13 test-all test scaffold-module cert-dry-run lint ci
 
 help: ## Show available targets and overridable variables
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "  %-20s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -105,6 +105,9 @@ test-m06: ## Run M06 NUTS heavy-tail, ELBO variance, tempered SMC, and SBC tests
 test-m07: ## Run M07 Mittag-Leffler, GL FFT custom-VJP, and Stynes graded L1 tests on CPU float64
 	JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 $(PYTHON) -m pytest -v tests/test_m07_assessments.py modules/M07-fractional-calculus-spectral/tests/test_m07.py
 
+test-m08: ## Run M08 Neural SDE, Levy-SDE, Caputo fNODE, Girsanov guard, and ECF/FLOM tests on CPU float64
+	JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 $(PYTHON) -m pytest -v tests/test_m08_assessments.py modules/M08-neural-sdes-levy-fnodes/tests/test_m08.py
+
 test-m09: ## Run M09 golden exemplar numerical and assessment tests on CPU float64
 	JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 $(PYTHON) -m pytest -v tests/test_m09_assessments.py modules/M09-lrd-heavy-tails-variance-trap/tests/test_m09.py
 
@@ -117,7 +120,7 @@ test-m11: ## Run M11 inverse problems, NPE, ridge, and SBC tests on CPU float64
 test-m13: ## Run M13 Dependency Atlas capstone, blind audit, and track cert tests on CPU float64
 	JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 $(PYTHON) -m pytest -v tests/test_m13_assessments.py modules/M13-capstone-dependency-atlas/tests/test_m13.py
 
-test-all: test-dag test-core test-cert test-m00 test-m01 test-m02 test-m03 test-m04 test-m05 test-m06 test-m07 test-m09 test-m10 test-m11 test-m13 ## Run every repository and module test suite
+test-all: test-dag test-core test-cert test-m00 test-m01 test-m02 test-m03 test-m04 test-m05 test-m06 test-m07 test-m08 test-m09 test-m10 test-m11 test-m13 ## Run every repository and module test suite
 
 cert-dry-run: ## Issue and offline-verify a synthetic Foundations Micro-Credential PDF + JSON-LD
 	$(PYTHON) scripts/verify_certificate.py --dry-run-issue --dag "$(DAG_JSON)"

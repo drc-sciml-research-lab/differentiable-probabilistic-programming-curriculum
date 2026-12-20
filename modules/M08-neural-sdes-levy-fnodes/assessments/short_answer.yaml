@@ -1,0 +1,49 @@
+module_id: M8
+status: active
+min_rubric_score: 0.8
+items:
+- id: M8-SA-001
+  kind: proof_sketch
+  status: active
+  objective_ref: M8-LO1
+  prompt: 'Distinguish strong vs. weak Euler-Maruyama convergence mathematically, and explain why coupled Brownian paths and antithetic pairs $(dW, -dW)$ improve empirical slope estimation on GBM.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'State strong error $\sqrt{\mathbb{E}[|X_T^{\Delta t} - X_T|^2]} = O(\Delta t^{1/2})$ vs. weak error $|\mathbb{E}[\phi(X_T^{\Delta t})] - \mathbb{E}[\phi(X_T)]| = O(\Delta t)$.'
+  - 'Explain why coupling is mandatory for strong error (independent paths give $O(1)$ error).'
+  - 'Explain how antithetic pairing cancels odd-order Monte Carlo variance in the weak mean.'
+- id: M8-SA-002
+  kind: theoretical_guard
+  status: active
+  objective_ref: M8-LO2
+  prompt: 'Explain in measure-theoretic terms why Brownian Girsanov path-space KL fails on a Lévy-driven Neural SDE with $\alpha < 2$, and justify `dt**(1/alpha)` increment scaling.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'State that jump-process path measures are mutually singular with Wiener measure (no Radon-Nikodym derivative).'
+  - 'Cite self-similarity $L_{\Delta t} \stackrel{d}{=} \Delta t^{1/\alpha} L_1$ recovering $\Delta t^{1/2}$ at $\alpha=2$.'
+- id: M8-SA-003
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M8-LO3
+  prompt: 'A student trains a `LevyNeuralSDE` ($\alpha=1.3$) with `loss = mean((pred - targ)**2) + mean(abs(pred)**0.6)`. Identify both mathematical/autodiff bugs and provide the smooth replacement.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Bug 1: MSE ($p=2 > \alpha=1.3$) has infinite theoretical variance/moment and causes exploding gradients (replace with bounded ECF loss).'
+  - 'Bug 2: `abs(pred)**0.6` has an unbounded derivative at `pred = 0` (replace with `(pred**2 + eps**2)**0.3`).'
+- id: M8-SA-004
+  kind: ablation_critique
+  status: active
+  objective_ref: M8-LO5
+  prompt: 'In an anomalous-diffusion ablation comparing `NeuralSDE`, `LevyNeuralSDE`, and deterministic `CaputoFNODE` under terminal ECF/FLOM loss, explain why `CaputoFNODE` scores poorly on pure $\alpha=1.45$ jumps and what hybrid architecture solves both memory and jumps.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Explain that deterministic `CaputoFNODE` outputs a point mass with zero jump variance.'
+  - 'Propose a fractional Lévy-driven architecture combining Caputo memory order $\beta \in (0,1)$ with $\alpha$-stable forcing ($\alpha \in (0,2)$), evaluated with multi-time statistics.'

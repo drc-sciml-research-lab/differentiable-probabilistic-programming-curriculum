@@ -1,0 +1,32 @@
+module_id: M8
+rubric_id: M8-default-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.8
+required_reviews:
+- self_audit
+required_sections:
+- problem_statement_and_regime
+- euler_maruyama_strong_weak
+- girsanov_guard_and_ecf_flom
+- anomalous_diffusion_ablation
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material stochastic-calculus or heavy-tail loss gaps.
+  '2': Correct ablation with minor omissions in convergence or guard rationale.
+  '3': Rigorous, seed-reproducible, Girsanov-guarded, and clearly analyzed.
+criteria:
+- id: stochastic_convergence
+  weight: 0.25
+  description: Verifies coupled antithetic GBM strong (~0.5) and weak (~1.0) Euler-Maruyama slopes.
+- id: girsanov_and_loss_design
+  weight: 0.3
+  description: Enforces jump_girsanov_guard and shows strictly finite ECF/FLOM gradients at alpha=1.3.
+- id: architecture_ablation
+  weight: 0.3
+  description: Compares Diffrax NeuralSDE, Nolan S^0 LevyNeuralSDE, and graded-L1 CaputoFNODE cleanly.
+- id: reproducibility_and_clarity
+  weight: 0.15
+  description: Deterministic PRNG keys, exact metrics logged, and multi-time limitations stated honestly.

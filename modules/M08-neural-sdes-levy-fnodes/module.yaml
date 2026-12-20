@@ -1,0 +1,76 @@
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M8
+slug: neural-sdes-levy-fnodes
+title: Neural SDEs, CDEs, Levy-SDEs & Fractional Neural Models
+depth: 5
+tier: convergence
+status: active
+hours:
+  min: 24
+  max: 28
+tracks:
+- full_research
+- sciml_modeling
+prerequisites:
+  hard:
+  - M7
+  soft:
+  - id: M6
+    relation: recommended_prior
+    rationale: VI/SBI context supports uncertainty-aware stochastic training objectives
+track_prereq_overrides: {}
+deliverable:
+  kind: mini_research_project
+  artifact: Equinox + Diffrax ablation comparing Neural SDE, Levy-driven SDE, and Caputo fNODE on anomalous-diffusion data with ECF/FLOM losses
+  stack:
+  - jax
+  - equinox
+  - diffrax
+mastery_gate:
+  mcq_min_score: 0.85
+  rubric_min_score: 0.8
+  automated_tests:
+  - strong_weak_order_sanity
+  - jump_girsanov_guard
+  - ecf_flom_loss_finite_grad_alpha_lt_2
+pedagogy:
+  mode: productive_failure_and_primm
+  entry_bypass: "Step 0 accordion in workbooks/neural_sdes_levy_fnodes_lab.py summarizes Ito vs. Stratonovich, Girsanov failure, and ECF/FLOM."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M8-LO1
+  verb: Verify
+  statement: Verify Euler-Maruyama strong (~0.5) and weak (~1.0) convergence orders on coupled antithetic GBM paths in float64.
+- id: M8-LO2
+  verb: Enforce
+  statement: Enforce jump_girsanov_guard rejecting Brownian Girsanov / Gaussian path-space KL objectives whenever alpha < 2.0 or jumps are present.
+- id: M8-LO3
+  verb: Design
+  statement: Design smooth differentiable ECF + FLOM training losses yielding strictly finite gradients for heavy-tailed alpha < 2 targets.
+- id: M8-LO4
+  verb: Build
+  statement: Build Equinox + Diffrax NeuralSDE, Nolan S^0 LevyNeuralSDE (dt^(1/alpha) scaling), and graded-L1 CaputoFNODE modules.
+- id: M8-LO5
+  verb: Evaluate
+  statement: Evaluate architectural strengths and failure modes across Brownian, jump-driven, and fractional-memory anomalous diffusion data.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (jax.random.key), deterministic fixtures, recorded hardware/XLA metadata
+  max_notebook_runtime_seconds: 120
+  max_test_suite_seconds: 90
+  target_hardware: cpu
+  memory_limit_mb: 4096
+artifacts:
+  notes: notes/
+  workbooks: workbooks/neural_sdes_levy_fnodes_lab.py
+  simulations: simulations/anomalous_diffusion_ablation.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  calibrated_exemplars: assessments/rubrics/calibrated_exemplars.md
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m08.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md
