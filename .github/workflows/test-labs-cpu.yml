@@ -7,9 +7,13 @@ on:
     paths:
       - "src/dpp_core/**"
       - "modules/**"
+      - "workbooks/**"
       - "scripts/scaffold_module.py"
+      - "scripts/run_full_research_audit.py"
       - "tests/test_dpp_core.py"
       - "tests/test_scaffold_module.py"
+      - "tests/test_full_research_track.py"
+      - "tests/test_full_research_workbook.py"
       - "tests/test_m00_assessments.py"
       - "tests/test_m01_assessments.py"
       - "tests/test_m02_assessments.py"
@@ -31,9 +35,13 @@ on:
     paths:
       - "src/dpp_core/**"
       - "modules/**"
+      - "workbooks/**"
       - "scripts/scaffold_module.py"
+      - "scripts/run_full_research_audit.py"
       - "tests/test_dpp_core.py"
       - "tests/test_scaffold_module.py"
+      - "tests/test_full_research_track.py"
+      - "tests/test_full_research_workbook.py"
       - "tests/test_m00_assessments.py"
       - "tests/test_m01_assessments.py"
       - "tests/test_m02_assessments.py"
@@ -67,7 +75,7 @@ env:
 
 jobs:
   pytest-labs-cpu:
-    name: JAX CPU float64 & M09 Golden Exemplar
+    name: JAX CPU float64 — All 14 Modules & full_research Track
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -82,11 +90,13 @@ jobs:
       - name: Sync locked environment
         run: uv sync --frozen --extra lab --extra dev
 
-      - name: Run dpp_core, scaffolder, M00, and M09 tests
+      - name: Run dpp_core, scaffolder, M00-M13, and full_research tests
         run: |
           uv run --frozen pytest -v \
             tests/test_scaffold_module.py \
             tests/test_dpp_core.py \
+            tests/test_full_research_track.py \
+            tests/test_full_research_workbook.py \
             tests/test_m00_assessments.py \
             modules/M00-entry-diagnostic/tests/test_m00.py \
             tests/test_m01_assessments.py \
@@ -115,3 +125,8 @@ jobs:
             modules/M12-capstone-neural-dynamics-engine/tests/test_m12.py \
             tests/test_m13_assessments.py \
             modules/M13-capstone-dependency-atlas/tests/test_m13.py
+
+      - name: Lint and strictly check all Marimo workbooks
+        run: |
+          uv run --frozen ruff check src scripts tests modules workbooks
+          uv run --frozen marimo check --strict modules/*/workbooks/*.py workbooks/*.py

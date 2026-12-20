@@ -6,7 +6,7 @@
 
 A rigorous, local-first, research-grade course platform integrating **measure-theoretic and functional-analytic intuition**, **numerical stability & operator analysis**, **functionally pure JAX scientific computing**, and **heavy-tailed / fractional / critical neural dynamics**—designed for personal research mastery first and clean commercialisation readiness second.
 
-> **Status:** All **14 modules (`M00`–`M13`)**, all **3 tracks** (`full_research`, `sciml_modeling`, `regularity_diagnostics`), and all **4 Open Badges 3.0 certificate tiers** are implemented, unit-tested, and browser-verified on CPU `float64`.
+> **Status:** `curriculum/dag.yaml` is **`active`**. All **14 modules (`M00`–`M13`)**, all **3 tracks** (including the unwaived **`full_research`** dual-capstone track), and all **4 Open Badges 3.0 certificate tiers** are implemented, unit-tested, linted, and browser-verified on CPU `float64`.
 
 ---
 
@@ -24,14 +24,15 @@ make ci
 # 3. Run all tests (DAG, scaffolder, dpp_core, dpp_cert, M09 numerical & assessment checks)
 JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 uv run --frozen pytest -v
 
-# 4. Issue & offline-verify a synthetic Foundations Micro-Credential (OB 3.0 JSON-LD + PDF)
-uv run --frozen python scripts/verify_certificate.py --dry-run-issue --dag curriculum/dag.json
+# 4. Issue & offline-verify synthetic OB 3.0 bundles for all 4 certificate tiers
+make cert-dry-run-all
 
-# 5. Launch the M09 golden exemplar interactive Marimo workbook
+# 5. Run the unwaived Full Research Track dual-capstone fellowship audit (M0-M13)
+JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 uv run --frozen python scripts/run_full_research_audit.py --no-plot
+JAX_ENABLE_X64=1 uv run --frozen marimo run workbooks/full_research_fellowship_lab.py
+
+# 6. Launch the M09 golden exemplar interactive Marimo workbook
 JAX_ENABLE_X64=1 uv run --frozen marimo edit modules/M09-lrd-heavy-tails-variance-trap/workbooks/variance_trap_lab.py
-
-# 6. Scaffold another module skeleton from curriculum/dag.yaml (dry-run preview)
-make scaffold-module ID=M5 DRY_RUN=1
 ```
 
 Linux GPU users can add the optional CUDA extra: `uv sync --extra lab --extra dev --extra cuda12`.
@@ -58,6 +59,7 @@ Canonical source of truth: [`curriculum/dag.yaml`](curriculum/dag.yaml) → comp
 - **Audit & Gap Matrix:** [`docs/audit-and-gap-matrix.md`](docs/audit-and-gap-matrix.md) *(initial scaffold preserved in git commit `4ada454c`)*
 - **Multi-Track Research Synthesis (Tracks A–D):** [`docs/research-synthesis.md`](docs/research-synthesis.md) & [`resources/bibliography.bib`](resources/bibliography.bib)
 - **Curriculum & Assessment Blueprint (`M00`–`M13`):** [`docs/curriculum-blueprint.md`](docs/curriculum-blueprint.md)
+- **Full Research Track Synthesis & Dual-Capstone Guide:** [`docs/full_research_track.md`](docs/full_research_track.md) · [`workbooks/full_research_fellowship_lab.py`](workbooks/full_research_fellowship_lab.py) · [`scripts/run_full_research_audit.py`](scripts/run_full_research_audit.py)
 - **Verifiable Certificate Spec (OB 3.0 / W3C VC 2.0):** [`docs/certificate-spec.md`](docs/certificate-spec.md)
 - **Architectural Decision Records:**
   - [`adr/0001-dag-manifest-single-source.md`](adr/0001-dag-manifest-single-source.md)

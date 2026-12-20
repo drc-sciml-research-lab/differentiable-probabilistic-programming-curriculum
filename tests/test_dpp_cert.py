@@ -117,10 +117,26 @@ def test_open_badge_schema_sha256_tamper_and_pdf(tmp_path: Path) -> None:
 
 
 def test_verify_cli_dry_run_issue() -> None:
-    proc = subprocess.run(
-        [sys.executable, str(VERIFY_CLI), "--dry-run-issue", "--dag", str(DAG_JSON), "--schema", str(OB_SCHEMA)],
-        capture_output=True,
-        text=True,
-    )
-    assert proc.returncode == 0, proc.stderr
-    assert "PASS: dry-run issued & verified foundations_micro" in proc.stdout
+    for tier_id in (
+        "foundations_micro",
+        "applied_practitioner_sciml",
+        "applied_practitioner_diagnostics",
+        "research_fellow",
+    ):
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(VERIFY_CLI),
+                "--dry-run-issue",
+                "--dag",
+                str(DAG_JSON),
+                "--schema",
+                str(OB_SCHEMA),
+                "--tier",
+                tier_id,
+            ],
+            capture_output=True,
+            text=True,
+        )
+        assert proc.returncode == 0, f"{tier_id} failed:\n{proc.stderr}"
+        assert f"PASS: dry-run issued & verified {tier_id}" in proc.stdout

@@ -19,7 +19,7 @@ SORT_FLAG    := $(if $(filter 1 true yes,$(SORT_KEYS)),--sort-keys,)
 DRY_RUN_FLAG := $(if $(filter 1 true yes,$(DRY_RUN)),--dry-run,)
 FORCE_FLAG   := $(if $(filter 1 true yes,$(FORCE)),--force,)
 
-.PHONY: help install-validator sync dag-validate dag-compile dag-check-sync dag-check test-dag test-core test-cert test-m00 test-m01 test-m02 test-m03 test-m04 test-m05 test-m06 test-m07 test-m08 test-m09 test-m10 test-m11 test-m12 test-m13 test-all test scaffold-module cert-dry-run lint ci
+.PHONY: help install-validator sync dag-validate dag-compile dag-check-sync dag-check test-dag test-core test-cert test-m00 test-m01 test-m02 test-m03 test-m04 test-m05 test-m06 test-m07 test-m08 test-m09 test-m10 test-m11 test-m12 test-m13 test-research test-all test scaffold-module cert-dry-run cert-dry-run-all lint ci
 
 help: ## Show available targets and overridable variables
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "  %-20s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -123,11 +123,19 @@ test-m12: ## Run M12 Neural Dynamics Engine capstone, figures_sha256, and OB 3.0
 test-m13: ## Run M13 Dependency Atlas capstone, blind audit, and track cert tests on CPU float64
 	JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 $(PYTHON) -m pytest -v tests/test_m13_assessments.py modules/M13-capstone-dependency-atlas/tests/test_m13.py
 
-test-all: test-dag test-core test-cert test-m00 test-m01 test-m02 test-m03 test-m04 test-m05 test-m06 test-m07 test-m08 test-m09 test-m10 test-m11 test-m12 test-m13 ## Run every repository and module test suite
+test-research: ## Run unwaived full_research cross-track synthesis and fellowship workbook tests on CPU float64
+	JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 $(PYTHON) -m pytest -v tests/test_full_research_track.py tests/test_full_research_workbook.py
+
+test-all: test-dag test-core test-cert test-m00 test-m01 test-m02 test-m03 test-m04 test-m05 test-m06 test-m07 test-m08 test-m09 test-m10 test-m11 test-m12 test-m13 test-research ## Run every repository, module, and cross-track test suite
 
 cert-dry-run: ## Issue and offline-verify a synthetic Foundations Micro-Credential PDF + JSON-LD
 	$(PYTHON) scripts/verify_certificate.py --dry-run-issue --dag "$(DAG_JSON)"
 
-lint: ## Run ruff linting and strict marimo workbook checks across src, scripts, tests, and modules
-	$(PYTHON) -m ruff check src scripts tests modules
-	$(PYTHON) -m marimo check --strict modules/*/workbooks/*.py
+cert-dry-run-all: ## Issue and offline-verify synthetic OB 3.0 bundles for all 4 certificate tiers
+	@for tier in foundations_micro applied_practitioner_sciml applied_practitioner_diagnostics research_fellow; do \
+		$(PYTHON) scripts/verify_certificate.py --dry-run-issue --dag "$(DAG_JSON)" --tier "$$tier" || exit 1; \
+	done
+
+lint: ## Run ruff linting and strict marimo workbook checks across src, scripts, tests, modules, and workbooks
+	$(PYTHON) -m ruff check src scripts tests modules workbooks
+	$(PYTHON) -m marimo check --strict modules/*/workbooks/*.py workbooks/*.py

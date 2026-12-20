@@ -55,5 +55,8 @@ jobs:
       - name: Run dpp_cert pytest suite
         run: uv run --frozen pytest -v tests/test_dpp_cert.py
 
-      - name: Dry-run certificate issuance and offline verification
-        run: uv run --frozen python scripts/verify_certificate.py --dry-run-issue --dag curriculum/dag.json
+      - name: Dry-run certificate issuance and offline verification (all 4 tiers)
+        run: |
+          for tier in foundations_micro applied_practitioner_sciml applied_practitioner_diagnostics research_fellow; do
+            uv run --frozen python scripts/verify_certificate.py --dry-run-issue --dag curriculum/dag.json --tier "$tier"
+          done
