@@ -1,0 +1,32 @@
+# Optional self-calibration & SRL study-contract rubric for M0 (validated against rubric.schema.json).
+# Note: M0's mastery gate in curriculum/dag.yaml checks mcq_min_score (0.75), coding_checks, and diagnostic_report.json.
+module_id: M0
+rubric_id: M0-default-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.75
+required_reviews:
+- self_audit
+required_sections:
+- baseline_diagnostic_summary
+- triggered_misconceptions_and_fixes
+- track_selection_and_cadence
+- first_week_execution_plan
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material mathematical, numerical, or assumption gaps.
+  '2': Correct core result with minor omissions or incomplete edge-case checks.
+  '3': Rigorous, reproducible, edge-case verified, and clearly documented.
+criteria:
+- id: diagnostic_honesty_and_completeness
+  weight: 0.3
+  description: All 12 MCQs and both pure-NumPy coding checks executed honestly from a fresh environment with recorded report_sha256.
+- id: misconception_remediation_plan
+  weight: 0.3
+  description: Every triggered M0-MISC-* item is linked to a concrete note section, simulation check, or targeted M1/M2 exercise.
+- id: numerical_hygiene_understanding
+  weight: 0.25
+  description: Articulates broadcasting, condition-number squaring, float64 precision, and Cauchy LLN failure accurately.
+- id: srl_contract_specificity
+  weight: 0.15
+  description: Commits to a realistic weekly hour budget, target track, and spaced retrieval schedule ([1, 5, 21, 60] days).

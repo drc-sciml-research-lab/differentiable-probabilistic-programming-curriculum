@@ -1,0 +1,333 @@
+# Diagnostic MCQ bank for M0 (validated against curriculum/schemas/mcq.schema.json).
+# 12 items = 3 per strand (M0-LO1 analysis, M0-LO2 linear_algebra, M0-LO3 probability, M0-LO4 python_numpy).
+# Every distractor maps to a unique named misconception_id (M0-MISC-01..M0-MISC-36) with remediation feedback.
+# Note: All strings use single-quoted YAML scalars so LaTeX backslashes (\frac, \theta, \infty, \bar) stay literal.
+module_id: M0
+schema_ref: ../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.75
+items:
+- id: M0-MCQ-001
+  status: active
+  objective_ref: M0-LO1
+  bloom_level: analyze
+  difficulty: foundational
+  stem: 'For which values of the real exponent $p$ does the improper integral $\int_1^\infty x^{-p}\,dx$ converge to a finite real number?'
+  options:
+    A:
+      text: '$p > 1$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. For $p \neq 1$, an antiderivative is $\frac{x^{1-p}}{1-p}$, which vanishes as $x \to \infty$ iff $1 - p < 0$ (i.e., $p > 1$). At $p = 1$, $\ln(x)$ diverges.'
+    B:
+      text: '$p \ge 1$ (including the harmonic boundary $p = 1$).'
+      correct: false
+      misconception_id: M0-MISC-01
+      feedback: 'Misconception (Harmonic Tail Convergence): At $p = 1$, $\int_1^R x^{-1}\,dx = \ln(R) \to +\infty$. Decaying to zero is necessary but not sufficient for integrability.'
+    C:
+      text: '$p > 0$, because $x^{-p} \to 0$ as $x \to \infty$.'
+      correct: false
+      misconception_id: M0-MISC-02
+      feedback: 'Misconception (Vanishing Integrand Implies Integrability): For $0 < p \le 1$, $x^{-p}$ shrinks to $0$ too slowly; the area under the curve diverges.'
+    D:
+      text: '$p < 1$, matching the convergence condition near $x = 0$.'
+      correct: false
+      misconception_id: M0-MISC-03
+      feedback: 'Misconception (Swapping Zero and Infinity Boundaries): $p < 1$ governs $\int_0^1 x^{-p}\,dx$ near the origin, whereas $p > 1$ governs $\int_1^\infty x^{-p}\,dx$ at infinity.'
+- id: M0-MCQ-002
+  status: active
+  objective_ref: M0-LO1
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'Consider $\int_1^\infty \frac{(\ln x)^2}{x^{1 + \varepsilon}}\,dx$ for an arbitrarily small $\varepsilon > 0$. Does this integral converge?'
+  options:
+    A:
+      text: 'Yes, for every $\varepsilon > 0$, because $(\ln x)^2 = o(x^{\varepsilon/2})$ as $x \to \infty$, leaving an integrable $x^{-(1 + \varepsilon/2)}$ tail.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Any positive power dominates every power of $\ln x$. Comparing against $C\,x^{-(1 + \varepsilon/2)}$ proves convergence for every $\varepsilon > 0$ — the exact mechanism behind finite log-moments for all $\alpha > 0$.'
+    B:
+      text: 'No, because $(\ln x)^2$ grows without bound as $x \to \infty$.'
+      correct: false
+      misconception_id: M0-MISC-04
+      feedback: 'Misconception (Unbounded Numerator Kills Integrability): Growth of $(\ln x)^2$ is strictly dominated by $x^{\varepsilon/2}$ for every $\varepsilon > 0$, so the quotient still decays faster than $x^{-1}$.'
+    C:
+      text: 'Only when $\varepsilon > 2$, to cancel the exponent $2$ in $(\ln x)^2$.'
+      correct: false
+      misconception_id: M0-MISC-05
+      feedback: 'Misconception (Treating Log Powers as Algebraic Powers): $(\ln x)^2$ grows exponentially slower than $x^2$. You do not need $\varepsilon > 2$; any $\varepsilon > 0$ suffices.'
+    D:
+      text: 'Only when $\varepsilon \ge 1$, because the denominator must be at least $x^2$.'
+      correct: false
+      misconception_id: M0-MISC-06
+      feedback: 'Misconception (Integer Threshold Bias): Integrability transitions at $1 + \varepsilon > 1$, not $1 + \varepsilon \ge 2$. Every fractional $\varepsilon > 0$ yields a finite tail integral.'
+- id: M0-MCQ-003
+  status: active
+  objective_ref: M0-LO1
+  bloom_level: evaluate
+  difficulty: intermediate
+  stem: 'Let $F(\theta) = \int_0^1 f(x, \theta)\,dx$. Under which classical condition is differentiating under the integral sign $F''(\theta) = \int_0^1 \frac{\partial f}{\partial \theta}(x, \theta)\,dx$ rigorously guaranteed?'
+  options:
+    A:
+      text: 'Whenever $\left|\frac{\partial f}{\partial \theta}(x, \theta)\right| \le g(x)$ for an integrable dominating function $g$ with $\int_0^1 g(x)\,dx < \infty$ (Dominated Convergence).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. By the Mean Value Theorem and Lebesgue Dominated Convergence, an integrable dominating envelope $g(x)$ independent of $\theta$ permits swapping $\frac{d}{d\theta}$ and the integral (essential for M6 pathwise gradients).'
+    B:
+      text: 'Whenever $f(x, \theta)$ is continuous in $\theta$ for each fixed $x$, even if $\frac{\partial f}{\partial \theta}$ blows up non-integrably.'
+      correct: false
+      misconception_id: M0-MISC-07
+      feedback: 'Misconception (Pointwise Continuity Suffices for Exchange): Without a uniform integrable bound, moving spikes (e.g., indicator steps) break interchange of limit and integral.'
+    C:
+      text: 'Whenever $f(x, \theta)$ is bounded, regardless of whether $\frac{\partial f}{\partial \theta}$ exists almost everywhere.'
+      correct: false
+      misconception_id: M0-MISC-08
+      feedback: 'Misconception (Bounded Value Implies Bounded Derivative): A bounded step function $\theta \mapsto \mathbf{1}_{x < \theta}$ has a distributional Dirac derivative; naive pathwise AD drops the boundary jump term.'
+    D:
+      text: 'It is always valid for any numerical function once discretized on a finite grid.'
+      correct: false
+      misconception_id: M0-MISC-09
+      feedback: 'Misconception (Finite Sum Justifies Continuous Exchange): Discretization allows finite-sum differentiation, but if the continuous limit violates domination, gradients diverge or bias as the grid refines.'
+- id: M0-MCQ-004
+  status: active
+  objective_ref: M0-LO2
+  bloom_level: evaluate
+  difficulty: foundational
+  stem: 'You need the eigenvalues and eigenvectors of a real symmetric positive-definite (SPD) covariance matrix $\Sigma$. Why should you call `np.linalg.eigh(Sigma)` instead of `np.linalg.eig(Sigma)`?'
+  options:
+    A:
+      text: 'Because `eigh` exploits symmetry to guarantee exact real sorted eigenvalues and orthonormal eigenvectors, avoiding spurious tiny imaginary parts and non-orthogonal degenerate vectors.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. `eigh` runs symmetric tridiagonal reduction, guaranteeing real sorted eigenvalues and machine-precision orthogonality $\|Q^\top Q - I\|_F \approx \varepsilon_{\mathrm{mach}}$.'
+    B:
+      text: 'Because `eig` cannot compute eigenvalues of positive-definite matrices.'
+      correct: false
+      misconception_id: M0-MISC-10
+      feedback: 'Misconception (`eig` Rejects SPD Matrices): `eig` accepts any square matrix, including SPD matrices, but uses a general non-symmetric solver that can return complex noise like `1e-16j` and loses orthogonality.'
+    C:
+      text: 'Because `eigh` works on arbitrary non-symmetric square matrices faster than `eig`.'
+      correct: false
+      misconception_id: M0-MISC-11
+      feedback: 'Misconception (`eigh` Checks Symmetry Automatically): `eigh` reads only one triangle (default lower) and silently treats any matrix as symmetric — passing a non-symmetric matrix produces silently wrong answers.'
+    D:
+      text: 'Because `eigh` guarantees the matrix is SPD even if negative eigenvalues exist.'
+      correct: false
+      misconception_id: M0-MISC-12
+      feedback: 'Misconception (`eigh` Enforces Positive Definiteness): `eigh` handles indefinite and negative-definite symmetric matrices too; you must explicitly check $\lambda_{\min} > 0$ to verify SPD.'
+- id: M0-MCQ-005
+  status: active
+  objective_ref: M0-LO2
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'A design matrix $A$ has 2-norm condition number $\kappa_2(A) = 10^8$ in `float64` ($\varepsilon_{\mathrm{mach}} \approx 2.2 \times 10^{-16}$). What happens if you solve $\min_x \|Ax - b\|_2$ using the normal equations $(A^\top A)x = A^\top b$?'
+  options:
+    A:
+      text: 'Forming $A^\top A$ squares the condition number to $\kappa_2(A^\top A) = 10^{16}$, destroying virtually all 16 digits of `float64` precision; QR or SVD (`lstsq`) should be used instead.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Normal equations satisfy $\kappa_2(A^\top A) = \kappa_2(A)^2$. At $\kappa_2(A) = 10^8$, rounding errors amplify by $10^{16} \approx \varepsilon_{\mathrm{mach}}^{-1}$, erasing all significant digits. Run `simulations/calibration_traps.py` to compare QR/SVD vs. normal equations.'
+    B:
+      text: 'Normal equations halve the condition number because $A^\top A$ is symmetric.'
+      correct: false
+      misconception_id: M0-MISC-13
+      feedback: 'Misconception (Symmetry Improves Conditioning): The singular values of $A^\top A$ are $\sigma_i^2$, so $\sigma_{\max}^2 / \sigma_{\min}^2 = \kappa_2(A)^2$ — strictly worse, never better.'
+    C:
+      text: 'It loses zero digits compared to QR/SVD because `float64` is exact up to $10^{308}$.'
+      correct: false
+      misconception_id: M0-MISC-14
+      feedback: 'Misconception (Exponent Range Equals Precision): $10^{308}$ is the overflow range; IEEE-754 `float64` holds only $\approx 15.95$ decimal digits of mantissa precision ($\varepsilon_{\mathrm{mach}} \approx 2.2 \times 10^{-16}$).'
+    D:
+      text: 'It only fails if $b = 0$.'
+      correct: false
+      misconception_id: M0-MISC-15
+      feedback: 'Misconception (Ill-Conditioning Requires Zero RHS): Condition-number amplification affects arbitrary noisy right-hand sides $b$ and rounding errors introduced during matrix multiplication.'
+- id: M0-MCQ-006
+  status: active
+  objective_ref: M0-LO2
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'Consider the linear ODE system $y''(t) = A y(t)$ where $A$ is a real $2 \times 2$ matrix with eigenvalues $\lambda_1 = -1000$ and $\lambda_2 = -0.1$. Which statement accurately describes its asymptotic behaviour and numerical character?'
+  options:
+    A:
+      text: 'All trajectories decay asymptotically to $0$ ($\operatorname{Re}(\lambda_i) < 0$), and the system is stiff (stiffness ratio $10^4$), requiring small explicit steps or an A-/L-stable implicit solver.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Strictly negative real parts ensure asymptotic stability, while the wide timescale separation $|-1000 / (-0.1)| = 10^4$ forces explicit Euler to take tiny steps $h < 0.002$ even after the fast transient dies out.'
+    B:
+      text: 'Trajectories explode to infinity because $|\lambda_1| = 1000 > 1$.'
+      correct: false
+      misconception_id: M0-MISC-16
+      feedback: 'Misconception (Discrete vs. Continuous Stability Region): $|\lambda| < 1$ is the discrete-time map condition $y_{k+1} = A y_k$. For continuous-time ODEs $y'' = A y$, stability requires $\operatorname{Re}(\lambda) < 0$.'
+    C:
+      text: 'The fast mode $\lambda_1 = -1000$ stops constraining explicit step size as soon as $e^{-1000t}$ vanishes.'
+      correct: false
+      misconception_id: M0-MISC-17
+      feedback: 'Misconception (Decayed Mode Stops Limiting Step Size): Explicit stability depends on $h\lambda_1$ remaining inside the stability region forever; any rounding perturbation immediately excites the $-1000$ mode and blows up.'
+    D:
+      text: 'The matrix is singular because $\lambda_2 = -0.1$ is close to zero.'
+      correct: false
+      misconception_id: M0-MISC-18
+      feedback: 'Misconception (Small Nonzero Eigenvalue Means Singular): $\det(A) = (-1000)(-0.1) = +100 \neq 0$, so $A$ is invertible (and SPD if symmetric); the issue is stiffness ratio, not rank deficiency.'
+- id: M0-MCQ-007
+  status: active
+  objective_ref: M0-LO3
+  bloom_level: analyze
+  difficulty: foundational
+  stem: 'Let $X_1, \dots, X_N$ be i.i.d. standard $\mathrm{Cauchy}(0, 1)$ random variables with density $p(x) = \frac{1}{\pi(1 + x^2)}$. As $N$ grows from $100$ to $100{,}000$, what happens to the distribution of the sample mean $\bar{X}_N$?'
+  options:
+    A:
+      text: 'It stays identically $\mathrm{Cauchy}(0, 1)$ for every $N \ge 1$ — averaging fails to concentrate because $\mathbb{E}[|X|] = \infty$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Because $\phi_X(t) = e^{-|t|}$, $\phi_{\bar{X}_N}(t) = \bigl(e^{-|t/N|}\bigr)^N = e^{-|t|}$. The Law of Large Numbers fails completely; use the sample median instead.'
+    B:
+      text: 'It converges in distribution to a Gaussian $\mathcal{N}(0, 1/N)$ by the Central Limit Theorem.'
+      correct: false
+      misconception_id: M0-MISC-19
+      feedback: 'Misconception (Universal CLT): The classical CLT requires finite variance ($\sigma^2 < \infty$). Cauchy has infinite mean AND infinite variance, so the sample mean never becomes Gaussian.'
+    C:
+      text: 'Its width shrinks more slowly than Gaussian, at rate $O(N^{-1/4})$.'
+      correct: false
+      misconception_id: M0-MISC-20
+      feedback: 'Misconception (Slower Concentration for Cauchy): For $\alpha \in (1, 2)$, the mean concentrates slower than $N^{-1/2}$, namely $N^{1/\alpha - 1}$. At $\alpha = 1$ (Cauchy), $1/\alpha - 1 = 0$ — zero shrinkage.'
+    D:
+      text: 'It converges to $0$ almost surely by symmetry of the Cauchy density.'
+      correct: false
+      misconception_id: M0-MISC-21
+      feedback: 'Misconception (Symmetry Guarantees Mean Zero): Symmetry does not create integrability. Because $\int |x|\,p(x)\,dx = \infty$, the Cauchy mean is undefined, not $0$.'
+- id: M0-MCQ-008
+  status: active
+  objective_ref: M0-LO3
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'Suppose $X \sim \mathcal{N}(0, 1)$ and we transform $Y = \exp(X)$ to obtain a LogNormal random variable on $(0, \infty)$. What is the exact probability density $p_Y(y)$?'
+  options:
+    A:
+      text: '$p_Y(y) = p_X(\ln y)\cdot \frac{1}{y}$, because the change-of-variables Jacobian is $\left|\frac{dx}{dy}\right| = \left|\frac{d(\ln y)}{dy}\right| = \frac{1}{y}$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Probability mass is conserved: $p_Y(y)\,dy = p_X(x)\,dx$, giving $p_Y(y) = p_X(\ln y)/y$. Omitting this Jacobian destroys HMC/NUTS target normalization on constrained parameters (M6).'
+    B:
+      text: '$p_Y(y) = p_X(\ln y)$, substituting $x = \ln y$ directly.'
+      correct: false
+      misconception_id: M0-MISC-22
+      feedback: 'Misconception (Missing Jacobian Factor): Substituting without $\left|\frac{dx}{dy}\right|$ leaves a function that does not even integrate to $1$; densities transform as differential 1-forms, not raw scalars.'
+    C:
+      text: '$p_Y(y) = p_X(\ln y)\cdot y$, multiplying by the forward derivative $\frac{dy}{dx} = e^x = y$.'
+      correct: false
+      misconception_id: M0-MISC-23
+      feedback: 'Misconception (Inverted Jacobian): You must divide by $\left|\frac{dy}{dx}\right|$ (i.e., multiply by $\left|\frac{dx}{dy}\right| = \frac{1}{y}$), because stretching the axis thins out probability density.'
+    D:
+      text: '$p_Y(y) = \frac{p_X(\exp(y))}{y}$.'
+      correct: false
+      misconception_id: M0-MISC-24
+      feedback: 'Misconception (Forward vs. Inverse Map): Densities are evaluated at the inverse map $x = g^{-1}(y) = \ln y$, not $g(y) = \exp(y)$.'
+- id: M0-MCQ-009
+  status: active
+  objective_ref: M0-LO3
+  bloom_level: analyze
+  difficulty: foundational
+  stem: 'Let $X \sim \mathcal{N}(0, 1)$ and define $Y = X^2$. Which statement is mathematically true?'
+  options:
+    A:
+      text: '$\operatorname{Cov}(X, Y) = 0$ (zero linear correlation), yet $X$ and $Y$ are strongly dependent (knowing $X$ determines $Y$ exactly).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. $\mathbb{E}[XY] = \mathbb{E}[X^3] = 0$ by symmetry and $\mathbb{E}[X] = 0$, so Pearson correlation is $0$ even though $Y$ is a deterministic function of $X$.'
+    B:
+      text: 'Because $\operatorname{Cov}(X, Y) = 0$, $X$ and $Y$ are statistically independent.'
+      correct: false
+      misconception_id: M0-MISC-25
+      feedback: 'Misconception (Uncorrelated Implies Independent): That equivalence holds only when $(X, Y)$ are jointly Gaussian. Here $Y = X^2$ is non-Gaussian, so zero correlation misses exact quadratic dependence.'
+    C:
+      text: '$\operatorname{Cov}(X, Y)$ is strictly positive because $X^2 \ge 0$.'
+      correct: false
+      misconception_id: M0-MISC-26
+      feedback: 'Misconception (Positive Target Forces Positive Covariance): $X$ takes symmetric negative and positive values, canceling negative and positive products $X \cdot X^2$ identically.'
+    D:
+      text: '$\operatorname{Cov}(X, Y)$ is undefined because $X^2$ has infinite variance.'
+      correct: false
+      misconception_id: M0-MISC-27
+      feedback: 'Misconception (Quadratic Gaussian Lacks Variance): $Y = X^2 \sim \chi^2_1$ has finite mean $1$ and finite variance $2$ (all Gaussian moments are finite).'
+- id: M0-MCQ-010
+  status: active
+  objective_ref: M0-LO4
+  bloom_level: apply
+  difficulty: foundational
+  stem: 'In NumPy, array `a` has shape `(100, 1)` and array `b` has shape `(100,)`. What is the shape of `a - b`?'
+  options:
+    A:
+      text: '`(100, 100)` — right-aligned broadcasting prepends a leading `1` to `b` giving `(1, 100)`, then expands both axes to `(100, 100)`.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. NumPy aligns trailing dimensions, so `(100, 1)` and `(1, 100)` silently outer-broadcast to `(100, 100)` — a classic memory-blowup and wrong-loss bug. Always assert `ndim` and shape explicitly.'
+    B:
+      text: '`(100, 1)`, keeping the shape of the left operand.'
+      correct: false
+      misconception_id: M0-MISC-28
+      feedback: 'Misconception (Left Operand Shape Dominates): Broadcasting takes the elementwise max along right-aligned axes, not the left operand shape.'
+    C:
+      text: '`(100,)`, squeezing out the singleton dimension automatically.'
+      correct: false
+      misconception_id: M0-MISC-29
+      feedback: 'Misconception (Implicit Squeeze): NumPy never drops size-1 dimensions during binary arithmetic; it expands them to match the other operand.'
+    D:
+      text: '`ValueError`: operands could not be broadcast together.'
+      correct: false
+      misconception_id: M0-MISC-30
+      feedback: 'Misconception (Shape Mismatch Always Raises): `(100, 1)` and `(100,)` are broadcast-compatible in NumPy — which is precisely why this bug fails silently instead of crashing.'
+- id: M0-MCQ-011
+  status: active
+  objective_ref: M0-LO4
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'You want to compute row-wise softmax on logits `Z = np.array([[1000.0, 1001.0]])` in `float64` without producing `NaN`. Which formula is numerically exact and overflow-safe?'
+  options:
+    A:
+      text: 'Shift by $m = \max_j Z_{ij}$ (`keepdims=True`), then compute $\frac{\exp(Z_{ij} - m)}{\sum_k \exp(Z_{ik} - m)}$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Subtracting the row maximum shifts the largest exponent to $e^0 = 1$ while leaving exact ratios unchanged (yielding $\approx [0.2689, 0.7311]$ instead of $\infty / \infty = \mathrm{NaN}$).'
+    B:
+      text: 'Compute $\frac{\exp(Z)}{\sum \exp(Z)}$ directly because `float64` handles `1000`.'
+      correct: false
+      misconception_id: M0-MISC-31
+      feedback: 'Misconception (`float64` Absorbs `exp(1000)`): $\exp(710)$ already overflows IEEE-754 `float64` ($\approx 1.8 \times 10^{308}$) to $+\infty$, turning $\infty / \infty$ into `NaN`.'
+    C:
+      text: 'Clip `Z` to `[-50, 50]` before calling `np.exp(Z)`.'
+      correct: false
+      misconception_id: M0-MISC-32
+      feedback: 'Misconception (Clipping Preserves Softmax): Clipping both `1000` and `1001` to `50` yields `[0.5, 0.5]` instead of the true `[0.2689, 0.7311]`, silently corrupting gradients and probabilities.'
+    D:
+      text: 'Add $10^{-12}$ to the denominator: $\frac{\exp(Z)}{\sum \exp(Z) + 10^{-12}}$.'
+      correct: false
+      misconception_id: M0-MISC-33
+      feedback: 'Misconception (Epsilon Fixes Overflow): Adding $+10^{-12}$ prevents division by $0$ (underflow), not $\infty / \infty = \mathrm{NaN}$ (overflow).'
+- id: M0-MCQ-012
+  status: active
+  objective_ref: M0-LO4
+  bloom_level: evaluate
+  difficulty: foundational
+  stem: 'Why does this curriculum require pure functions (no in-place mutation of inputs or hidden global RNG state) even before introducing JAX?'
+  options:
+    A:
+      text: 'Because deterministic pure functions make results independent of cell execution order, trivially testable with `pytest`, and directly compatible with JAX transformations (`jit`, `vmap`, `grad`).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Functional purity eliminates hidden state bugs (Pimentel et al., 2019) and maps 1-to-1 onto JAX''s tracing and explicit PRNG key-splitting model (M2).'
+    B:
+      text: 'Because NumPy raises a `SyntaxError` on in-place array updates inside functions.'
+      correct: false
+      misconception_id: M0-MISC-34
+      feedback: 'Misconception (NumPy Forbids Mutation): NumPy permits in-place mutation freely, which is why silent aliasing bugs happen unless you adopt functional style deliberately.'
+    C:
+      text: 'Because pure functions eliminate all floating-point round-off error.'
+      correct: false
+      misconception_id: M0-MISC-35
+      feedback: 'Misconception (Purity Removes Round-Off): IEEE-754 rounding still occurs inside pure functions; purity guarantees determinism and composability, not infinite precision.'
+    D:
+      text: 'Because global `np.random.seed(0)` produces identical independent streams automatically across parallel threads.'
+      correct: false
+      misconception_id: M0-MISC-36
+      feedback: 'Misconception (Global Seed Is Parallel-Safe): Shared mutable global RNG state creates race conditions and call-order dependence; pass explicit `Generator` / `jax.random.key` objects instead.'

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import py_compile
+import subprocess
+import sys
 from pathlib import Path
 
 import yaml
@@ -75,6 +77,14 @@ def test_m09_python_files_compile_and_marimo_contract() -> None:
     assert "mo.ui.run_button" in wb_text
     assert "mo.stop" in wb_text
     assert "jax.block_until_ready" in wb_text
+
+    check_res = subprocess.run(
+        [sys.executable, "-m", "marimo", "check", "--strict", str(wb)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert check_res.returncode == 0, f"marimo check --strict failed:\n{check_res.stdout}\n{check_res.stderr}"
 
     sim_text = sim.read_text(encoding="utf-8")
     assert sim_text.startswith("# /// script")

@@ -1,0 +1,75 @@
+# Active module metadata for M0 (canonical DAG edges/hours live in curriculum/dag.yaml).
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M0
+slug: entry-diagnostic
+directory: M00-entry-diagnostic
+title: Entry Diagnostic & Calibration
+depth: 0
+tier: entry
+status: active
+hours:
+  min: 2
+  max: 4
+tracks:
+- full_research
+- sciml_modeling
+- regularity_diagnostics
+prerequisites:
+  hard: []
+  soft: []
+track_prereq_overrides: {}
+theory_gates: []
+deliverable:
+  kind: diagnostic
+  artifact: Distractor-mapped remediation profile routing learners to M1, M2, or both
+  stack:
+  - python
+  - numpy
+mastery_gate:
+  mcq_min_score: 0.75
+  coding_checks:
+  - array_broadcasting
+  - eigendecomposition_sanity
+  rubric_min_score: null
+  gate_artifacts:
+  - diagnostic_report.json
+pedagogy:
+  mode: diagnostic_routing_primm
+  entry_bypass: "Per curriculum/dag.yaml: scoring >= 0.85 on all four strands waives selected foundational reading blocks only; module mastery gates remain mandatory."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M0-LO1
+  verb: Analyze
+  statement: Analyze improper integrals, p-test convergence boundaries, and asymptotic dominance (log vs. power laws) that govern moment existence and tail behaviour.
+- id: M0-LO2
+  verb: Evaluate
+  statement: Evaluate symmetric matrix eigendecompositions (eigh), orthogonality/reconstruction error, condition-number squaring in normal equations, and linear stability spectra.
+- id: M0-LO3
+  verb: Diagnose
+  statement: Diagnose infinite-moment failures (Cauchy LLN breakdown), Jacobian factors in density change of variables, and correlation vs. independence fallacies.
+- id: M0-LO4
+  verb: Implement
+  statement: Implement bug-free NumPy broadcasting, overflow-safe logsumexp normalization, float64 precision guards, and pure-function / explicit-RNG hygiene.
+- id: M0-LO5
+  verb: Formulate
+  statement: Formulate a calibrated diagnostic_report.json routing profile and personal self-regulated learning (SRL) pathway contract.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (np.random.default_rng in M0; jax.random.key from M1 onward), deterministic fixtures, recorded metadata
+  max_notebook_runtime_seconds: 30
+  max_test_suite_seconds: 15
+  target_hardware: cpu
+  memory_limit_mb: 1024
+artifacts:
+  notes: notes/
+  workbooks: workbooks/entry_diagnostic_lab.py
+  simulations: simulations/calibration_traps.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m00.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md

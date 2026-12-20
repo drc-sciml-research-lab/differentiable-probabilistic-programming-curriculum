@@ -1,0 +1,69 @@
+# Short-answer and "spot the flaw" diagnostic prompts for M0.
+# Full reference solutions live in the separate private companion repository.
+module_id: M0
+status: active
+min_rubric_score: 0.8
+items:
+- id: M0-SA-001
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M0-LO4
+  prompt: |
+    A script computes the mean squared residual between predictions `y_hat` of shape
+    `(N, 1)` and targets `y` of shape `(N,)` using `loss = np.mean((y_hat - y) ** 2)`.
+    It raises no exception and returns a plausible positive float. Diagnose the silent
+    bug, state the allocated shape, and write the exact defensive fix.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Identifies right-aligned broadcasting expanding (N, 1) - (N,) to (N, N) pairwise matrix.
+  - Notes O(N^2) memory explosion and biased cross-pair MSE value.
+  - Provides explicit shape check (assert y_hat.shape == y.shape) or explicit reshape.
+- id: M0-SA-002
+  kind: derivation_and_numerics
+  status: active
+  objective_ref: M0-LO2
+  prompt: |
+    Given an overdetermined system A x ~ b where A has condition number kappa(A) = 10^8,
+    prove why solving normal equations (A^T A) x = A^T b fails in float64 while QR/SVD
+    still retains ~8 digits of accuracy.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Uses SVD A = U Sigma V^T to show A^T A = V Sigma^2 V^T, hence kappa(A^T A) = kappa(A)^2 = 10^16.
+  - Compares kappa * eps_mach (~10^16 * 2.2e-16 ~ 1) -> zero significant digits for normal equations.
+  - Notes QR/SVD operates directly with kappa(A) = 10^8 (~8 digits remaining in float64).
+- id: M0-SA-003
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M0-LO3
+  prompt: |
+    An analyst draws N = 100,000 i.i.d. Cauchy(0, 1) samples, computes the sample mean
+    X_bar_N, and reports X_bar_N +/- 1.96 * s / sqrt(N) as a 95% confidence interval for
+    the location parameter 0. Explain mathematically why both the estimator and CI fail,
+    and state a valid location estimator.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Shows E[|X|] = infinity (logarithmic divergence of tail integral).
+  - Shows via characteristic function phi(t) = exp(-|t|) that X_bar_N =_d Cauchy(0, 1) for all N.
+  - Explains that sample std s diverges/fluctuates wildly, invalidating CLT interval.
+  - Recommends sample median / quantiles (or MLE) for location.
+- id: M0-SA-004
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M0-LO1
+  prompt: |
+    Explain why computing `f'(x) ~ (f(x + h) - f(x)) / h` in float32 with h = 1e-7
+    fails even for smooth analytic f(x) = exp(x), and derive the optimal step size
+    scaling h* ~ sqrt(eps_mach) plus how complex-step avoids the V-curve floor.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Balances truncation error O(h) against subtractive-cancellation round-off O(eps_mach / h).
+  - Minimizes h + eps_mach / h to obtain h* ~ sqrt(eps_mach) (~3e-4 float32, ~1.5e-8 float64).
+  - Shows Im[f(x + ih)] / h has no subtraction, attaining O(h^2) down to machine precision (Squire & Trapp 1998).

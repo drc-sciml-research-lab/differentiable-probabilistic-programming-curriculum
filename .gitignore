@@ -4,6 +4,8 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+__marimo__/
+diagnostic_report.json
 .DS_Store
 .env
 .venv/

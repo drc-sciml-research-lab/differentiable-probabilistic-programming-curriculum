@@ -6,7 +6,7 @@
 
 A rigorous, local-first, research-grade course platform integrating **measure-theoretic and functional-analytic intuition**, **numerical stability & operator analysis**, **functionally pure JAX scientific computing**, and **heavy-tailed / fractional / critical neural dynamics**—designed for personal research mastery first and clean commercialisation readiness second.
 
-> **Status:** Pass 1 architecture complete on `feat/v1-platform-redesign`. The canonical 14-module DAG (`M0`–`M13`), ADRs, research synthesis, blueprint, `dpp_core`, `dpp_cert`, and the **M09 golden exemplar** (`modules/M09-lrd-heavy-tails-variance-trap/`) are live and CI-verified. Remaining modules (`M00`–`M08`, `M10`–`M13`) are specified in the blueprint and ready to scaffold with `make scaffold-module` after golden exemplar review.
+> **Status:** Pass 1 architecture live on `main` (`7cd5edd`). **`M00` (Entry Diagnostic & Calibration)** and **`M09` (Golden Exemplar)** are implemented and CI-verified; remaining modules (`M01`–`M08`, `M10`–`M13`) are specified in the blueprint and ready to scaffold with `make scaffold-module`.
 
 ---
 
@@ -64,7 +64,9 @@ Canonical source of truth: [`curriculum/dag.yaml`](curriculum/dag.yaml) → comp
   - [`adr/0002-workbook-runtime-choice.md`](adr/0002-workbook-runtime-choice.md)
   - [`adr/0003-jax-precision-and-prng-policy.md`](adr/0003-jax-precision-and-prng-policy.md)
   - [`adr/0004-mvp-vs-commercial-boundary.md`](adr/0004-mvp-vs-commercial-boundary.md)
-- **Golden Exemplar Module (`M09`):** [`modules/M09-lrd-heavy-tails-variance-trap/`](modules/M09-lrd-heavy-tails-variance-trap/)
+- **Active Modules:**
+  - **`M00` — Entry Diagnostic & Calibration:** [`modules/M00-entry-diagnostic/`](modules/M00-entry-diagnostic/) *(pure Python + NumPy; 12 MCQs → 36 misconceptions, `diagnostic_report.json` router)*
+  - **`M09` — Golden Exemplar:** [`modules/M09-lrd-heavy-tails-variance-trap/`](modules/M09-lrd-heavy-tails-variance-trap/)
 - **Shared Core & Certificate Packages:** [`src/dpp_core/`](src/dpp_core/) and [`src/dpp_cert/`](src/dpp_cert/)
 
 ---
