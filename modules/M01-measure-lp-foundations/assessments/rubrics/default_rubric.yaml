@@ -1,0 +1,33 @@
+# Self/peer grading rubric for M1 (validated against curriculum/schemas/rubric.schema.json).
+module_id: M1
+rubric_id: M1-default-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.8
+required_reviews:
+- self_audit
+required_sections:
+- problem_statement_and_hypotheses
+- layer_cake_proof_and_precision_policy
+- numerical_inversion_verification
+- tail_boundary_diagnostics
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material measure-theoretic, numerical, or precision gaps.
+  '2': Correct core derivation/implementation with minor omissions or edge-case gaps.
+  '3': Rigorous, float64-verified, edge-case tested, and clearly documented.
+criteria:
+- id: measure_theoretic_rigour
+  weight: 0.35
+  description: Accurately proves Tonelli/layer-cake p < alpha boundary, distinguishes p=alpha divergence, and states DCT/convergence hypotheses.
+- id: cf_inversion_correctness
+  weight: 0.3
+  description: Pure-JAX float64 Gil-Pelaez PDF/CDF and centered FFT inverters achieve <1e-6 error on Cauchy and Gaussian and pass float64 guard checks.
+- id: autodiff_and_precision_safety
+  weight: 0.2
+  description: Double-where masking yields finite gradients across alpha=1; midpoint quadrature avoids t=0 singularity; float32 failures documented.
+- id: reproducibility_and_exposition
+  weight: 0.15
+  description: Deterministic typed PRNG keys, Nolan S^0 variance convention (sigma^2 = 2*gamma^2 at alpha=2), and clear visual/diagnostic commentary.

@@ -19,7 +19,7 @@ SORT_FLAG    := $(if $(filter 1 true yes,$(SORT_KEYS)),--sort-keys,)
 DRY_RUN_FLAG := $(if $(filter 1 true yes,$(DRY_RUN)),--dry-run,)
 FORCE_FLAG   := $(if $(filter 1 true yes,$(FORCE)),--force,)
 
-.PHONY: help install-validator sync dag-validate dag-compile dag-check-sync dag-check test-dag test-core test-cert test-m00 test-m09 test-all test scaffold-module cert-dry-run lint ci
+.PHONY: help install-validator sync dag-validate dag-compile dag-check-sync dag-check test-dag test-core test-cert test-m00 test-m01 test-m09 test-all test scaffold-module cert-dry-run lint ci
 
 help: ## Show available targets and overridable variables
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "  %-20s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -84,10 +84,13 @@ test-cert: ## Run dpp_cert Open Badges 3.0 and PDF verification tests
 test-m00: ## Run M00 entry diagnostic and assessment tests (pure Python + NumPy)
 	$(PYTHON) -m pytest -v tests/test_m00_assessments.py modules/M00-entry-diagnostic/tests/test_m00.py
 
+test-m01: ## Run M01 measure, L^p, and CF inversion tests on CPU float64
+	JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 $(PYTHON) -m pytest -v tests/test_m01_assessments.py modules/M01-measure-lp-foundations/tests/test_m01.py
+
 test-m09: ## Run M09 golden exemplar numerical and assessment tests on CPU float64
 	JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 $(PYTHON) -m pytest -v tests/test_m09_assessments.py modules/M09-lrd-heavy-tails-variance-trap/tests/test_m09.py
 
-test-all: test-dag test-core test-cert test-m00 test-m09 ## Run every repository and module test suite
+test-all: test-dag test-core test-cert test-m00 test-m01 test-m09 ## Run every repository and module test suite
 
 cert-dry-run: ## Issue and offline-verify a synthetic Foundations Micro-Credential PDF + JSON-LD
 	$(PYTHON) scripts/verify_certificate.py --dry-run-issue --dag "$(DAG_JSON)"

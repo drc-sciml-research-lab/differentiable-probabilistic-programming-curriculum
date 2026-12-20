@@ -1,0 +1,75 @@
+# Module metadata for M1 (canonical DAG edges/hours live in curriculum/dag.yaml).
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M1
+slug: measure-lp-foundations
+title: Measure, Integration & L^p Foundations
+depth: 1
+tier: foundations
+status: active
+hours:
+  min: 18
+  max: 22
+tracks:
+- full_research
+- regularity_diagnostics
+prerequisites:
+  hard:
+  - M0
+  soft: []
+track_prereq_overrides: {}
+theory_gates:
+- 'tonelli_layer_cake_moment_boundary: p < alpha'
+deliverable:
+  kind: jax_lab
+  artifact: Pure-JAX float64 Gil-Pelaez / FFT characteristic-function inverter (Cauchy alpha=1 vs Gaussian alpha=2)
+  stack:
+  - jax
+mastery_gate:
+  mcq_min_score: 0.85
+  short_answer_rubric_min: 0.8
+  required_proof_check: moment_divergence_for_p_ge_alpha
+  automated_tests:
+  - cf_inversion_accuracy_tol
+  - tail_exponent_sanity
+  - float64_guard
+pedagogy:
+  mode: worked_example_and_fading
+  entry_bypass: "Step 0 accordion in workbooks/measure_lp_lab.py collapses the Tonelli/layer-cake proof for high-prior-knowledge learners."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M1-LO1
+  verb: Prove
+  statement: Prove the Tonelli/layer-cake identity and establish that E[|X|^p] < infinity iff p < alpha for alpha-stable laws with alpha in (0, 2).
+- id: M1-LO2
+  verb: Distinguish
+  statement: Distinguish convergence modes (a.s., in probability, L^p, and in distribution) and explain why DCT/MCT hypotheses fail under heavy tails.
+- id: M1-LO3
+  verb: Implement
+  statement: Implement pure-JAX float64 Gil-Pelaez (PDF/CDF) and centered FFT characteristic-function inverters for Nolan S^0 alpha-stable laws.
+- id: M1-LO4
+  verb: Differentiate
+  statement: Differentiate Nolan S^0 characteristic functions smoothly across alpha = 1 using double-where masking and verify x64 precision guards.
+- id: M1-LO5
+  verb: Estimate
+  statement: Estimate Pareto tail indices via log-log CCDF regression and the Hill estimator and diagnose finite-sample moment drift for p >= alpha.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (jax.random.key), deterministic fixtures, recorded hardware/XLA metadata
+  max_notebook_runtime_seconds: 120
+  max_test_suite_seconds: 90
+  target_hardware: cpu
+  memory_limit_mb: 4096
+artifacts:
+  notes: notes/
+  workbooks: workbooks/measure_lp_lab.py
+  simulations: simulations/cf_inversion_sweep.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  calibrated_exemplars: assessments/rubrics/calibrated_exemplars.md
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m01.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md

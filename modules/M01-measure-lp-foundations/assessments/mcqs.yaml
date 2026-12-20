@@ -1,0 +1,276 @@
+# Distractor-mapped diagnostic MCQ bank for M1 (validated against mcq.schema.json).
+module_id: M1
+schema_ref: ../../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M1-MCQ-001
+  status: active
+  objective_ref: M1-LO1
+  bloom_level: analyze
+  difficulty: foundational
+  stem: 'By the Tonelli/layer-cake identity $\mathbb{E}[|X|^p] = p \int_0^\infty t^{p-1} \mathbb{P}(|X| > t)\,dt$, for an $\alpha$-stable random variable with tail $\mathbb{P}(|X| > t) \sim C_\alpha t^{-\alpha}$ ($\alpha \in (0, 2)$), for which exponents $p > 0$ is $\mathbb{E}[|X|^p]$ finite?'
+  options:
+    A:
+      text: 'Strictly $0 < p < \alpha$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. For large $t$, the integrand scales as $t^{p - 1 - \alpha}$, which is integrable on $[t_0, \infty)$ if and only if $p - 1 - \alpha < -1$, i.e. $p < \alpha$.'
+    B:
+      text: 'All $0 < p \le \alpha$, including the boundary $p = \alpha$.'
+      correct: false
+      misconception_id: M1-MISC-01
+      feedback: 'At $p = \alpha$, the integrand behaves like $t^{-1}$, whose integral diverges logarithmically on $[t_0, \infty)$.'
+    C:
+      text: 'All $0 < p < 2$, because the Gaussian exponent is $2$.'
+      correct: false
+      misconception_id: M1-MISC-02
+      feedback: 'The cutoff is determined by the distribution''s own stability index $\alpha$, not the Gaussian limit $2$.'
+    D:
+      text: 'All $p > \alpha$, since raising $t$ to a larger power accelerates convergence.'
+      correct: false
+      misconception_id: M1-MISC-03
+      feedback: 'Larger $p$ increases the weight placed on the heavy tail $t^{p-1} t^{-\alpha}$, making divergence faster rather than slower.'
+- id: M1-MCQ-002
+  status: active
+  objective_ref: M1-LO1
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'Why is Tonelli''s theorem (rather than Fubini''s theorem) the correct tool to derive the layer-cake identity $\mathbb{E}[|X|^p] = p \int_0^\infty t^{p-1}\mathbb{P}(|X| > t)\,dt$ without assuming $\mathbb{E}[|X|^p] < \infty$ in advance?'
+  options:
+    A:
+      text: 'Because the integrand $p t^{p-1}\mathbf{1}_{\{|X| > t\}}$ is non-negative everywhere, so Tonelli allows interchanging integrals even when the value is $+\infty$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Tonelli applies to non-negative measurable functions on $\sigma$-finite product spaces without requiring prior $L^1$ integrability.'
+    B:
+      text: 'Because Fubini only applies to discrete sums, whereas Tonelli handles continuous integrals.'
+      correct: false
+      misconception_id: M1-MISC-04
+      feedback: 'Both Fubini and Tonelli apply to arbitrary $\sigma$-finite measure spaces; the difference is $L^1$ absolute integrability vs. non-negativity.'
+    C:
+      text: 'Because $\mathbb{P}(|X| > t)$ is bounded above by $1$, which automatically implies $\mathbb{E}[|X|^p] < \infty$.'
+      correct: false
+      misconception_id: M1-MISC-05
+      feedback: 'Boundedness of $\mathbb{P}(|X| > t) \le 1$ does not force the improper integral over $[0, \infty)$ to converge when the tail decays slowly.'
+    D:
+      text: 'Because Tonelli only works for $\alpha$-stable laws with $\alpha > 1$.'
+      correct: false
+      misconception_id: M1-MISC-06
+      feedback: 'Tonelli makes no assumption on $\alpha$; it holds identically for all non-negative measurable functions, even when $\alpha = 0.2$.'
+- id: M1-MCQ-003
+  status: active
+  objective_ref: M1-LO2
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'For $0 < p < 1$, which statement accurately describes the space $L^p(\Omega, \mathcal{F}, \mathbb{P})$ with $\|X\|_{L^p} = (\mathbb{E}[|X|^p])^{1/p}$?'
+  options:
+    A:
+      text: 'It is a complete quasi-Banach space: the unit ball is non-convex and $\|X + Y\|_{L^p} \le 2^{1/p - 1}(\|X\|_{L^p} + \|Y\|_{L^p})$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Minkowski''s inequality reverses for $p < 1$, leaving a quasi-triangle constant $2^{1/p - 1} > 1$ and a non-convex unit ball, though $d_p(X, Y) = \mathbb{E}[|X - Y|^p]$ is a complete metric.'
+    B:
+      text: 'It is a Hilbert space because $\mathbb{P}(\Omega) = 1$ forces convexity of every $L^p$ ball.'
+      correct: false
+      misconception_id: M1-MISC-07
+      feedback: 'Only $p = 2$ carries an inner product; finite total measure nests $L^{p_2} \subseteq L^{p_1}$ but never makes $p < 1$ convex.'
+    C:
+      text: 'It is empty for $\alpha$-stable laws with $\alpha \le 1$ because no moments exist.'
+      correct: false
+      misconception_id: M1-MISC-08
+      feedback: 'Fractional lower-order moments with $0 < p < \alpha \le 1$ are strictly finite, placing $X \in L^p(\mathbb{P})$ in the quasi-Banach regime.'
+    D:
+      text: 'The standard triangle inequality $\|X + Y\|_{L^p} \le \|X\|_{L^p} + \|Y\|_{L^p}$ holds without modification.'
+      correct: false
+      misconception_id: M1-MISC-09
+      feedback: 'On two disjoint events of equal probability, $\|(1, 1)\|_{L^p} = 2^{1/p}$ strictly exceeds $\|(1, 0)\|_{L^p} + \|(0, 1)\|_{L^p} = 2$ when $p < 1$.'
+- id: M1-MCQ-004
+  status: active
+  objective_ref: M1-LO2
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'On a probability space $(\Omega, \mathcal{F}, \mathbb{P})$, let $0 < p_1 < p_2 < \infty$. Which implication holds between $L^{p_1}(\mathbb{P})$ and $L^{p_2}(\mathbb{P})$, and which convergence statement is always true?'
+  options:
+    A:
+      text: '$L^{p_2}(\mathbb{P}) \subseteq L^{p_1}(\mathbb{P})$, and $X_n \xrightarrow{L^{p_2}} X$ implies $X_n \xrightarrow{\mathbb{P}} X$ and $X_n \xrightarrow{d} X$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. By Hölder/Jensen on a finite probability measure, $\|X\|_{L^{p_1}} \le \|X\|_{L^{p_2}}$, and Markov''s inequality converts $L^p$ convergence into convergence in probability and distribution.'
+    B:
+      text: '$L^{p_1}(\mathbb{P}) \subseteq L^{p_2}(\mathbb{P})$, because smaller exponents are more restrictive.'
+      correct: false
+      misconception_id: M1-MISC-10
+      feedback: 'This reverses the inclusion. For instance, a Cauchy variable lies in $L^{0.5}(\mathbb{P})$ but not in $L^2(\mathbb{P})$.'
+    C:
+      text: '$X_n \xrightarrow{d} X$ always implies $\mathbb{E}[X_n^2] \to \mathbb{E}[X^2]$.'
+      correct: false
+      misconception_id: M1-MISC-11
+      feedback: 'Convergence in distribution never implies moment convergence without uniform integrability of the sequence.'
+    D:
+      text: '$X_n \xrightarrow{\mathbb{P}} X$ always implies $X_n \xrightarrow{\text{a.s.}} X$ along the full sequence.'
+      correct: false
+      misconception_id: M1-MISC-12
+      feedback: 'Convergence in probability only guarantees an almost-surely convergent *subsequence*, not full-sequence a.s. convergence (e.g. the sliding typewriter sequence).'
+- id: M1-MCQ-005
+  status: active
+  objective_ref: M1-LO3
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'Why does the characteristic function $\varphi(t) = \mathbb{E}[e^{itX}]$ remain well-defined and finite for every $\alpha \in (0, 2]$, even when $\mathbb{E}[|X|] = \infty$?'
+  options:
+    A:
+      text: 'Because $|e^{itX}| = 1$ almost surely, so $|\varphi(t)| \le \mathbb{E}[|e^{itX}|] = 1$ for every probability measure $\mathbb{P}$ and all $t \in \mathbb{R}$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. The unit-modulus complex exponential automatically puts the integrand in $L^1(\mathbb{P})$ regardless of tail heaviness.'
+    B:
+      text: 'Because the imaginary part cancels out the heavy tail identically for all distributions.'
+      correct: false
+      misconception_id: M1-MISC-13
+      feedback: 'Skewed laws ($\beta \ne 0$) have nonzero imaginary parts; boundedness comes from $|e^{itx}| = 1$, not symmetry.'
+    C:
+      text: 'Because $\mathbb{E}[e^{tX}]$ (the MGF) is always finite whenever $\varphi(t)$ is finite.'
+      correct: false
+      misconception_id: M1-MISC-14
+      feedback: 'The real MGF $\mathbb{E}[e^{tX}] = +\infty$ for all $t \ne 0$ when $\alpha < 2$ (algebraic tails beat no exponential).'
+    D:
+      text: 'Because $\alpha$-stable distributions are compactly supported on $[-1/\alpha, 1/\alpha]$.'
+      correct: false
+      misconception_id: M1-MISC-15
+      feedback: 'Every non-degenerate $\alpha$-stable law with $\alpha \in (0, 2)$ and $|\beta| < 1$ is strictly supported on all of $\mathbb{R}$.'
+- id: M1-MCQ-006
+  status: active
+  objective_ref: M1-LO3
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'In Nolan''s $S^0$ parameterization with $\alpha = 2, \beta = 0, \gamma = 1, \delta = 0$, the characteristic function is $\varphi(t) = e^{-t^2}$. Which Gaussian law does this represent?'
+  options:
+    A:
+      text: '$\mathcal{N}(0, 2)$, with variance $\sigma^2 = 2\gamma^2 = 2$ and peak density $f(0) = \frac{1}{2\sqrt{\pi}} \approx 0.2821$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. A standard Gaussian $\mathcal{N}(0, \sigma^2)$ has CF $e^{-\sigma^2 t^2 / 2}$, so matching $e^{-t^2}$ gives $\sigma^2 = 2$.'
+    B:
+      text: '$\mathcal{N}(0, 1)$, with variance $\sigma^2 = 1$ and peak density $f(0) = \frac{1}{\sqrt{2\pi}} \approx 0.3989$.'
+      correct: false
+      misconception_id: M1-MISC-16
+      feedback: 'Confusing $\gamma = 1$ with $\sigma = 1$ misses the factor of $\sqrt{2}$ in $\sigma = \sqrt{2}\gamma$ for the stable $\alpha = 2$ convention.'
+    C:
+      text: '$\mathcal{N}(0, 1/2)$, with variance $\sigma^2 = 1/2$.'
+      correct: false
+      misconception_id: M1-MISC-17
+      feedback: 'That would correspond to $\varphi(t) = e^{-t^2 / 4}$, not $e^{-t^2}$.'
+    D:
+      text: 'Standard Cauchy $\mathrm{Cauchy}(0, 1)$ with peak density $1/\pi$.'
+      correct: false
+      misconception_id: M1-MISC-18
+      feedback: '$\mathrm{Cauchy}(0, 1)$ has $\alpha = 1$ and CF $e^{-|t|}$, not $\alpha = 2$ and $e^{-t^2}$.'
+- id: M1-MCQ-007
+  status: active
+  objective_ref: M1-LO3
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'When evaluating the Gil-Pelaez CDF formula $F(x) = \frac{1}{2} - \frac{1}{\pi}\int_0^{t_{\max}} \frac{\operatorname{Im}[e^{-itx}\varphi(t)]}{t}\,dt$ numerically, why is composite midpoint quadrature $t_k = (k + \frac{1}{2})\Delta t$ preferred over a left-endpoint rule starting at $t_0 = 0$?'
+  options:
+    A:
+      text: 'Midpoint nodes strictly avoid evaluating $0/0$ at the removable $t = 0$ singularity while achieving second-order (and exponentially fast for smooth decaying CFs) accuracy.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Because $\operatorname{Im}[e^{-itx}\varphi(t)]$ vanishes at $t=0$ linearly (when $\mathbb{E}[|X|] < \infty$) or sub-linearly, evaluating at $t=0$ produces `NaN` in JAX unless masked or avoided via midpoint nodes.'
+    B:
+      text: 'Because $e^{-itx}\varphi(t)$ is identically zero at all half-integer grid points.'
+      correct: false
+      misconception_id: M1-MISC-19
+      feedback: 'Midpoint nodes do not annihilate the integrand; they sample symmetrically inside each subinterval without touching $t = 0$.'
+    C:
+      text: 'Because the integral diverges logarithmically at $t = 0$ for every $\alpha$-stable law.'
+      correct: false
+      misconception_id: M1-MISC-20
+      feedback: 'For $\alpha \in (0, 2]$, $\operatorname{Im}[e^{-itx}\varphi(t)] / t = O(|t|^{\alpha - 1})$ near $0$, which is strictly integrable on $(0, 1]$ whenever $\alpha > 0$.'
+    D:
+      text: 'Because left-endpoint quadrature requires complex matrices whereas midpoint quadrature avoids complex numbers.'
+      correct: false
+      misconception_id: M1-MISC-21
+      feedback: 'Both rules evaluate the same complex-valued integrand; the distinction is node placement at $t=0$ and quadrature order.'
+- id: M1-MCQ-008
+  status: active
+  objective_ref: M1-LO4
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'Why does `dpp_core.measure_lp` enforce `float64` (`JAX_ENABLE_X64=1`) and double-where masking around $\alpha = 1$ in `stable_characteristic_function`?'
+  options:
+    A:
+      text: 'Oscillatory CF integrals lose precision rapidly to cancellation in `float32`, and unmasked `jnp.where(is_one, eq1, neq1)` propagates `0 * NaN` reverse-mode gradients from the $\tan(\pi\alpha/2)$ pole.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Both requirements are essential: `float64` preserves inversion accuracy below $10^{-6}$, and replacing $\alpha$ with `a_safe = jnp.where(is_one, 1.5, alpha)` before the $\alpha \ne 1$ branch keeps AD finite at $\alpha = 1$.'
+    B:
+      text: 'Because JAX''s FFT operator refuses to compile for `complex64` arrays.'
+      correct: false
+      misconception_id: M1-MISC-22
+      feedback: 'JAX supports `complex64` FFTs, but their 7-digit mantissa degrades oscillatory CF inversion accuracy well before `float64` tolerances.'
+    C:
+      text: 'Because Nolan''s $S^0$ characteristic function has an essential pole (blows up to $\infty$) at $\alpha = 1$.'
+      correct: false
+      misconception_id: M1-MISC-23
+      feedback: 'It is Nolan''s **$S^1$** parameterization that diverges at $\alpha = 1$; $S^0$ is jointly continuous across $\alpha = 1$, and only the algebraic formula''s inactive branch causes AD `NaN`s.'
+    D:
+      text: 'Because double-where masking speeds up XLA compilation by eliminating the $\alpha = 1$ branch at runtime.'
+      correct: false
+      misconception_id: M1-MISC-24
+      feedback: 'Both branches still compile under `jnp.where`; double-where masking exists strictly for gradient correctness.'
+- id: M1-MCQ-009
+  status: active
+  objective_ref: M1-LO5
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'Suppose you draw $N = 10^4$ i.i.d. samples from symmetric $\alpha = 1.3$ stable noise and compute the empirical second moment $\widehat{m}_2(N) = \frac{1}{N}\sum_{i=1}^N |X_i|^2$ as a function of $N$. What behavior should you expect?'
+  options:
+    A:
+      text: 'It stays finite for every fixed $N$, yet exhibits sporadic upward jumps and drifts upward roughly as $N^{2/\alpha - 1} \approx N^{0.54}$ instead of stabilizing.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Because $\max_{i \le N} |X_i| \asymp N^{1/\alpha}$, a single draw contributes $N^{2/\alpha} / N = N^{2/\alpha - 1}$ to the sample second moment, preventing convergence.'
+    B:
+      text: 'It immediately outputs `inf` or `NaN` once $N > 100$ in `float64`.'
+      correct: false
+      misconception_id: M1-MISC-25
+      feedback: 'Every finite sum of finite samples is a finite number; divergence appears as non-stabilizing drift and jumps across increasing $N$, not `inf` overflow.'
+    C:
+      text: 'It converges monotonically to $2.0$ because the scale parameter is $\gamma = 1.0$.'
+      correct: false
+      misconception_id: M1-MISC-26
+      feedback: 'Variance equals $2\gamma^2$ only when $\alpha = 2$. For all $\alpha < 2$, the theoretical second moment is $+\infty$.'
+    D:
+      text: 'It shrinks to $0$ as $N^{-1/2}$ by the Central Limit Theorem.'
+      correct: false
+      misconception_id: M1-MISC-27
+      feedback: 'The classical CLT requires finite variance ($\alpha = 2$); under $\alpha < 2$, sample averages obey the Generalized CLT with $N^{1/\alpha}$ scaling.'
+- id: M1-MCQ-010
+  status: active
+  objective_ref: M1-LO5
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'Why do both the log-log CCDF slope and the Hill estimator require a tail threshold $t_{\text{low}}$ (or top-$k$ order-statistic fraction) rather than fitting all $|X_i|$ down to $0$?'
+  options:
+    A:
+      text: 'The asymptotic Pareto law $\mathbb{P}(|X| > t) \sim C_\alpha t^{-\alpha}$ holds only in the far tail ($t \to \infty$); the central body is flat/unimodal and biases $\hat{\alpha}$ severely downward.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Including the distribution core conflates body curvature with power-law decay, whereas choosing $t_{\text{low}}$ too high inflates variance due to too few tail draws (the classic Hill bias-variance trade-off).'
+    B:
+      text: 'Because $\log|X|$ is undefined for $|X| > 1$.'
+      correct: false
+      misconception_id: M1-MISC-28
+      feedback: '$\log|X|$ is positive and perfectly smooth for $|X| > 1$; the threshold excludes the small-$|X|$ body, not the tail.'
+    C:
+      text: 'Because the Hill estimator is exact for Gaussian ($\alpha = 2$) distributions across all $k$.'
+      correct: false
+      misconception_id: M1-MISC-29
+      feedback: 'A Gaussian has exponential (super-Pareto) tails, so Hill estimates diverge toward $+\infty$ slowly as $t_{\text{low}}$ rises and never settle cleanly at $2.0$.'
+    D:
+      text: 'Because sorting `|X|` in JAX only works on the top 10% of elements.'
+      correct: false
+      misconception_id: M1-MISC-30
+      feedback: '`jnp.sort` sorts the entire array; truncating to the top $k$ order statistics is a statistical modeling choice dictated by the asymptotic tail regime.'

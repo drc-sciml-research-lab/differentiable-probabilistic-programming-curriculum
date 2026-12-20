@@ -1,0 +1,70 @@
+# Short-answer, proof, and "spot the flaw" prompts for M1.
+# Full worked reference solutions live in the separate private companion repository.
+module_id: M1
+status: active
+min_rubric_score: 0.8
+items:
+- id: M1-SA-001
+  kind: derivation_proof
+  status: active
+  objective_ref: M1-LO1
+  prompt: |
+    Prove the layer-cake identity E[|X|^p] = p * int_0^infty t^(p-1) P(|X| > t) dt
+    using Tonelli's theorem, then prove rigorously that if c_1 t^(-alpha) <= P(|X| > t) <= c_2 t^(-alpha)
+    for t >= t_0 with 0 < c_1 <= c_2 < inf, then E[|X|^p] < inf if and only if p < alpha.
+    Explain why p = alpha diverges and what finite-sample estimators report for p >= alpha.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: moment_divergence_for_p_ge_alpha
+  solution_location: private-companion-repo
+  key_elements:
+  - Writes |X|^p = int_0^infty p t^(p-1) 1_{|X| > t} dt and justifies non-negativity for Tonelli.
+  - Splits integral at t_0; bounds core integral [0, t_0] by t_0^p < inf.
+  - Evaluates tail integral int_{t_0}^infty t^(p - 1 - alpha) dt for p < alpha, p = alpha (harmonic log divergence), and p > alpha (polynomial divergence).
+  - Notes finite samples always produce finite sums that jump/drift as N^(p/alpha - 1) rather than returning inf.
+- id: M1-SA-002
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M1-LO2
+  prompt: |
+    A researcher sets f_n(x) = n * 1_{(0, 1/n)}(x) on ([0, 1], Lebesgue) and argues:
+    "Because f_n(x) -> 0 for every x in (0, 1], DCT guarantees int_0^1 f_n(x) dx -> 0."
+    Identify the violated hypothesis, compute the true limit of the integral, and connect
+    this failure mode to taking gradients through heavy-tailed expectations without an L^1 dominator.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Notes pointwise limit is 0 a.e., yet int_0^1 f_n(x) dx = 1 for all n.
+  - Shows no L^1 dominator exists because sup_n f_n(x) ~ 1/x is non-integrable near 0.
+  - Connects to differentiating E[f(X, theta)] when |d_theta f(X, theta)| fails L^1 domination under alpha < 2.
+- id: M1-SA-003
+  kind: derivation_and_modeling
+  status: active
+  objective_ref: M1-LO3
+  prompt: |
+    Derive the centered FFT inversion formula on x_j = (j - N/2) dx and t_k = (k - N/2) dt
+    with dt * dx = 2*pi/N. Show explicitly how the alternating sign (-1)^(j+k) arises
+    so that jnp.fft.fft evaluates the centered PDF without wraparound artifacts.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Expands exp(-i t_k x_j) = exp(-i 2*pi*(k - N/2)*(j - N/2)/N).
+  - Extracts exp(i*pi*(j + k)) = (-1)^(j+k) and exp(-i*pi*N/2) = 1 for even N >= 4.
+  - Identifies Nyquist aliasing condition requiring |t_max| large enough that |phi(t_max)| is negligible and dx small enough to resolve the peak.
+- id: M1-SA-004
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M1-LO4
+  prompt: |
+    A colleague implements `stable_characteristic_function` in float32 using a single
+    `jnp.where(jnp.abs(alpha - 1.0) < 1e-7, eq1, neq1)` and evaluates `gil_pelaez_cdf`
+    with `t_grid = jnp.linspace(0.0, 40.0, 2048)`. Explain all three numerical/AD bugs
+    and specify the exact fixes implemented in `src/dpp_core/measure_lp.py`.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Bug 1: float32 cancellation degrades oscillatory CF integrals (fix: enforce float64 via require_float64).'
+  - 'Bug 2: single jnp.where leaks 0 * NaN gradients from tan(pi*alpha/2) at alpha=1 (fix: double-where masking a_safe = jnp.where(is_one, 1.5, alpha)).'
+  - 'Bug 3: linspace starting at t=0 triggers 0/0 NaN in Im[e^(-itx) phi(t)] / t (fix: midpoint rule or panel Gauss-Legendre avoiding t=0).'
