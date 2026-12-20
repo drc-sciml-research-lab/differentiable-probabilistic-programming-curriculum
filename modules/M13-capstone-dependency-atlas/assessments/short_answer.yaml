@@ -1,0 +1,59 @@
+module_id: M13
+status: active
+min_rubric_score: 0.85
+items:
+- id: M13-SA-001
+  kind: synthesis_defense
+  status: active
+  objective_ref: M13-LO1
+  prompt: |
+    Synthesize the three core inequalities connecting M1, M3, M5, and M9 (p < alpha, s < H,
+    and h(q) = H - 1/alpha + 1/q for q > alpha) and explain which estimator wins across pure
+    Gaussian, heavy-tailed LFSM, trended, and outlier-contaminated regimes.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Connects layer-cake p < alpha, Gagliardo s < H, and MF-DFA crossover h(q).
+  - Summarizes classical DFA vs db3 wavelet vs Besov/FLOM vs neural summary-fusion trade-offs.
+- id: M13-SA-002
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M13-LO3
+  prompt: |
+    An analyst claims their blind synthetic benchmark achieves 100% accuracy, but inspecting
+    their code shows the classifier receives `true_alpha` to pick between FLOM p=0.6 and DFA-2.
+    Explain why the benchmark is scientifically invalid and redesign it strictly label-free.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Identifies oracle label leakage invalidating blind evaluation.
+  - Replaces oracle alpha with shuffle-estimated H_shuf and label-free MR + trend SNR features.
+- id: M13-SA-003
+  kind: evaluation
+  status: active
+  objective_ref: M13-LO4
+  prompt: |
+    Explain the exact chain of trust linking curriculum/dag.yaml -> dag.json -> atlas_sha256 ->
+    credential.json -> manifest.json -> credential.pdf in the local OB 3.0 certification pipeline.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Traces DAG validation/sync hash into credential manifest and PDF /Subject metadata.
+  - Explains honest Phase 1 local_sha256_manifest scope (no fake cryptographic signatures).
+- id: M13-SA-004
+  kind: evaluation
+  status: active
+  objective_ref: M13-LO5
+  prompt: |
+    List three concrete negative results or breakdown regimes observed in the Dependency Atlas
+    and explain how they constrain real-world scientific claims in neuroscience or finance.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Finite-sample variance near alpha <= 1.2 and truncation bias in FFT-LFSM.
+  - Ambiguity between lognormal and power-law tails with finite avalanche counts.
+  - NPE extrapolation failure outside the training prior box.

@@ -1,0 +1,31 @@
+module_id: M13
+rubric_id: M13-capstone-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.85
+required_reviews:
+- self_audit
+- independent_or_panel_rubric_review
+required_sections:
+- moment_and_regularity_regime_map
+- identifiability_and_mimicry_audit
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material methodological or reproducibility gaps.
+  '2': Solid monograph with minor omissions or incomplete negative-result discussion.
+  '3': Publication-grade, reproducible, blind-audited, and honestly scoped.
+criteria:
+- id: moment_and_regularity_synthesis
+  weight: 0.3
+  description: Rigorously synthesizes (p < alpha, s < H, MF-DFA crossover) across the full (H, alpha) atlas and perturbation regimes.
+- id: blind_audit_and_identifiability
+  weight: 0.3
+  description: Executes label-free 6-regime blind recovery, CSN falsification, Wilting-Priesemann MR recovery, and SBC validation cleanly.
+- id: reproducibility_and_credentials
+  weight: 0.2
+  description: Deterministic atlas_sha256, green CI across all track modules, and schema-verified OB 3.0 certificate dry-run.
+- id: limitations_and_negative_results
+  weight: 0.2
+  description: Thoroughly discloses breakdown regimes, misspecification limits, and negative results for panel review.

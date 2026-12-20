@@ -1,0 +1,86 @@
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M13
+slug: capstone-dependency-atlas
+title: 'Capstone B: Dependency Atlas & Criticality Regime Monograph'
+depth: 8
+tier: capstone
+status: active
+hours:
+  min: 40
+  max: 50
+tracks:
+- full_research
+- regularity_diagnostics
+prerequisites:
+  hard:
+  - M11
+  soft:
+  - id: M9
+    relation: recommended_prior
+    rationale: Direct methodological continuity for heavy-tail variance-trap diagnostics and benchmark atlas construction
+  - id: M10
+    relation: recommended_prior
+    rationale: Provides the criticality-vs-mimicry experimental taxonomy synthesized in the monograph
+track_prereq_overrides: {}
+deliverable:
+  kind: capstone_monograph
+  artifact: Reproducible Dependency Atlas & Criticality Regime Monograph benchmarking classical, wavelet, Besov/FLOM, and neural estimators with SBC and blind recovery audits
+  stack:
+  - jax
+  - equinox
+  - numpyro
+  - blackjax
+mastery_gate:
+  rubric_min_score: 0.85
+  required_reviews:
+  - self_audit
+  - independent_or_panel_rubric_review
+  automated_tests:
+  - full_ci_pass
+  - reproducible_atlas_checksums
+  - blind_synthetic_recovery_audit
+  required_sections:
+  - moment_and_regularity_regime_map
+  - identifiability_and_mimicry_audit
+  - limitations_and_negative_results
+pedagogy:
+  mode: cure_capstone_and_panel_review
+  entry_bypass: "Step 0 accordion in workbooks/dependency_atlas_monograph_lab.py summarizes capstone defense gates."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M13-LO1
+  verb: Synthesize
+  statement: Synthesize M0-M11 theory into a reproducible Dependency Atlas benchmarking classical DFA, db3 wavelet, Besov/FLOM, shuffle, and Equinox neural estimators across (H, alpha) and perturbations.
+- id: M13-LO2
+  verb: Verify
+  statement: Verify bit-reproducible atlas checksums (atlas_sha256) and full CI/DAG integrity across the entire Regularity & Criticality Diagnostics track.
+- id: M13-LO3
+  verb: Audit
+  statement: Execute a 6-regime blind synthetic recovery and mimicry audit with zero ground-truth label leakage.
+- id: M13-LO4
+  verb: Validate
+  statement: Validate Open Badges 3.0 credential issuance for the applied_practitioner_diagnostics certificate tier against curriculum/dag.json.
+- id: M13-LO5
+  verb: Critique
+  statement: Critique negative results, estimator breakdown boundaries, and model misspecification honestly in a peer/panel-reviewable monograph.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (jax.random.key), deterministic fixtures, recorded hardware/XLA metadata
+  max_notebook_runtime_seconds: 120
+  max_test_suite_seconds: 90
+  target_hardware: cpu
+  memory_limit_mb: 4096
+artifacts:
+  notes: notes/
+  workbooks: workbooks/dependency_atlas_monograph_lab.py
+  simulations: simulations/build_atlas_monograph.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  calibrated_exemplars: assessments/rubrics/calibrated_exemplars.md
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m13.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md

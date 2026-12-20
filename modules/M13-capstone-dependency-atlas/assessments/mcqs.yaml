@@ -1,0 +1,221 @@
+module_id: M13
+schema_ref: ../../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M13-MCQ-001
+  status: active
+  objective_ref: M13-LO1
+  bloom_level: analyze
+  difficulty: research
+  stem: 'Across the Dependency Atlas $(H, \alpha)$ grid, where does Classical $L^2$ DFA (`q = 2`) fail most severely compared to `db3` log-abs wavelet and Besov/FLOM (`p = 0.6`)?'
+  options:
+    A:
+      text: 'Whenever $\alpha < 2$ and $H > 1/\alpha - 0.5$ (where $L^2$ DFA collapses onto $d + 0.5 = H - 1/\alpha + 0.5$), plus under heavy additive outliers.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Moment order $q = 2$ exceeds $\alpha < 2$, triggering the variance trap and extreme sensitivity to outliers.'
+    B:
+      text: 'Exclusively at the Gaussian point $\alpha = 2.0$ with zero noise.'
+      correct: false
+      misconception_id: M13-MISC-01
+      feedback: 'Gaussian fGn is the one regime where $L^2$ DFA is unbiased and variance-optimal.'
+    C:
+      text: 'Only when $H = 0.5$ and $\alpha = 2.0$.'
+      correct: false
+      misconception_id: M13-MISC-02
+      feedback: 'At Gaussian white noise, DFA unbiasedly reports $h(2) \approx 0.50$.'
+    D:
+      text: 'Never, because DFA detrending removes infinite variance.'
+      correct: false
+      misconception_id: M13-MISC-03
+      feedback: 'Polynomial detrending removes trends, never heavy-tailed moment divergence.'
+- id: M13-MCQ-002
+  status: active
+  objective_ref: M13-LO1
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'Why does the `db3` log-absolute wavelet estimator stay invariant under strong linear increment drift $x_t + 0.04 t$?'
+  options:
+    A:
+      text: 'Integrating $x_t$ creates a quadratic trend in $Y_t$, which `db3`''s 3 vanishing moments ($m = 0, 1, 2$) annihilate identically.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Haar (1 vanishing moment) fails on linear/quadratic trends, whereas `db3` eliminates them up to machine precision.'
+    B:
+      text: 'Because `db3` applies a random permutation before computing coefficients.'
+      correct: false
+      misconception_id: M13-MISC-04
+      feedback: 'Permuting destroys temporal memory; `db3` preserves time order and kills polynomial trends via vanishing moments.'
+    C:
+      text: 'Because `log2` ignores linear functions.'
+      correct: false
+      misconception_id: M13-MISC-05
+      feedback: 'It is the linear `db3` high-pass filter that annihilates the polynomial before `log2` is ever called.'
+    D:
+      text: 'Because `float64` clamps slopes larger than `0.01`.'
+      correct: false
+      misconception_id: M13-MISC-06
+      feedback: '`float64` represents arbitrary linear trends faithfully without clamping.'
+- id: M13-MCQ-003
+  status: active
+  objective_ref: M13-LO2
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'What guarantees that `build_dependency_atlas` produces an identical `atlas_sha256` across independent CI runs?'
+  options:
+    A:
+      text: 'Explicit typed JAX PRNG keys (`split_keys`), deterministic `vmap` ordering, fixed `float64` policy, and canonical `sort_keys=True` JSON serialization.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Deterministic keys + canonical serialization turn numerical monographs into cryptographically verifiable artifacts.'
+    B:
+      text: 'Using global `np.random.seed()` only inside a parallel thread pool.'
+      correct: false
+      misconception_id: M13-MISC-07
+      feedback: 'Global mutable RNG state breaks reproducibility under parallel execution.'
+    C:
+      text: 'Rounding all biases to integers before hashing.'
+      correct: false
+      misconception_id: M13-MISC-08
+      feedback: 'Rounding to integers destroys scientific resolution; hashing exact canonical `float64` JSON preserves full fidelity.'
+    D:
+      text: 'Skipping tests on `alpha < 2`.'
+      correct: false
+      misconception_id: M13-MISC-09
+      feedback: 'Heavy-tailed regimes are core to the Dependency Atlas and are strictly reproducible with typed keys.'
+- id: M13-MCQ-004
+  status: active
+  objective_ref: M13-LO3
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'In a blind synthetic recovery audit, why must ground-truth regime labels be completely hidden from `_classify_blind_signal`?'
+  options:
+    A:
+      text: 'To prevent label leakage and optimistic bias, verifying that the diagnostic pipeline generalizes purely from raw observable signals.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Blind evaluation mirrors real empirical neuroscience/finance deployment where true $(\sigma, H, \alpha)$ are unknown.'
+    B:
+      text: 'Because Python functions cannot take strings as arguments.'
+      correct: false
+      misconception_id: M13-MISC-10
+      feedback: 'Hiding labels is a scientific integrity rule, not a Python syntax constraint.'
+    C:
+      text: 'Because passing labels breaks `jax.vmap`.'
+      correct: false
+      misconception_id: M13-MISC-11
+      feedback: 'The constraint is epistemic rigor (no oracle leakage), not `vmap` tracing.'
+    D:
+      text: 'To make the classification accuracy randomly equal 50%.'
+      correct: false
+      misconception_id: M13-MISC-12
+      feedback: 'A sound diagnostic pipeline achieves high blind accuracy (here 6/6) *without* seeing the labels.'
+- id: M13-MCQ-005
+  status: active
+  objective_ref: M13-LO3
+  bloom_level: analyze
+  difficulty: research
+  stem: 'Which pair of diagnostics distinguishes `case_02_iid_stable` ($\alpha=1.35, d=0$) from `case_03_lfsm` ($\alpha=1.40, H=0.84, d>0$) and `case_05_subsampled_crit` ($\sigma=0.95, p_{\text{obs}}=0.05$)?'
+  options:
+    A:
+      text: 'Shuffle $\hat{d} = \hat{H}_{\text{orig}} - \hat{H}_{\text{shuf}}$ (separating $d=0$ mimicry from $d>0$ LFSM) and Wilting–Priesemann MR $\hat{\sigma}_{\text{MR}}$ (recovering criticality under subsampling).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Every single mimicry mode is defeated by pairing tail-robust wavelet/shuffle memory checks with subsampling-invariant MR.'
+    B:
+      text: 'Sample variance alone.'
+      correct: false
+      misconception_id: M13-MISC-13
+      feedback: 'Sample variance diverges for both `alpha=1.35` and `alpha=1.40`.'
+    C:
+      text: 'Naive lag-1 ratio `r_1 / r_0` alone.'
+      correct: false
+      misconception_id: M13-MISC-14
+      feedback: 'Naive lag-1 fails on both heavy tails and subsampled branching criticality.'
+    D:
+      text: 'Log-histogram OLS slope alone.'
+      correct: false
+      misconception_id: M13-MISC-15
+      feedback: 'Log-histogram OLS cannot separate genuine branching criticality from heavy-tailed bursts.'
+- id: M13-MCQ-006
+  status: active
+  objective_ref: M13-LO4
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'Which modules are required to issue the `applied_practitioner_diagnostics` Open Badges 3.0 certificate tier in `curriculum/dag.yaml`?'
+  options:
+    A:
+      text: '`M0, M1, M3, M5, M9, M10, M11, M13` (with `must_pass:M13`).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. That is the exact 8-module closed subgraph of the `regularity_diagnostics` track (174–212 hours).'
+    B:
+      text: '`M0, M2, M4, M6, M7, M8, M12`.'
+      correct: false
+      misconception_id: M13-MISC-16
+      feedback: 'That is the `sciml_modeling` track (`applied_practitioner_sciml`).'
+    C:
+      text: 'Only `M13` alone.'
+      correct: false
+      misconception_id: M13-MISC-17
+      feedback: 'All 8 modules in the track must pass their mastery gates before credential issuance.'
+    D:
+      text: '`M0` through `M4` only.'
+      correct: false
+      misconception_id: M13-MISC-18
+      feedback: 'That is the `foundations_micro` milestone micro-credential.'
+- id: M13-MCQ-007
+  status: active
+  objective_ref: M13-LO4
+  bloom_level: understand
+  difficulty: intermediate
+  stem: 'What does Phase 1 local Open Badges 3.0 certification (`dpp_cert.local_hash_signer`) verify, and what does it explicitly avoid?'
+  options:
+    A:
+      text: 'It binds the W3C VC 2.0 JSON-LD credential, DAG SHA-256, and PDF `/Subject` metadata via canonical SHA-256 manifests without emitting fake `DataIntegrityProof` signatures.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Phase 1 maintains cryptographic honesty (`local_sha256_manifest`) until a real Ed25519 issuer KMS is provisioned in Phase 2.'
+    B:
+      text: 'It emits a hardcoded fake Ed25519 key stored in git.'
+      correct: false
+      misconception_id: M13-MISC-19
+      feedback: 'Hardcoding fake cryptographic proofs in git is explicitly forbidden.'
+    C:
+      text: 'It skips JSON Schema validation.'
+      correct: false
+      misconception_id: M13-MISC-20
+      feedback: 'Every issued credential is strictly validated against `open_badge_v3.schema.json`.'
+    D:
+      text: 'It omits the DAG hash so certificates survive silent syllabus edits.'
+      correct: false
+      misconception_id: M13-MISC-21
+      feedback: 'Binding `dag_sha256` guarantees provenance against the exact curriculum specification.'
+- id: M13-MCQ-008
+  status: active
+  objective_ref: M13-LO5
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'Which three sections are strictly mandatory in the `M13` capstone rubric and monograph template?'
+  options:
+    A:
+      text: '`moment_and_regularity_regime_map`, `identifiability_and_mimicry_audit`, and `limitations_and_negative_results`.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. All three match `curriculum/dag.yaml` verbatim and require both self-audit and independent/panel rubric review (`>= 0.85`).'
+    B:
+      text: '`abstract`, `marketing_summary`, and `future_revenue`.'
+      correct: false
+      misconception_id: M13-MISC-22
+      feedback: 'Capstone monographs are evaluated on scientific rigor, identifiability audits, and explicit negative results.'
+    C:
+      text: 'Only a README file with screenshots.'
+      correct: false
+      misconception_id: M13-MISC-23
+      feedback: 'Screenshots alone cannot pass automated reproducibility checksums or panel rubric review.'
+    D:
+      text: 'Only hyperparameter tables; negative results must be omitted.'
+      correct: false
+      misconception_id: M13-MISC-24
+      feedback: '`limitations_and_negative_results` is a mandatory rubric criterion.'

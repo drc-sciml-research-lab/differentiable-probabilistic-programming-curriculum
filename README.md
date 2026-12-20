@@ -6,7 +6,7 @@
 
 A rigorous, local-first, research-grade course platform integrating **measure-theoretic and functional-analytic intuition**, **numerical stability & operator analysis**, **functionally pure JAX scientific computing**, and **heavy-tailed / fractional / critical neural dynamics**—designed for personal research mastery first and clean commercialisation readiness second.
 
-> **Status:** Pass 1 architecture live on `main` (`7cd5edd`). **`M00` (Entry Diagnostic & Calibration)** and **`M09` (Golden Exemplar)** are implemented and CI-verified; remaining modules (`M01`–`M08`, `M10`–`M13`) are specified in the blueprint and ready to scaffold with `make scaffold-module`.
+> **Status:** The complete **Regularity & Criticality Diagnostics Track** (`M00, M01, M03, M05, M09, M10, M11, M13` · 174–212 h) is implemented, unit-tested, and browser-verified on CPU `float64`. Remaining SciML-track modules (`M02, M04, M06, M07, M08, M12`) are specified in the blueprint and ready to scaffold with `make scaffold-module`.
 
 ---
 
@@ -64,9 +64,15 @@ Canonical source of truth: [`curriculum/dag.yaml`](curriculum/dag.yaml) → comp
   - [`adr/0002-workbook-runtime-choice.md`](adr/0002-workbook-runtime-choice.md)
   - [`adr/0003-jax-precision-and-prng-policy.md`](adr/0003-jax-precision-and-prng-policy.md)
   - [`adr/0004-mvp-vs-commercial-boundary.md`](adr/0004-mvp-vs-commercial-boundary.md)
-- **Active Modules:**
+- **Active Modules (Regularity & Criticality Diagnostics Track — Complete):**
   - **`M00` — Entry Diagnostic & Calibration:** [`modules/M00-entry-diagnostic/`](modules/M00-entry-diagnostic/) *(pure Python + NumPy; 12 MCQs → 36 misconceptions, `diagnostic_report.json` router)*
-  - **`M09` — Golden Exemplar:** [`modules/M09-lrd-heavy-tails-variance-trap/`](modules/M09-lrd-heavy-tails-variance-trap/)
+  - **`M01` — Measure, Integration & Lᵖ Foundations:** [`modules/M01-measure-lp-foundations/`](modules/M01-measure-lp-foundations/) *(float64 Gil-Pelaez / FFT CF inverter, Tonelli/layer-cake boundary)*
+  - **`M03` — Functional Analysis, Operators & Regularity Spaces:** [`modules/M03-functional-analysis-besov/`](modules/M03-functional-analysis-besov/) *(periodic DWT, Parseval, Besov $B^s_{p,q}$ & Gagliardo $W^{s,p}$)*
+  - **`M05` — Stochastic Processes, Lévy/α-Stable Laws & LFSM:** [`modules/M05-stochastic-levy-lfsm/`](modules/M05-stochastic-levy-lfsm/) *(Nolan $S^0$ CMS + ECF GoF, Davies–Harte fBm, codifference, FLOM)*
+  - **`M09` — Golden Exemplar (LRD, Heavy Tails & Variance Trap):** [`modules/M09-lrd-heavy-tails-variance-trap/`](modules/M09-lrd-heavy-tails-variance-trap/)
+  - **`M10` — Statistical Physics, Criticality & Neural Dynamics:** [`modules/M10-statistical-physics-criticality/`](modules/M10-statistical-physics-criticality/) *(phantom-brain simulator, CSN Vuong LLR, Wilting–Priesemann MR)*
+  - **`M11` — Inverse Problems, Identifiability & Scientific Validation:** [`modules/M11-inverse-problems-identifiability/`](modules/M11-inverse-problems-identifiability/) *(Equinox NPE/ABC SBI harness, profile ridges, SBC)*
+  - **`M13` — Capstone B (Dependency Atlas & Criticality Monograph):** [`modules/M13-capstone-dependency-atlas/`](modules/M13-capstone-dependency-atlas/) *(deterministic `atlas_sha256`, 6-regime blind audit, Track 3 OB 3.0 dry-run)*
 - **Shared Core & Certificate Packages:** [`src/dpp_core/`](src/dpp_core/) and [`src/dpp_cert/`](src/dpp_cert/)
 
 ---
