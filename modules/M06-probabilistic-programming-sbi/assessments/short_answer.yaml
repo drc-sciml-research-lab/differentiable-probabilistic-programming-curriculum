@@ -1,0 +1,52 @@
+module_id: M6
+status: active
+min_rubric_score: 0.8
+items:
+- id: M6-SA-001
+  kind: proof_sketch
+  status: active
+  objective_ref: M6-LO1
+  prompt: 'Explain heuristically using the potential $U(x) = \log(1+x^2)$ why standard Euclidean HMC/NUTS loses geometric ergodicity on Cauchy$(0,1)$ (Livingstone et al., 2019), and state what measurable BlackJAX diagnostics distinguish it from $\mathcal{N}(0,1)$.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Compute $U''(x) = 2x/(1+x^2) \to 0$ as $|x| \to \infty$ (sub-exponential tail decay).'
+  - 'Contrast step-size restriction set near the high-curvature mode ($U''''(0)=2$) with drift/stickiness in the flat tail.'
+  - 'Cite measurable diagnostics: autocorrelation (`acf1`), maximum tail excursion, and mean leapfrog steps per transition.'
+- id: M6-SA-002
+  kind: derivation
+  status: active
+  objective_ref: M6-LO2
+  prompt: 'Derive both the pathwise (reparameterization) and REINFORCE score-function gradient estimators of $\nabla_\mu \mathbb{E}_{q_\mu}[\log p(z) - \log q_\mu(z)]$ for $q_\mu = \mathcal{N}(\mu, \sigma^2)$, and explain why `jax.lax.stop_gradient` is mandatory in the REINFORCE surrogate.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Write $z = \mu + \sigma \varepsilon$ for pathwise gradient $\mathbb{E}_\varepsilon[\nabla_z \log p(z) - \nabla_z \log q_\mu(z)]$.'
+  - 'Derive $\mathbb{E}_q[(\log p(z) - \log q_\mu(z)) \nabla_\mu \log q_\mu(z)]$ using the log-derivative identity and $\mathbb{E}_q[\nabla_\mu \log q_\mu] = 0$.'
+  - 'Explain why omitting `stop_gradient` propagates unwanted cotangents through $z$ and the learning signal.'
+- id: M6-SA-003
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M6-LO3
+  prompt: 'A student implements tempered SMC using `w = exp(temps[t+1] * log_lik)` without subtracting `temps[t] * log_lik`, omits `logsumexp` normalization, and skips MCMC rejuvenation. Identify all three bugs and their statistical consequences.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Bug 1: using $\gamma_{t+1}$ instead of $(\gamma_{t+1}-\gamma_t)$ double-counts the likelihood across stages (fix: incremental $\Delta\gamma \log\mathcal{L}$).'
+  - 'Bug 2: omitting `logsumexp` causes numerical underflow/overflow and unnormalized probabilities.'
+  - 'Bug 3: skipping rejuvenation after resampling collapses particle diversity to a few ancestor copies.'
+- id: M6-SA-004
+  kind: diagnostic_design
+  status: active
+  objective_ref: M6-LO4
+  prompt: 'An amortized Equinox NPE passes SBC rank uniformity ($p = 0.72$) on a hierarchical simulator. Design a two-part validation addendum proving that the posterior is informative (not just returning the prior) and robust under real-data misspecification.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Measure posterior contraction (prior SD vs posterior SD) and empirical 50%/90% coverage across held-out synthetic draws.'
+  - 'Test out-of-distribution/misspecified forward noise or heavy tails (e.g., Student-$t$ outliers) where SBC blind spots hide.'
+  - 'State conditions under which NUTS/SMC should replace or cross-check amortized NPE.'

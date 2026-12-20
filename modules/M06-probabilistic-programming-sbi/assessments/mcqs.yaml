@@ -1,0 +1,255 @@
+module_id: M6
+schema_ref: ../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M6-MCQ-001
+  status: active
+  objective_ref: M6-LO1
+  stem: 'According to Livingstone et al. (2019), when does standard random-walk-momentum HMC lose geometric ergodicity on a 1D target density $\pi(x) \propto e^{-U(x)}$?'
+  options:
+    A:
+      text: 'When the potential $U(x)$ grows slower than linearly at infinity (tails heavier than exponential, such as Cauchy or Student-$t$).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Sub-exponential tails create arbitrarily flat gradients $|\nabla U(x)| \to 0$, so momentum carries particles far into the tail where leapfrog proposals stick or waste evaluations.'
+    B:
+      text: 'Whenever the target density is strictly non-Gaussian, including light-tailed Laplace or quartic potentials.'
+      correct: false
+      misconception_id: M6-MISC-01
+      feedback: 'Exponential ($e^{-|x|}$) and super-exponential ($e^{-x^4}$) potentials preserve geometric ergodicity under mild regularity conditions.'
+    C:
+      text: 'Only when the target distribution is multimodal, regardless of tail decay rate.'
+      correct: false
+      misconception_id: M6-MISC-02
+      feedback: 'Unimodal Cauchy targets already violate geometric ergodicity for standard HMC despite having a single mode at zero.'
+    D:
+      text: 'Whenever exact gradients $\nabla U(x)$ are computed in `float64` instead of `float32`.'
+      correct: false
+      misconception_id: M6-MISC-03
+      feedback: 'Loss of geometric ergodicity is a geometric property of the continuous Hamiltonian dynamics on heavy tails, not a `float64` precision artefact.'
+- id: M6-MCQ-002
+  status: active
+  objective_ref: M6-LO1
+  stem: 'Why does standard BlackJAX `nuts` with Euclidean mass-matrix adaptation produce inflated leapfrog counts or sticky tail excursions on Cauchy$(0, 1)$ relative to $\mathcal{N}(0, 1)$?'
+  options:
+    A:
+      text: 'In the tail of Cauchy$(0,1)$, $U(x) = \log(1+x^2)$ has vanishing restoring force $U''(x) \approx 2/x$, so trajectories drift linearly and trigger huge U-turn trees.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Near the origin the curvature is strong ($U''''(0)=2$), forcing a small step size $\epsilon$; in the tail the restoring gradient decays as $1/x$, causing long drifting excursions.'
+    B:
+      text: 'Because `window_adaptation` cannot compute $\nabla \log(1+x^2)$ analytically via reverse-mode autodiff.'
+      correct: false
+      misconception_id: M6-MISC-04
+      feedback: 'The gradient $-2x/(1+x^2)$ is smooth and bounded everywhere; the failure is dynamical, not an autodiff discontinuity.'
+    C:
+      text: 'Because Cauchy$(0,1)$ has infinite probability mass and cannot be normalized.'
+      correct: false
+      misconception_id: M6-MISC-05
+      feedback: 'Cauchy$(0,1)$ integrates to $1$ (with normalizing constant $1/\pi$); only its moments of order $p \ge 1$ diverge.'
+    D:
+      text: 'Because BlackJAX uses a biased Metropolis-Hastings accept ratio when tails are symmetric.'
+      correct: false
+      misconception_id: M6-MISC-06
+      feedback: 'Symmetry preserves detailed balance; the Metropolis correction remains exact even though mixing slows drastically in the tails.'
+- id: M6-MCQ-003
+  status: active
+  objective_ref: M6-LO2
+  stem: 'For a Gaussian variational family $q_\mu(z) = \mathcal{N}(\mu, \sigma^2)$ with reparameterization $z = \mu + \sigma \varepsilon$, $\varepsilon \sim \mathcal{N}(0,1)$, why does the pathwise ELBO gradient estimator typically achieve orders-of-magnitude lower variance than the REINFORCE score-function estimator?'
+  options:
+    A:
+      text: 'It pushes $\nabla_\mu$ inside the expectation through $\nabla_z (\log p(z) - \log q_\mu(z))$, using direct slope information instead of multiplying a noisy scalar return by $\nabla_\mu \log q_\mu(z)$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Direct pathwise differentiation exploits local smoothness of the log-joint density and eliminates the high-variance baseline term that plagues REINFORCE.'
+    B:
+      text: 'Because REINFORCE is asymptotically biased even as the number of Monte Carlo draws $M \to \infty$.'
+      correct: false
+      misconception_id: M6-MISC-07
+      feedback: 'The score-function estimator is unbiased under standard exchange of derivative and integral; its weakness is high variance, not bias.'
+    C:
+      text: 'Because pathwise differentiation ignores the entropy term $-\log q_\mu(z)$ completely.'
+      correct: false
+      misconception_id: M6-MISC-08
+      feedback: 'The pathwise estimator still differentiates $\log q_\mu(z)$ (or uses the analytic Gaussian entropy); dropping the score term relies on $\mathbb{E}[\nabla_\mu \log q_\mu(z)] = 0$, not ignoring entropy.'
+    D:
+      text: 'Because the reparameterization trick works identically for arbitrary discrete categorical latent variables without relaxations.'
+      correct: false
+      misconception_id: M6-MISC-09
+      feedback: 'Standard pathwise gradients require differentiable mappings from base noise to $z$; discrete latents require REINFORCE with control variates or continuous relaxations.'
+- id: M6-MCQ-004
+  status: active
+  objective_ref: M6-LO2
+  stem: 'When implementing the REINFORCE score-function objective in JAX autodiff, why must `learning_sig = logp(z) - logq(z, mu, log_sigma)` and `z` be wrapped in `jax.lax.stop_gradient`?'
+  options:
+    A:
+      text: 'To prevent autodiff from differentiating through the sample location $z$ and the learning signal when forming the surrogate $\nabla_\mu \log q_\mu(z) \cdot [\log p(z) - \log q_\mu(z)]$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Without `stop_gradient`, `jax.grad` adds spurious pathwise/derivative terms that double-count or distort the pure score-function estimator.'
+    B:
+      text: 'Because `jax.grad` raises a `TypeError` on any subtraction of two log-densities.'
+      correct: false
+      misconception_id: M6-MISC-10
+      feedback: 'JAX differentiates differences of log-densities natively; `stop_gradient` is required for mathematical correctness of the surrogate estimator.'
+    C:
+      text: 'Because `stop_gradient` converts a score-function estimator into a zero-variance exact analytic gradient.'
+      correct: false
+      misconception_id: M6-MISC-11
+      feedback: 'Stopping gradients yields the unbiased but still high-variance REINFORCE estimator, not a zero-variance derivative.'
+    D:
+      text: 'Because `stop_gradient` is required in order to make `jax.vmap` work across Monte Carlo trials.'
+      correct: false
+      misconception_id: M6-MISC-12
+      feedback: '`jax.vmap` operates cleanly with or without `stop_gradient`; the primitive controls reverse-mode cotangent propagation.'
+- id: M6-MCQ-005
+  status: active
+  objective_ref: M6-LO3
+  stem: 'In a tempered Sequential Monte Carlo (SMC) sampler bridging prior $\pi_0$ to posterior $\pi_1(x) \propto \pi_0(x)\mathcal{L}(x)$ along $0 = \gamma_0 < \gamma_1 < \dots < \gamma_T = 1$, what is the incremental log-weight update at stage $t+1$ (assuming resampled particles at stage $t$)?'
+  options:
+    A:
+      text: '$\Delta \log w_t^{(i)} = (\gamma_{t+1} - \gamma_t)\,\log \mathcal{L}(x_t^{(i)})$, normalized in log-space via `logsumexp`.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. The Radon-Nikodym ratio $\pi_{t+1}(x)/\pi_t(x)$ equals $\mathcal{L}(x)^{\gamma_{t+1}-\gamma_t}$ up to a normalizing constant cancelled by `logsumexp`.'
+    B:
+      text: '$\Delta \log w_t^{(i)} = \gamma_{t+1}\,\log \pi_0(x_t^{(i)})$.'
+      correct: false
+      misconception_id: M6-MISC-13
+      feedback: 'The prior $\pi_0(x)$ is already shared by $\pi_t$ and $\pi_{t+1}$, so it cancels out of the incremental importance ratio.'
+    C:
+      text: '$\Delta \log w_t^{(i)} = \exp\big((\gamma_{t+1}-\gamma_t)\mathcal{L}(x_t^{(i)})\big)$.'
+      correct: false
+      misconception_id: M6-MISC-14
+      feedback: 'Weights live in log-space as $(\gamma_{t+1}-\gamma_t)\log\mathcal{L}$; taking $\exp$ of the likelihood itself severely distorts the target distribution.'
+    D:
+      text: 'Zero for all particles, since resampling alone transforms the prior into the posterior.'
+      correct: false
+      misconception_id: M6-MISC-15
+      feedback: 'Resampling duplicates particles according to weights; without incremental likelihood reweighting, the ensemble stays distributed as the prior.'
+- id: M6-MCQ-006
+  status: active
+  objective_ref: M6-LO3
+  stem: 'Why does tempered SMC apply one or more MCMC rejuvenation steps targeting $\pi_{t+1}$ immediately after resampling?'
+  options:
+    A:
+      text: 'To restore particle diversity after resampling duplicates high-weight ancestors, reducing path degeneracy while keeping $\pi_{t+1}$ invariant.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Any $\pi_{t+1}$-invariant Markov kernel preserves the target distribution asymptotically while separating duplicated particle copies.'
+    B:
+      text: 'To erase the effect of the prior $\pi_0$ completely from the posterior.'
+      correct: false
+      misconception_id: M6-MISC-16
+      feedback: 'The rejuvenation kernel targets $\pi_{t+1} \propto \pi_0 \mathcal{L}^{\gamma_{t+1}}$, so it explicitly retains the prior term.'
+    C:
+      text: 'To guarantee that all particles collapse onto the exact MAP point estimate by stage $T$.'
+      correct: false
+      misconception_id: M6-MISC-17
+      feedback: 'Collapse to a single point is particle impoverishment (a failure mode), not the goal of posterior sampling.'
+    D:
+      text: 'To convert the discrete particle cloud into an exact Gaussian distribution.'
+      correct: false
+      misconception_id: M6-MISC-18
+      feedback: 'SMC is non-parametric and specifically valuable for non-Gaussian, skewed, and multimodal posteriors.'
+- id: M6-MCQ-007
+  status: active
+  objective_ref: M6-LO4
+  stem: 'In Simulation-Based Calibration (SBC) with $N_{\text{post}}$ posterior draws per synthetic dataset $(\theta^\star, y) \sim p(\theta)p(y \mid \theta)$, what distribution must the rank statistic $r = \sum_{j=1}^{N_{\text{post}}} \mathbf{1}[\theta^{(j)} < \theta^\star]$ follow if the inference algorithm is exact?'
+  options:
+    A:
+      text: 'Discrete Uniform on $\{0, 1, \dots, N_{\text{post}}\}$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Because $\theta^\star$ and $\theta^{(1)},\dots,\theta^{(N_{\text{post}})}$ are exchangeable given $y$, $\theta^\star$ is equally likely to fall into any of the $N_{\text{post}}+1$ rank positions.'
+    B:
+      text: 'Standard Normal $\mathcal{N}(0, 1)$ regardless of $N_{\text{post}}$.'
+      correct: false
+      misconception_id: M6-MISC-19
+      feedback: 'Ranks are non-negative integers bounded in $[0, N_{\text{post}}]$; a Gaussian shape signals an under-dispersed posterior (overconfidence).'
+    C:
+      text: 'A U-shaped Beta$(0.5, 0.5)$ distribution peaking sharply at $0$ and $N_{\text{post}}$.'
+      correct: false
+      misconception_id: M6-MISC-20
+      feedback: 'A U-shaped rank histogram diagnoses an under-dispersed/overconfident posterior or missing multimodality, not exact calibration.'
+    D:
+      text: 'Point mass at $r = N_{\text{post}}/2$ indicating zero estimation error.'
+      correct: false
+      misconception_id: M6-MISC-21
+      feedback: 'A spike at the center indicates an over-dispersed/underconfident posterior (such as returning the prior or inflated variance).'
+- id: M6-MCQ-008
+  status: active
+  objective_ref: M6-LO4
+  stem: 'If an SBC rank histogram passes a KS uniformity test ($p > 0.05$) for the prior predictive check, what strong caveat still applies?'
+  options:
+    A:
+      text: 'Uniform ranks are necessary but not sufficient: returning the prior itself achieves exact SBC uniformity, so sharpness/contraction metrics and holdout errors must also be audited.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Setting $q(\theta \mid y) = p(\theta)$ trivially produces uniform ranks with zero information gain; SBC must be paired with posterior contraction or predictive accuracy.'
+    B:
+      text: 'Uniform ranks prove that the posterior equals the exact pointwise MLE for every observed dataset.'
+      correct: false
+      misconception_id: M6-MISC-22
+      feedback: 'SBC checks average calibration under the prior predictive distribution, not pointwise optimality or equivalence to an MLE.'
+    C:
+      text: 'Uniform ranks guarantee that real empirical data cannot suffer from model misspecification.'
+      correct: false
+      misconception_id: M6-MISC-23
+      feedback: 'SBC generates $y$ from the assumed simulator; real-world distribution shift or likelihood misspecification is invisible to standard SBC.'
+    D:
+      text: 'Uniform ranks hold only if the simulator likelihood has a closed-form analytic expression.'
+      correct: false
+      misconception_id: M6-MISC-24
+      feedback: 'SBC requires only prior sampling, forward simulation, and posterior draws — making it ideal for likelihood-free NPE/SBI as well.'
+- id: M6-MCQ-009
+  status: active
+  objective_ref: M6-LO5
+  stem: 'You must infer parameters $\theta$ of a stochastic fractional/Lévy neural simulator whose likelihood $p(y \mid \theta)$ is intractable, and you expect to run inference on $500$ independent observed recordings. Which method family is most appropriate?'
+  options:
+    A:
+      text: 'Amortized Neural Posterior Estimation (NPE / SBI) trained on prior-predictive simulations, audited with SBC rank uniformity and posterior contraction.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Amortized NPE requires only forward simulations (no tractable likelihood) and amortizes training cost across all $500$ observed datasets.'
+    B:
+      text: 'Standard BlackJAX NUTS directly on the simulator without a likelihood function.'
+      correct: false
+      misconception_id: M6-MISC-25
+      feedback: 'NUTS requires evaluating $\log p(y \mid \theta)$ and its gradient $\nabla_\theta \log p(y \mid \theta)$, which are unavailable for intractable simulators.'
+    C:
+      text: 'Mean-field NumPyro SVI using `Trace_ELBO` without evaluating any likelihood.'
+      correct: false
+      misconception_id: M6-MISC-26
+      feedback: 'Standard `Trace_ELBO` maximizes $\mathbb{E}_q[\log p(y, z) - \log q(z)]$, which still demands a tractable, differentiable joint log-density.'
+    D:
+      text: 'Tempered SMC with exact log-likelihood ratios computed analytically from $p(y \mid \theta)$.'
+      correct: false
+      misconception_id: M6-MISC-27
+      feedback: 'Standard likelihood-tempered SMC needs point evaluations of $\log p(y \mid \theta)$; likelihood-free settings instead require ABC-SMC or neural surrogates/NPE.'
+- id: M6-MCQ-010
+  status: active
+  objective_ref: M6-LO5
+  stem: 'Why is mean-field Gaussian SVI a poor default choice for a strongly skewed or bimodal hierarchical posterior?'
+  options:
+    A:
+      text: 'Because minimizing reverse KL $\mathrm{KL}(q \| p)$ is mode-seeking and factorized Gaussians cannot represent multimodal or skewed joint dependencies, yielding underestimated tail variance.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Reverse KL penalizes placing $q$ mass where $p \approx 0$ far more than missing secondary modes, collapsing onto one mode with narrow uncertainty.'
+    B:
+      text: 'Because minimizing reverse KL $\mathrm{KL}(q \| p)$ always spreads mass uniformly across every mode and massively overestimates variance.'
+      correct: false
+      misconception_id: M6-MISC-28
+      feedback: 'Mass-covering behavior belongs to forward KL $\mathrm{KL}(p \| q)$ (e.g., standard NPE/EP), whereas reverse KL in SVI is mode-seeking.'
+    C:
+      text: 'Because NumPyro forbids optimizing continuous parameters with `Adam`.'
+      correct: false
+      misconception_id: M6-MISC-29
+      feedback: 'NumPyro explicitly ships `numpyro.optim.Adam` for SVI; the limitation is the variational family and divergence objective.'
+    D:
+      text: 'Because `Trace_ELBO` evaluates the exact posterior expectation analytically and therefore rejects multimodal models.'
+      correct: false
+      misconception_id: M6-MISC-30
+      feedback: '`Trace_ELBO` uses stochastic Monte Carlo estimation and accepts multimodal log-joints, yet still suffers mode-seeking collapse under mean-field families.'

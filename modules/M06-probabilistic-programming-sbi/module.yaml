@@ -1,0 +1,78 @@
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M6
+slug: probabilistic-programming-sbi
+title: Differentiable Probabilistic Programming & Inference
+depth: 4
+tier: core_theory
+status: active
+hours:
+  min: 22
+  max: 26
+tracks:
+- full_research
+- sciml_modeling
+prerequisites:
+  hard:
+  - M2
+  - M5
+  soft: []
+track_prereq_overrides:
+  sciml_modeling:
+    waived_hard:
+    - M5
+    replaced_by_artifact: primer:M5_distributional_and_alpha_stable_quickstart
+deliverable:
+  kind: benchmark_lab
+  artifact: NumPyro + BlackJAX/SBI benchmark comparing NUTS, SMC, SVI, and NPE on light- vs heavy-tailed hierarchical models with SBC histograms
+  stack:
+  - jax
+  - numpyro
+  - blackjax
+mastery_gate:
+  mcq_min_score: 0.85
+  short_answer_rubric_min: 0.8
+  automated_tests:
+  - sbc_uniformity_check
+  - heavy_tail_ergodicity_diagnostic
+  - elbo_gradient_estimator_check
+pedagogy:
+  mode: productive_failure_and_primm
+  entry_bypass: "Step 0 accordion in workbooks/probabilistic_programming_sbi_lab.py provides the M5 quickstart primer and Livingstone ergodicity theorem."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M6-LO1
+  verb: Diagnose
+  statement: Diagnose HMC/NUTS loss of geometric ergodicity on heavy-tailed Student-t/Cauchy targets (Livingstone et al., 2019) using BlackJAX window adaptation.
+- id: M6-LO2
+  verb: Contrast
+  statement: Contrast pathwise (reparameterization) vs. REINFORCE score-function ELBO gradient variance and implement NumPyro SVI inference.
+- id: M6-LO3
+  verb: Implement
+  statement: Implement pure-JAX tempered Sequential Monte Carlo (SMC) with importance reweighting and Metropolis rejuvenation.
+- id: M6-LO4
+  verb: Audit
+  statement: Audit conjugate, NUTS, and amortized Equinox NPE posteriors via Simulation-Based Calibration (SBC) rank-uniformity tests and 90% CI coverage.
+- id: M6-LO5
+  verb: Select
+  statement: Select appropriately among NUTS, SMC, SVI, and SBI/NPE based on tail heaviness, multimodality, and likelihood tractability.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (jax.random.key), deterministic fixtures, recorded hardware/XLA metadata
+  max_notebook_runtime_seconds: 120
+  max_test_suite_seconds: 90
+  target_hardware: cpu
+  memory_limit_mb: 4096
+artifacts:
+  notes: notes/
+  workbooks: workbooks/probabilistic_programming_sbi_lab.py
+  simulations: simulations/ppl_inference_benchmark.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  calibrated_exemplars: assessments/rubrics/calibrated_exemplars.md
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m06.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md

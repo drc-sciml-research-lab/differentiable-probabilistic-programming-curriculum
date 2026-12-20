@@ -1,0 +1,32 @@
+module_id: M6
+rubric_id: M6-default-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.8
+required_reviews:
+- self_audit
+required_sections:
+- problem_statement_and_tail_regime
+- nuts_ergodicity_and_elbo_audit
+- tempered_smc_and_npe_comparison
+- sbc_calibration_and_coverage
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material probabilistic or inference-diagnostic gaps.
+  '2': Correct core inference benchmark with minor omissions or incomplete edge-case checks.
+  '3': Rigorous, seed-reproducible, SBC-calibrated, and clearly analyzed.
+criteria:
+- id: ergodicity_and_elbo_theory
+  weight: 0.3
+  description: Accurately explains Livingstone tail-ergodicity failure and pathwise vs. REINFORCE gradient variance.
+- id: smc_and_sbi_implementation
+  weight: 0.25
+  description: Implements valid tempered SMC reweighting/rejuvenation and correctly invokes amortized Equinox NPE.
+- id: sbc_and_coverage_audit
+  weight: 0.3
+  description: Runs KS rank-uniformity tests and 90% CI coverage checks while noting the prior-return SBC caveat.
+- id: reproducibility_and_clarity
+  weight: 0.15
+  description: Deterministic PRNG splitting, recorded runtime metadata, and concise limitations analysis.
