@@ -1,0 +1,31 @@
+module_id: M12
+rubric_id: M12-capstone-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.85
+required_reviews:
+- self_audit
+- independent_or_panel_rubric_review
+required_sections:
+- convergence_and_stability_analysis
+- uncertainty_calibration
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material solver, verification, or reproducibility gaps.
+  '2': Strong capstone engine with minor omissions in calibration or limitations analysis.
+  '3': Publication-grade, bit-reproducible, panel-ready engine and technical paper.
+criteria:
+- id: convergence_and_stability_analysis
+  weight: 0.35
+  description: Cross-module M2/M4/M7/M8 suite passes with exact float64 tolerances, negative controls, and gradient checks.
+- id: uncertainty_calibration
+  weight: 0.3
+  description: Heavy-tail losses (ECF/FLOM), Girsanov guard, and SBC/calibration checks are rigorously justified.
+- id: reproducibility_and_credentials
+  weight: 0.2
+  description: Full 64-char figures_sha256 determinism plus offline OB 3.0 verification for sciml and research_fellow tiers.
+- id: limitations_and_negative_results
+  weight: 0.15
+  description: Candid disclosure of solver failure boundaries, scaling bottlenecks, and negative results.

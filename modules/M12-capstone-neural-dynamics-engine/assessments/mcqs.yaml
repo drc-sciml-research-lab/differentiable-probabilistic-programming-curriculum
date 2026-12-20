@@ -1,0 +1,205 @@
+module_id: M12
+schema_ref: ../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M12-MCQ-001
+  status: active
+  objective_ref: M12-LO1
+  stem: 'Why must `src/dpp_core/__init__.py` avoid importing `jax` even after `FractionalLevyEngine` is added in `src/dpp_core/engine.py`?'
+  options:
+    A:
+      text: 'To preserve `M00`''s pure Python + NumPy entry-diagnostic contract so learners can run `M00` without initializing XLA or JAX.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Keeping `dpp_core.__init__` lightweight and JAX-free isolates entry diagnostics from accelerator/XLA startup.'
+    B:
+      text: 'Because Python forbids importing `jax` inside any package named `dpp_core`.'
+      correct: false
+      misconception_id: M12-MISC-01
+      feedback: 'Submodules (`dpp_core.engine`, `dpp_core.fractional`, etc.) import JAX cleanly on demand.'
+    C:
+      text: 'Because importing `jax` automatically disables `float64` permanently.'
+      correct: false
+      misconception_id: M12-MISC-02
+      feedback: '`jax.config.update("jax_enable_x64", True)` controls precision explicitly.'
+    D:
+      text: 'Because `equinox` conflicts with `numpy` inside `__init__.py`.'
+      correct: false
+      misconception_id: M12-MISC-03
+      feedback: '`equinox` and `numpy` interoperate seamlessly; the separation is purely architectural.'
+- id: M12-MCQ-002
+  status: active
+  objective_ref: M12-LO1
+  stem: 'In `FractionalLevyEngine(beta=0.5, alpha=1.45)`, which physical mechanism is controlled by `beta` vs. `alpha`?'
+  options:
+    A:
+      text: '`beta` governs the Caputo/GL fractional temporal memory order in $(0, 1]$, whereas `alpha` governs the Lévy jump tail index in $(0, 2]$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Non-local temporal memory ($\beta$) and heavy-tailed jump amplitude ($\alpha$) remain orthogonal design axes throughout `M12`.'
+    B:
+      text: '`alpha` sets the Stynes mesh grading exponent while `beta` sets the PRNG seed.'
+      correct: false
+      misconception_id: M12-MISC-04
+      feedback: 'The Stynes grading exponent is $r = (2-\beta)/\beta$, and PRNG seeds are passed via typed `jax.random.key` values.'
+    C:
+      text: 'Both `beta` and `alpha` are redundant copies of the same Hurst parameter.'
+      correct: false
+      misconception_id: M12-MISC-05
+      feedback: 'In the curriculum notation, $d = H - 1/\alpha$ links Hurst and stability index, while $\beta$ is the fractional derivative order.'
+    D:
+      text: '`beta` controls float precision (`float32` vs. `float64`).'
+      correct: false
+      misconception_id: M12-MISC-06
+      feedback: 'Precision is governed by `JAX_ENABLE_X64`, independent of the fractional model order.'
+- id: M12-MCQ-003
+  status: active
+  objective_ref: M12-LO2
+  stem: 'In `run_gradient_and_stability_suite`, why is the `M2` custom-VJP fixed-point solver verified against complex-step differentiation instead of one-sided finite differences?'
+  options:
+    A:
+      text: 'Complex-step differentiation $\operatorname{Im} f(\theta + i h)/h$ avoids subtractive cancellation in `float64`, reaching near machine-precision accuracy ($< 10^{-12}$).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. With $h = 10^{-20}$ on a real-analytic contraction map, complex-step matches the exact derivative without $O(h^{-1})$ round-off blowup.'
+    B:
+      text: 'Because JAX `while_loop` cannot return real-valued outputs.'
+      correct: false
+      misconception_id: M12-MISC-07
+      feedback: 'The solver returns real `float64` arrays natively during training and promotes to `complex128` only inside the complex-step check.'
+    C:
+      text: 'Because finite differences are mathematically undefined for `tanh`.'
+      correct: false
+      misconception_id: M12-MISC-08
+      feedback: '`tanh` is smooth everywhere; complex-step simply eliminates subtractive cancellation error.'
+    D:
+      text: 'Because complex-step runs faster than reverse-mode autodiff on million-parameter models.'
+      correct: false
+      misconception_id: M12-MISC-09
+      feedback: 'Complex-step requires one forward pass per scalar parameter, making it a verification oracle rather than a scalable training algorithm.'
+- id: M12-MCQ-004
+  status: active
+  objective_ref: M12-LO2
+  stem: 'Why does the `M12` stability suite require `m4_euler_err > 1e3`, `m4_kvaerno3_err < 1e-4`, `m7_order_g > m7_order_u + 0.5`, and `m8_girsanov_blocked == True` simultaneously?'
+  options:
+    A:
+      text: 'Together they verify negative controls (explicit stiff blowup and invalid Brownian KL rejection) alongside positive numerical guarantees (L-stability and Stynes graded-mesh order recovery).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. A trustworthy capstone suite tests both that correct solvers converge AND that mis-specified regimes fail loudly.'
+    B:
+      text: 'Because `Kvaerno3` can only run if explicit Euler diverges first in memory.'
+      correct: false
+      misconception_id: M12-MISC-10
+      feedback: 'The solvers are mathematically independent; Euler is included purely as an explicit-stability negative control.'
+    C:
+      text: 'Because `jump_girsanov_guard` automatically switches `Kvaerno3` to `float32`.'
+      correct: false
+      misconception_id: M12-MISC-11
+      feedback: 'Guards raise explicit `ValueError` exceptions and never mutate solver precision silently.'
+    D:
+      text: 'To double the CI runtime above 90 seconds.'
+      correct: false
+      misconception_id: M12-MISC-12
+      feedback: 'All checks are sized to finish cleanly inside the module''s 90-second CPU budget.'
+- id: M12-MCQ-005
+  status: active
+  objective_ref: M12-LO3
+  stem: 'Why does `generate_reproducible_paper_figures` serialize canonical rounded summaries with `sort_keys=True` before computing `figures_sha256`?'
+  options:
+    A:
+      text: 'To ensure deterministic, platform-stable 64-character SHA-256 checksums across repeated runs and Python dict insertion orders while avoiding raw floating-point byte noise.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Canonical JSON formatting guarantees exact bit-for-bit reproducibility verification across independent capstone audits.'
+    B:
+      text: 'Because SHA-256 cannot hash strings longer than 64 bytes.'
+      correct: false
+      misconception_id: M12-MISC-13
+      feedback: 'SHA-256 accepts arbitrary-length byte inputs and always outputs a 64-hex-character (256-bit) digest.'
+    C:
+      text: 'Because sorting JSON keys compresses Matplotlib PNG images losslessly.'
+      correct: false
+      misconception_id: M12-MISC-14
+      feedback: 'It hashes the deterministic numerical figure payloads rather than volatile PNG metadata headers.'
+    D:
+      text: 'To make the checksum change randomly on every execution for security.'
+      correct: false
+      misconception_id: M12-MISC-15
+      feedback: 'Reproducibility manifests must stay identical under identical PRNG keys and code.'
+- id: M12-MCQ-006
+  status: active
+  objective_ref: M12-LO4
+  stem: 'Under `curriculum/dag.yaml`, what is required to earn the `dual_capstone` optional endorsement on the `research_fellow` Open Badges 3.0 credential?'
+  options:
+    A:
+      text: 'Passing all core modules (`M0`–`M11`), required extra requirements, AND both capstones (`all_of:M12,M13`).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Passing either `M12` or `M13` satisfies `research_fellow`; passing both triggers the `dual_capstone` endorsement.'
+    B:
+      text: 'Passing only `M0` and `M12` while skipping `M1`–`M11`.'
+      correct: false
+      misconception_id: M12-MISC-16
+      feedback: 'Skipping core modules leaves `missing_modules` non-empty and fails tier eligibility.'
+    C:
+      text: 'Running `ruff check` without executing any pytest suites.'
+      correct: false
+      misconception_id: M12-MISC-17
+      feedback: 'Certification requires passing MCQs, rubric minimums, automated tests, and required extra audit statements.'
+    D:
+      text: 'Passing `M12` alone automatically grants `applied_practitioner_diagnostics` as well.'
+      correct: false
+      misconception_id: M12-MISC-18
+      feedback: '`applied_practitioner_diagnostics` requires `M13` (`must_pass:M13`) and Track 3 modules.'
+- id: M12-MCQ-007
+  status: active
+  objective_ref: M12-LO4
+  stem: 'Why does the `sciml_modeling` track override `M12`''s prerequisite `M11` with `["M6", "M8"]`?'
+  options:
+    A:
+      text: 'Because `sciml_modeling` focuses on differentiable solver engineering, probabilistic calibration (`M6`), and neural SDE/fNODE modeling (`M8`) without requiring the full `M10`/`M11` criticality sequence.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Track overrides are explicitly recorded in `curriculum/dag.yaml` and validated by `scripts/validate_dag.py`.'
+    B:
+      text: 'Because `M11` contains syntax errors and cannot be executed.'
+      correct: false
+      misconception_id: M12-MISC-19
+      feedback: '`M11` is active and fully verified as part of `regularity_diagnostics` and `full_research`.'
+    C:
+      text: 'Because `M12` skips probabilistic calibration completely.'
+      correct: false
+      misconception_id: M12-MISC-20
+      feedback: '`M12` explicitly requires the `uncertainty_calibration` section backed by `M6` SBC/calibration principles.'
+    D:
+      text: 'Because `dag.yaml` forbids having more than one track share a capstone module.'
+      correct: false
+      misconception_id: M12-MISC-21
+      feedback: '`M12` is shared by both `full_research` and `sciml_modeling`.'
+- id: M12-MCQ-008
+  status: active
+  objective_ref: M12-LO5
+  stem: 'Which element is mandatory in the `M12` technical paper rubric (`min_weighted_score: 0.85`) beyond passing automated code checks?'
+  options:
+    A:
+      text: 'Both `self_audit` and `independent_or_panel_rubric_review`, including `convergence_and_stability_analysis`, `uncertainty_calibration`, and `limitations_and_negative_results`.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Capstone mastery combines reproducible code artifacts with independent critical review of calibration and negative results.'
+    B:
+      text: 'Only a single screenshot of the training loss curve with no negative results.'
+      correct: false
+      misconception_id: M12-MISC-22
+      feedback: 'Omitting failure modes and calibration diagnostics fails the mandatory capstone rubric sections.'
+    C:
+      text: 'Replacing all `float64` tests with unseeded `float32` runs.'
+      correct: false
+      misconception_id: M12-MISC-23
+      feedback: 'Core convergence, IFT, and inversion verification require deterministic `float64`.'
+    D:
+      text: 'Deleting `open_badge_v3.schema.json` validation from the certificate script.'
+      correct: false
+      misconception_id: M12-MISC-24
+      feedback: 'Schema validation against `open_badge_v3.schema.json` is mandatory for offline OB 3.0 verification.'

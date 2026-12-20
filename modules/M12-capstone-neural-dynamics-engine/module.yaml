@@ -1,0 +1,89 @@
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M12
+slug: capstone-neural-dynamics-engine
+title: 'Capstone A: Fractional & Heavy-Tailed Neural Dynamics Engine'
+depth: 8
+tier: capstone
+status: active
+hours:
+  min: 40
+  max: 50
+tracks:
+- full_research
+- sciml_modeling
+prerequisites:
+  hard:
+  - M11
+  soft:
+  - id: M8
+    relation: recommended_prior
+    rationale: Direct technical continuity for custom spectral/stochastic solver engineering
+track_prereq_overrides:
+  sciml_modeling:
+    waived_hard:
+    - M11
+    replaced_by_hard:
+    - M6
+    - M8
+    note: Track-scoped capstone focuses on differentiable solver engineering and calibration without requiring the full M10/M11 criticality inverse-problem sequence.
+deliverable:
+  kind: capstone_package_and_paper
+  artifact: Open-source JAX fNODE/fSDE or Levy-SDE engine + automated benchmark/test suite + 6-8 page technical paper
+  stack:
+  - jax
+  - equinox
+  - diffrax
+mastery_gate:
+  rubric_min_score: 0.85
+  required_reviews:
+  - self_audit
+  - independent_or_panel_rubric_review
+  automated_tests:
+  - full_ci_pass
+  - reproducible_paper_figures
+  - gradient_and_stability_suite
+  required_sections:
+  - convergence_and_stability_analysis
+  - uncertainty_calibration
+  - limitations_and_negative_results
+pedagogy:
+  mode: cure_capstone_and_panel_review
+  entry_bypass: "Step 0 accordion in workbooks/neural_dynamics_engine_capstone_lab.py summarizes capstone defense gates and cross-module invariants."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M12-LO1
+  verb: Architect
+  statement: Architect FractionalLevyEngine uniting M2 custom-VJP IFT, M4 stiff ODEs, M7 GL FFT/Caputo graded-L1, and M8 Levy-SDE with strict beta vs. alpha separation.
+- id: M12-LO2
+  verb: Verify
+  statement: Verify the unified cross-module gradient and stability suite in CPU float64 (IFT vs. complex-step, stiff stability, GL VJP, Stynes graded L1, Girsanov guard, ECF/FLOM).
+- id: M12-LO3
+  verb: Reproduce
+  statement: Reproduce bit-identical capstone paper figure payloads via canonical 64-character SHA-256 manifest hashing (figures_sha256).
+- id: M12-LO4
+  verb: Validate
+  statement: Validate Open Badges 3.0 credential issuance for foundations_micro, applied_practitioner_sciml, and research_fellow (with dual_capstone endorsement).
+- id: M12-LO5
+  verb: Critique
+  statement: Critique solver limitations, negative results, and precision/calibration trade-offs rigorously for independent panel review.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (jax.random.key), deterministic fixtures, recorded hardware/XLA metadata
+  max_notebook_runtime_seconds: 120
+  max_test_suite_seconds: 90
+  target_hardware: cpu
+  memory_limit_mb: 4096
+artifacts:
+  notes: notes/
+  workbooks: workbooks/neural_dynamics_engine_capstone_lab.py
+  simulations: simulations/build_engine_paper_artifacts.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  calibrated_exemplars: assessments/rubrics/calibrated_exemplars.md
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m12.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md

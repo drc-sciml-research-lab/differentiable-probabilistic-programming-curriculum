@@ -11,7 +11,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from dpp_cert.gate_evaluator import evaluate_tier, load_dag_json
+from dpp_cert.gate_evaluator import evaluate_tier, load_dag_json, parse_rule
 from dpp_cert.interfaces import LearnerProfile, ModuleCompletion
 from dpp_cert.local_hash_signer import LocalSha256ManifestSigner, compute_credential_sha256
 from dpp_cert.open_badge_builder import build_open_badge_credential
@@ -84,6 +84,8 @@ def dry_run_issue(
     """Issue a synthetic certificate bundle and immediately verify it offline."""
     dag_data, dag_sha = load_dag_json(dag_path)
     tier = next(t for t in dag_data["certificate_tiers"] if t["id"] == tier_id)
+    _, cap_ids = parse_rule(tier["capstone_rule"])
+    needed_ids = list(dict.fromkeys([*tier["required_modules"], *cap_ids]))
     completions = {
         mid: ModuleCompletion(
             module_id=mid,
@@ -92,9 +94,10 @@ def dry_run_issue(
             tests_passed=True,
             artifact_sha256="0" * 64,
         )
-        for mid in tier["required_modules"]
+        for mid in needed_ids
     }
-    evaluation = evaluate_tier(dag_data, tier_id, completions)
+    extras = set(tier.get("extra_requirements", []))
+    evaluation = evaluate_tier(dag_data, tier_id, completions, extra_requirements_met=extras)
     learner = LearnerProfile(learner_id="dry-run-001", display_name="Dry-Run Verification Learner")
     cred = build_open_badge_credential(
         learner,

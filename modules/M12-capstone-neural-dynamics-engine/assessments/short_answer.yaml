@@ -1,0 +1,49 @@
+module_id: M12
+status: active
+min_rubric_score: 0.85
+items:
+- id: M12-SA-001
+  kind: architecture_defense
+  status: active
+  objective_ref: M12-LO1
+  prompt: 'Explain how `FractionalLevyEngine` integrates `M2` custom-VJP IFT, `M4` L-stable stiff solvers, `M7` graded-L1/FFT operators, and `M8` `LevyNeuralSDE` without breaking `M00`''s pure-NumPy contract.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Detail lazy submodule imports keeping `dpp_core.__init__` JAX-free.'
+  - 'Keep $\beta \in (0,1]$ (memory) and $\alpha \in (0,2]$ (jump tails) strictly separate.'
+- id: M12-SA-002
+  kind: convergence_audit
+  status: active
+  objective_ref: M12-LO2
+  prompt: 'Summarize the quantitative tolerances enforced by `run_gradient_and_stability_suite` across `M2`, `M4`, `M7`, and `M8`, and explain why negative controls (`m4_euler_err > 1e3`, `jump_girsanov_guard`) matter.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Cite exact thresholds for M2 IFT (`< 1e-9`), M4 Kvaerno3 (`< 1e-4`), M7 FFT (`< 1e-11`) & VJP (`< 1e-6`), M7 order gain (`> 0.5`), and M8 finite ECF/FLOM grads.'
+  - 'Explain how negative controls detect silent regressions or mis-specified math.'
+- id: M12-SA-003
+  kind: reproducibility_design
+  status: active
+  objective_ref: M12-LO3
+  prompt: 'Design a reproducible paper-artifact pipeline ensuring identical 64-character `figures_sha256` digests and verifiable Open Badges 3.0 bundles across two clean CPU environments.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Specify typed PRNG keys, `uv.lock`, `JAX_PLATFORMS=cpu JAX_ENABLE_X64=1`, canonical rounded JSON with `sort_keys=True`.'
+  - 'Include `dag_sha256` pinning and offline `verify_certificate.py` schema + hash checks.'
+- id: M12-SA-004
+  kind: negative_results_critique
+  status: active
+  objective_ref: M12-LO5
+  prompt: 'Identify three honest limitations or negative results of the current `FractionalLevyEngine` prototype that must be disclosed in the capstone paper.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Mittag-Leffler direct series cancellation for large negative arguments.'
+  - 'Terminal marginal ECF/FLOM losses do not uniquely identify temporal memory $\beta$ without multi-time diagnostics.'
+  - 'Direct Caputo L1 history loop scales as $O(N^2)$ unless paired with sum-of-exponentials compression.'

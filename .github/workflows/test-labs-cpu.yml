@@ -22,6 +22,7 @@ on:
       - "tests/test_m09_assessments.py"
       - "tests/test_m10_assessments.py"
       - "tests/test_m11_assessments.py"
+      - "tests/test_m12_assessments.py"
       - "tests/test_m13_assessments.py"
       - ".github/workflows/test-labs-cpu.yml"
       - "pyproject.toml"
@@ -45,6 +46,7 @@ on:
       - "tests/test_m09_assessments.py"
       - "tests/test_m10_assessments.py"
       - "tests/test_m11_assessments.py"
+      - "tests/test_m12_assessments.py"
       - "tests/test_m13_assessments.py"
       - ".github/workflows/test-labs-cpu.yml"
       - "pyproject.toml"
@@ -109,5 +111,7 @@ jobs:
             modules/M10-statistical-physics-criticality/tests/test_m10.py \
             tests/test_m11_assessments.py \
             modules/M11-inverse-problems-identifiability/tests/test_m11.py \
+            tests/test_m12_assessments.py \
+            modules/M12-capstone-neural-dynamics-engine/tests/test_m12.py \
             tests/test_m13_assessments.py \
             modules/M13-capstone-dependency-atlas/tests/test_m13.py
