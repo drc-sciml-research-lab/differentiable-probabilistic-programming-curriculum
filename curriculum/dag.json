@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "curriculum_id": "drc-dpp-sciml-v1",
   "title": "Differentiable & Probabilistic Programming for Fractional, Heavy-Tailed & Critical Dynamics",
-  "status": "draft",
+  "status": "active",
   "canonical_format": "yaml",
   "compiled_json_artifact": "curriculum/dag.json",
   "notation": {

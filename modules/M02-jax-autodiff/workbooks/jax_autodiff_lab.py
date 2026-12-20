@@ -158,7 +158,7 @@ def _(bench_btn, benchmark_unrolled_vs_ift, damp_slider, jax, mo, np, plt):
     _axes[0].axhline(1e-13, color="#dc2626", ls="--", label="Tolerance 1e-13")
     _axes[0].set_title(f"Fixed-Point Residual Decay (λ={_lam:.1f})")
     _axes[0].set_xlabel("Iteration k")
-    _axes[0].set_ylabel("||z_{k+1} - z_k||_2")
+    _axes[0].set_ylabel(r"$\|z_{k+1} - z_k\|_2$")
     _axes[0].legend(fontsize=8)
     _axes[0].grid(alpha=0.3, which="both")
 

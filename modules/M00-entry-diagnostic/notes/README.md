@@ -1,14 +1,8 @@
 # M0 Notes — Entry Diagnostic & Calibration
 
-Author derivations, proofs, numerical failure modes, and literature references here.
+Index of diagnostic notes, strand remediation guides, and numerical traps:
 
-## Suggested Sections
-
-1. `01-overview-and-notation.md` — Motivation, symbols, and assumptions.
-2. `02-theory-and-proofs.md` — Core definitions, proofs/proof sketches, and edge cases.
-3. `03-failure-modes-and-numerics.md` — Regime breakdowns, conditioning, and precision pitfalls.
-4. `04-references.md` — Primary papers, docs, and BibTeX keys from `resources/bibliography.bib`.
-
-## Theory Gates (from `dag.yaml`)
-
-- [ ] TODO: add core theorems, lemmas, or proof sketches.
+1. [`01-overview-and-notation.md`](01-overview-and-notation.md) — Motivation, shared notation ($\alpha, H, d, p, s, \beta$), and entry-bypass policy.
+2. [`02-diagnostic-strands-and-remediation.md`](02-diagnostic-strands-and-remediation.md) — Targeted remediation mapped to `M0-MISC-*` across analysis, linear algebra, probability, and NumPy.
+3. [`03-failure-modes-and-numerics.md`](03-failure-modes-and-numerics.md) — Improper integrals, softmax overflow, Cauchy variance breakdown, and PRNG determinism traps.
+4. [`04-references.md`](04-references.md) — Primary bibliography and background reading.
