@@ -5,6 +5,7 @@ This Quarto documentation site publishes the architecture, grounded audit, multi
 - Canonical DAG manifest: `curriculum/dag.yaml` (compiled mirror: `curriculum/dag.json`)
 - Architectural Decision Records: `adr/0001`–`adr/0004`
 - Golden exemplar module: `modules/M09-lrd-heavy-tails-variance-trap/`
+- Full Research Track (`M0`–`M13`, `dual_capstone`): [full_research_track.md](full_research_track.md)
 - Interactive workbooks: **Marimo** `.py` modules run locally via `uv` (`JAX_ENABLE_X64=1`)
 - Initial pre-audit scaffold: preserved in git commit `4ada454c`
 

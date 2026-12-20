@@ -12,6 +12,7 @@ book:
     - audit-and-gap-matrix.md
     - research-synthesis.md
     - curriculum-blueprint.md
+    - full_research_track.md
     - certificate-spec.md
 
 bibliography: ../resources/bibliography.bib
