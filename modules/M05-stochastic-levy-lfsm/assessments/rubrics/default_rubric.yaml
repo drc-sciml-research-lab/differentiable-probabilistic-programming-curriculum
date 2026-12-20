@@ -1,0 +1,32 @@
+module_id: M5
+rubric_id: M5-default-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.8
+required_reviews:
+- self_audit
+required_sections:
+- problem_statement_and_hypotheses
+- cms_and_ecf_validation
+- fbm_and_lfsm_verification
+- codifference_and_flom_analysis
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material stochastic-calculus or numerical gaps.
+  '2': Correct core result with minor omissions.
+  '3': Rigorous, float64-verified, AD-safe, and clearly documented.
+criteria:
+- id: stochastic_theory_rigour
+  weight: 0.35
+  description: Proves LFSM Gagliardo finiteness iff s < H and p < alpha, codifference reduction at alpha=2, and d = H - 1/alpha separation.
+- id: generator_and_gof_correctness
+  weight: 0.3
+  description: CMS Nolan S^0 passes ECF GoF, Davies-Harte fBm matches exact covariance, and FFT-LFSM normalizes in ell^alpha.
+- id: dependence_and_moment_diagnostics
+  weight: 0.2
+  description: Clearly separates finite FLOM/codifference from diverging sample variance/autocovariance under alpha < 2.
+- id: reproducibility_and_clarity
+  weight: 0.15
+  description: Explicit typed PRNG keys, clean visualizations, and documented truncation/mesh trade-offs.

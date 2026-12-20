@@ -172,3 +172,113 @@ def sample_lfsn_fft(
     conv = jnp.fft.irfft(jnp.fft.rfft(z) * jnp.fft.rfft(kernel, n=fft_len), n=fft_len)
     start = k_len
     return conv[start : start + n * mesh : mesh]
+
+
+def sample_fbm_davies_harte(
+    key: jax.Array,
+    n: int,
+    hurst: float | jax.Array,
+) -> jax.Array:
+    """Sample anchored fractional Brownian motion ``B_H(0)=0, ..., B_H(n-1)`` via Davies–Harte."""
+    if n < 2:
+        raise ValueError(f"n must be >= 2, got {n}")
+    fgn = sample_fgn_davies_harte(key, n - 1, hurst) if n > 2 else sample_fgn_davies_harte(key, 2, hurst)[:1]
+    zero = jnp.zeros((1,), dtype=fgn.dtype)
+    return jnp.concatenate([zero, jnp.cumsum(fgn)], axis=0)
+
+
+def sample_lfsm_fft(
+    key: jax.Array,
+    n: int,
+    hurst: float | jax.Array,
+    alpha: float | jax.Array,
+    *,
+    mesh: int = 4,
+    trunc: int = 256,
+) -> jax.Array:
+    """Sample anchored linear fractional stable motion ``L_{H,alpha}(0)=0, ..., L_{H,alpha}(n-1)``."""
+    if n < 2:
+        raise ValueError(f"n must be >= 2, got {n}")
+    inc = sample_lfsn_fft(key, n - 1, hurst, alpha, mesh=mesh, trunc=trunc) if n > 2 else sample_lfsn_fft(key, 2, hurst, alpha, mesh=mesh, trunc=trunc)[:1]
+    zero = jnp.zeros((1,), dtype=inc.dtype)
+    return jnp.concatenate([zero, jnp.cumsum(inc)], axis=0)
+
+
+def empirical_characteristic_function(samples: jax.Array, t_grid: jax.Array) -> jax.Array:
+    """Compute the empirical characteristic function ``mean_i exp(i * t * X_i)`` on ``t_grid``."""
+    x_arr = jnp.asarray(samples, dtype=jnp.float64 if jax.config.jax_enable_x64 else jnp.float32)
+    t_arr = jnp.asarray(t_grid, dtype=x_arr.dtype)
+    return jnp.mean(jnp.exp(1j * t_arr[:, None] * x_arr[None, :]), axis=1)
+
+
+def ecf_stable_gof(
+    samples: jax.Array,
+    alpha: float | jax.Array,
+    beta: float | jax.Array = 0.0,
+    scale: float | jax.Array = 1.0,
+    loc: float | jax.Array = 0.0,
+    *,
+    t_grid: jax.Array | None = None,
+    tol: float = 0.04,
+) -> dict[str, jax.Array]:
+    """Goodness-of-fit comparison between empirical CF and exact Nolan S^0 theoretical CF."""
+    from dpp_core.measure_lp import stable_characteristic_function
+
+    grid = jnp.linspace(0.1, 2.0, 20, dtype=jnp.float64) if t_grid is None else jnp.asarray(t_grid, dtype=jnp.float64)
+    ecf = empirical_characteristic_function(samples, grid)
+    cf_theo = stable_characteristic_function(grid, alpha=alpha, beta=beta, scale=scale, loc=loc)
+    diff = jnp.abs(ecf - cf_theo)
+    max_diff = jnp.max(diff)
+    rmse = jnp.sqrt(jnp.mean(diff * diff))
+    return {
+        "t_grid": grid,
+        "ecf": ecf,
+        "cf_theo": cf_theo,
+        "max_abs_diff": max_diff,
+        "rmse": rmse,
+        "passed": max_diff < tol,
+    }
+
+
+def empirical_codifference(
+    x: jax.Array,
+    *,
+    max_lag: int = 16,
+    theta: float = 1.0,
+    eps: float = 1e-12,
+) -> jax.Array:
+    """Estimate sample codifference ``tau(k; theta)`` for lags ``k = 0..max_lag``.
+
+    Always well-defined for all ``alpha in (0, 2]`` (unlike autocovariance when ``alpha < 2``),
+    and reduces identically to ``theta^2 * Cov(X_t, X_{t+k})`` at ``alpha = 2``.
+    """
+    x_arr = jnp.asarray(x, dtype=jnp.float64 if jax.config.jax_enable_x64 else jnp.float32)
+    th = jnp.asarray(theta, dtype=x_arr.dtype)
+    eps_arr = jnp.asarray(eps, dtype=x_arr.dtype)
+    n = int(x_arr.shape[0])
+    vals = []
+    for k in range(max_lag + 1):
+        a = x_arr[: n - k] if k > 0 else x_arr
+        b = x_arr[k:] if k > 0 else x_arr
+        phi_diff = jnp.maximum(jnp.abs(jnp.mean(jnp.exp(1j * th * (a - b)))), eps_arr)
+        phi_a = jnp.maximum(jnp.abs(jnp.mean(jnp.exp(1j * th * a))), eps_arr)
+        phi_b = jnp.maximum(jnp.abs(jnp.mean(jnp.exp(-1j * th * b))), eps_arr)
+        vals.append(jnp.log(phi_diff) - jnp.log(phi_a) - jnp.log(phi_b))
+    return jnp.stack(vals)
+
+
+def flom_dispersion_curve(
+    x: jax.Array,
+    p_values: jax.Array,
+    *,
+    sample_sizes: tuple[int, ...] = (256, 1024, 4096, 16384),
+) -> jax.Array:
+    """Compute empirical FLOM magnitudes ``(mean |X|^p)^{1/p}`` across prefix sample sizes."""
+    x_arr = jnp.abs(jnp.asarray(x, dtype=jnp.float64 if jax.config.jax_enable_x64 else jnp.float32))
+    p_arr = jnp.asarray(p_values, dtype=x_arr.dtype)
+    cols = []
+    for n in sample_sizes:
+        prefix = x_arr[:n]
+        cols.append(jnp.power(jnp.mean(jnp.power(jnp.maximum(prefix[None, :], 1e-300), p_arr[:, None]), axis=1), 1.0 / p_arr))
+    return jnp.stack(cols, axis=1)
+

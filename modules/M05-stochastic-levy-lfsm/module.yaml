@@ -1,0 +1,75 @@
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M5
+slug: stochastic-levy-lfsm
+title: Stochastic Processes, Levy/alpha-Stable Laws & LFSM
+depth: 3
+tier: core_theory
+status: active
+hours:
+  min: 24
+  max: 28
+tracks:
+- full_research
+- regularity_diagnostics
+prerequisites:
+  hard:
+  - M3
+  soft: []
+track_prereq_overrides: {}
+theory_gates:
+- sample_path_regularity_s_lt_H_under_p_lt_alpha
+- flom_and_codifference_well_posedness
+deliverable:
+  kind: jax_library_module
+  artifact: Pure-JAX fBm (Davies-Harte), Chambers-Mallows-Stuck alpha-stable sampler, and FFT-based LFSM generator
+  stack:
+  - jax
+mastery_gate:
+  mcq_min_score: 0.85
+  short_answer_rubric_min: 0.8
+  required_proof_check: lfsm_gagliardo_finiteness_iff_s_lt_H_and_p_lt_alpha
+  automated_tests:
+  - cms_ks_or_ecf_gof
+  - fbm_covariance_exactness
+  - flom_stability_vs_divergence
+pedagogy:
+  mode: worked_example_and_fading
+  entry_bypass: "Step 0 accordion in workbooks/stochastic_levy_lfsm_lab.py collapses Nolan S^0 CMS and codifference derivations."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M5-LO1
+  verb: Derive
+  statement: Derive Chambers-Mallows-Stuck alpha-stable sampling in Nolan S^0 coordinates and verify continuity and finite AD gradients across alpha = 1.
+- id: M5-LO2
+  verb: Validate
+  statement: Validate simulated alpha-stable distributions via Empirical Characteristic Function (ECF) goodness-of-fit against exact Nolan S^0 CFs.
+- id: M5-LO3
+  verb: Implement
+  statement: Implement Davies-Harte circulant-embedding fGn/fBm in pure JAX float64 and verify exact covariance matching across H in (0, 1).
+- id: M5-LO4
+  verb: Construct
+  statement: Construct FFT-based linear fractional stable motion (LFSM) generators with midpoint kernel masking and ell^alpha scale normalization.
+- id: M5-LO5
+  verb: Contrast
+  statement: Contrast finite-variance autocovariance with codifference and FLOM dispersion curves under alpha < 2, proving Gagliardo finiteness iff s < H and p < alpha.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (jax.random.key), deterministic fixtures, recorded hardware/XLA metadata
+  max_notebook_runtime_seconds: 120
+  max_test_suite_seconds: 90
+  target_hardware: cpu
+  memory_limit_mb: 4096
+artifacts:
+  notes: notes/
+  workbooks: workbooks/stochastic_levy_lfsm_lab.py
+  simulations: simulations/levy_lfsm_benchmark.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  calibrated_exemplars: assessments/rubrics/calibrated_exemplars.md
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m05.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md

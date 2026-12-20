@@ -1,0 +1,61 @@
+module_id: M5
+status: active
+min_rubric_score: 0.8
+items:
+- id: M5-SA-001
+  kind: derivation_proof
+  status: active
+  objective_ref: M5-LO5
+  prompt: |
+    Prove that for a symmetric linear fractional stable motion L_{H,alpha} on [0, 1]
+    with H in (0, 1) and alpha in (0, 2), the expected Gagliardo seminorm satisfies:
+      E[ [L_{H,alpha}]_{W^{s,p}}^p ] < inf  <==>  s < H  AND  p < alpha.
+    Explain why violating either condition breaks finiteness independently.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: lfsm_gagliardo_finiteness_iff_s_lt_H_and_p_lt_alpha
+  solution_location: private-companion-repo
+  key_elements:
+  - Uses Tonelli on the non-negative double integral to bring E inside.
+  - Applies H-self-similarity and stationary increments: E[|L(u) - L(v)|^p] = |u - v|^{pH} * E[|L(1)|^p].
+  - Applies M1 layer-cake theorem: E[|L(1)|^p] < inf iff p < alpha.
+  - Evaluates remaining integral int |u - v|^{(H - s)p - 1} du dv < inf iff s < H.
+- id: M5-SA-002
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M5-LO4
+  prompt: |
+    A scientist reports H = 0.78 on an alpha = 1.3 time series and claims "strong persistent
+    long-range memory (d = 0.28) verified by sample autocorrelation." Identify both mathematical
+    errors and specify the correct diagnostic replacements from M5.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Shows d = H - 1/alpha = 0.78 - 0.769 ~ 0.01 (not H - 0.5 = 0.28!).
+  - Notes sample autocorrelation is undefined for alpha < 2; replace with codifference or shuffle test.
+- id: M5-SA-003
+  kind: derivation_and_modeling
+  status: active
+  objective_ref: M5-LO3
+  prompt: |
+    Explain why Davies-Harte circulant embedding runs in O(n log n) and verify mathematically
+    why the Hermitian symmetry constraint z_neg = conj(z_pos[::-1]) yields a strictly real fGn path.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Notes symmetric real circulant row has real non-negative eigenvalues lambda >= 0.
+  - Proves Hermitian-symmetric spectrum implies purely real inverse/forward DFT output.
+- id: M5-SA-004
+  kind: derivation_proof
+  status: active
+  objective_ref: M5-LO5
+  prompt: |
+    Prove that empirical codifference tau_X(k; theta) vanishes for independent X_t, X_{t+k}
+    and equals theta^2 * Cov(X_t, X_{t+k}) for centered jointly Gaussian variables (alpha = 2).
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Independence factors phi_{X-Y}(t) = phi_X(t) * phi_Y(-t) => log cancellation to 0.
+  - Gaussian Var(X - Y) = 2*sigma^2 - 2*c gives log|phi_{X-Y}| = -t^2*(sigma^2 - c) => +t^2 * c.

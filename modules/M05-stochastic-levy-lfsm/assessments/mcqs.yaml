@@ -1,0 +1,276 @@
+# Distractor-mapped diagnostic MCQ bank for M5 (validated against mcq.schema.json).
+module_id: M5
+schema_ref: ../../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M5-MCQ-001
+  status: active
+  objective_ref: M5-LO1
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'Why does `dpp_core.processes.sample_alpha_stable` use Nolan''s $S^0$ parameterization instead of $S^1$?'
+  options:
+    A:
+      text: '$S^0$ subtracts $\zeta = \beta \tan(\pi\alpha/2)$, making the law jointly continuous across $\alpha = 1$ even when $\beta \ne 0$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. $S^1$ diverges at $\alpha = 1$ whenever $\beta \ne 0$, shattering AD and MCMC samplers.'
+    B:
+      text: '$S^0$ makes the variance finite for all $\alpha \in (0, 2]$.'
+      correct: false
+      misconception_id: M5-MISC-01
+      feedback: 'Reparameterization shifts location only; variance stays $+\infty$ whenever $\alpha < 2$.'
+    C:
+      text: '$S^0$ forces $\beta = 0$ (symmetric distributions only).'
+      correct: false
+      misconception_id: M5-MISC-02
+      feedback: '$S^0$ supports the full skewness range $\beta \in [-1, 1]$.'
+    D:
+      text: '$S^0$ eliminates the need for double-where masking in JAX.'
+      correct: false
+      misconception_id: M5-MISC-03
+      feedback: 'JAX evaluates both branch gradients of `jnp.where`, so double-where masking on `a_safe` is still required.'
+- id: M5-MCQ-002
+  status: active
+  objective_ref: M5-LO1
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'In the Chambers–Mallows–Stuck generator, why must `u = jr.uniform(..., -pi/2 + eps, pi/2 - eps)` and `w = jnp.maximum(jr.exponential(...), eps)` avoid exact endpoints?'
+  options:
+    A:
+      text: 'Because $\cos(\pm\pi/2) = 0$ and $w = 0$ cause division by zero and `0 * inf` gradients inside fractional powers.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Protecting `cos(u)` and `w` by `eps` prevents silent `NaN`s in extreme tail draws and reverse-mode gradients.'
+    B:
+      text: 'Because the distribution is supported only inside $[-\pi/2, \pi/2]$.'
+      correct: false
+      misconception_id: M5-MISC-04
+      feedback: 'The transformed variable $X$ spans all of $\mathbb{R}$; $U$ is only the auxiliary angular variable.'
+    C:
+      text: 'Because `jr.exponential` can return negative values without clamping.'
+      correct: false
+      misconception_id: M5-MISC-05
+      feedback: '`jr.exponential` is non-negative, but exact `0.0` can occur in floating point and break `w^((a-1)/a)`.'
+    D:
+      text: 'Because $\tan(u)$ is undefined at $u = 0$.'
+      correct: false
+      misconception_id: M5-MISC-06
+      feedback: '$\tan(0) = 0$ is perfectly smooth; the poles are at $\pm\pi/2$.'
+- id: M5-MCQ-003
+  status: active
+  objective_ref: M5-LO2
+  bloom_level: evaluate
+  difficulty: intermediate
+  stem: 'Why is Empirical Characteristic Function (ECF) goodness-of-fit preferred over a sample-variance or moment-matching test for validating an $\alpha$-stable CMS sampler?'
+  options:
+    A:
+      text: 'The exact Nolan $S^0$ CF $\varphi_{S^0}(t)$ has a closed form and satisfies $|\varphi(t)| \le 1$ for every $\alpha \in (0, 2]$, whereas moments diverge for $p \ge \alpha$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. ECF checks directly verify location, scale, skewness, and tail index simultaneously with bounded variance.'
+    B:
+      text: 'Because PDFs of all $\alpha$-stable laws are elementary polynomials.'
+      correct: false
+      misconception_id: M5-MISC-07
+      feedback: 'Closed-form densities exist only for $\alpha \in \{1/2, 1, 2\}$ (Lévy, Cauchy, Gaussian).'
+    C:
+      text: 'Because ECF requires only $N = 5$ samples to converge to $10^{-6}$.'
+      correct: false
+      misconception_id: M5-MISC-08
+      feedback: 'ECF still has $O(N^{-1/2})$ Monte Carlo error at each fixed frequency $t$.'
+    D:
+      text: 'Because $|\widehat{\varphi}_N(t)|$ diverges if $\alpha < 1$.'
+      correct: false
+      misconception_id: M5-MISC-09
+      feedback: '$|\widehat{\varphi}_N(t)| \le 1$ always because $|e^{itx}| = 1$.'
+- id: M5-MCQ-004
+  status: active
+  objective_ref: M5-LO3
+  bloom_level: apply
+  difficulty: foundational
+  stem: 'For anchored fractional Brownian motion $B_H(t)$ with $H = 0.75$, what is the exact autocovariance $\mathbb{E}[B_H(s) B_H(t)]$?'
+  options:
+    A:
+      text: '$\frac{1}{2}\bigl(|s|^{2H} + |t|^{2H} - |t - s|^{2H}\bigr)$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. At $s = t$, this gives $\operatorname{Var}(B_H(t)) = |t|^{2H}$; at $H = 0.5$, it reduces to $\min(s, t)$ for $s, t \ge 0$.'
+    B:
+      text: '$\min(|s|, |t|)^{2H}$.'
+      correct: false
+      misconception_id: M5-MISC-10
+      feedback: 'That violates stationary increments unless $H = 0.5$.'
+    C:
+      text: '$e^{-|t - s|/H}$.'
+      correct: false
+      misconception_id: M5-MISC-11
+      feedback: 'Exponential covariance belongs to the short-memory Ornstein–Uhlenbeck process, not self-similar fBm.'
+    D:
+      text: '$|t - s|^{2H}$.'
+      correct: false
+      misconception_id: M5-MISC-12
+      feedback: '$|t - s|^{2H}$ is the *increment variance* $\mathbb{E}[(B_H(t) - B_H(s))^2]$, not the covariance.'
+- id: M5-MCQ-005
+  status: active
+  objective_ref: M5-LO3
+  bloom_level: understand
+  difficulty: intermediate
+  stem: 'What is the time complexity of generating an exact sample path of fractional Gaussian noise of length $n$ via Davies–Harte circulant embedding compared to dense Cholesky factorization?'
+  options:
+    A:
+      text: '$O(n \log n)$ via FFT of length $2n$, versus $O(n^3)$ for Cholesky.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Circulant embedding diagonalizes the Toeplitz covariance matrix identically in Fourier space.'
+    B:
+      text: '$O(n^2)$ via FFT, versus $O(n^4)$ for Cholesky.'
+      correct: false
+      misconception_id: M5-MISC-13
+      feedback: 'FFTs cost $O(n \log n)$ and Cholesky costs $O(n^3)$.'
+    C:
+      text: 'Davies–Harte is only an approximate method that degrades for $H > 0.5$.'
+      correct: false
+      misconception_id: M5-MISC-14
+      feedback: 'Because all circulant eigenvalues of fGn are strictly non-negative for $H \in (0, 1)$, Davies–Harte is mathematically **exact**.'
+    D:
+      text: '$O(n)$ with zero FFTs.'
+      correct: false
+      misconception_id: M5-MISC-15
+      feedback: 'Global long-memory correlation requires Fourier mixing across all lags in $O(n \log n)$.'
+- id: M5-MCQ-006
+  status: active
+  objective_ref: M5-LO4
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'For an LFSM $L_{H,\alpha}(t)$ with $H = 0.77$ and $\alpha = 1.3$, what is its memory parameter $d = H - 1/\alpha$?'
+  options:
+    A:
+      text: '$d \approx 0.77 - 0.769 \approx 0$ — the increments are nearly i.i.d. $\alpha$-stable noise with zero long-range memory!'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. High self-similarity $H = 0.77 > 0.5$ arises entirely from infinite-variance jump scaling $1/\alpha$, not temporal persistence.'
+    B:
+      text: '$d = H - 0.5 = +0.27$, indicating strong persistent memory.'
+      correct: false
+      misconception_id: M5-MISC-16
+      feedback: '$H - 1/2$ holds only in the Gaussian case $\alpha = 2$.'
+    C:
+      text: '$d = \alpha - H = +0.53$.'
+      correct: false
+      misconception_id: M5-MISC-17
+      feedback: 'The formula is $d = H - 1/\alpha$, never $\alpha - H$.'
+    D:
+      text: '$d = -0.77$, indicating extreme antipersistence.'
+      correct: false
+      misconception_id: M5-MISC-18
+      feedback: 'At $H = 1/\alpha$, $d = 0$ identically (memoryless Lévy stable motion).'
+- id: M5-MCQ-007
+  status: active
+  objective_ref: M5-LO4
+  bloom_level: apply
+  difficulty: research
+  stem: 'Why does `sample_lfsn_fft` normalize the discrete moving-average kernel $k$ by $\|k\|_{\ell^\alpha} = \bigl(\sum_j |k_j|^\alpha\bigr)^{1/\alpha}$ instead of the Euclidean $\ell^2$ norm?'
+  options:
+    A:
+      text: 'Because independent $S(\alpha, 0, 1, 0)$ innovations combine in scale via the $\ell^\alpha$ norm, setting the marginal scale parameter identically to $1.0$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. For $\sum_j k_j Z_j$ with $Z_j \stackrel{\text{i.i.d.}}{\sim} S(\alpha, 0, 1, 0)$, the CF is $\exp(-|t|^\alpha \sum_j |k_j|^\alpha)$.'
+    B:
+      text: 'Because $\ell^2$ normalization violates JAX type checking.'
+      correct: false
+      misconception_id: M5-MISC-19
+      feedback: 'It is a statistical property of $\alpha$-stable laws ($\ell^\alpha$ stability), not a JAX type restriction.'
+    C:
+      text: 'Because $\sum |k_j|^\alpha$ always equals $\sum |k_j|^2$ for all $\alpha$.'
+      correct: false
+      misconception_id: M5-MISC-20
+      feedback: 'They agree only at $\alpha = 2$; for $\alpha < 2$, $\ell^2$ normalization produces the wrong marginal scale.'
+    D:
+      text: 'Because it eliminates the $u = 0$ kernel singularity automatically.'
+      correct: false
+      misconception_id: M5-MISC-21
+      feedback: 'The $u = 0$ singularity for $d < 0$ is prevented by the midpoint grid $u_j = (j + 0.5)/\text{mesh}$, not by normalization.'
+- id: M5-MCQ-008
+  status: active
+  objective_ref: M5-LO5
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'How does the codifference $\tau_X(k; \theta) = \log|\varphi_{X_t - X_{t+k}}(\theta)| - \log|\varphi_{X_t}(\theta)| - \log|\varphi_{X_{t+k}}(-\theta)|$ behave at $\alpha = 2$ (Gaussian) and at $\alpha < 2$?'
+  options:
+    A:
+      text: 'It is finite for all $\alpha \in (0, 2]$, vanishes for independent variables, and reduces to $\theta^2 \operatorname{Cov}(X_t, X_{t+k})$ at $\alpha = 2$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. It provides a rigorous dependence measure where classical autocovariance blows up to $\infty$.'
+    B:
+      text: 'It diverges to $+\infty$ whenever $\alpha < 2$, just like autocovariance.'
+      correct: false
+      misconception_id: M5-MISC-22
+      feedback: 'Because it uses bounded characteristic functions ($|\varphi| \le 1$), codifference stays finite for all $\alpha > 0$.'
+    C:
+      text: 'It equals $0$ identically for correlated Gaussian variables.'
+      correct: false
+      misconception_id: M5-MISC-23
+      feedback: 'At $\alpha = 2$, it equals $\theta^2 \operatorname{Cov}(X_t, X_{t+k}) \ne 0$ whenever $X_t, X_{t+k}$ are correlated.'
+    D:
+      text: 'It requires estimating the PDF via kernel density estimation first.'
+      correct: false
+      misconception_id: M5-MISC-24
+      feedback: 'It is evaluated directly from empirical characteristic functions without any KDE.'
+- id: M5-MCQ-009
+  status: active
+  objective_ref: M5-LO5
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'Which joint condition guarantees $\mathbb{E}\bigl[[L_{H,\alpha}]_{W^{s,p}}^p\bigr] < \infty$ for the Gagliardo seminorm of an LFSM sample path?'
+  options:
+    A:
+      text: 'Both $s < H$ (short-distance singularity) AND $p < \alpha$ (heavy-tail moment finiteness).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Violating either condition causes the expected Gagliardo seminorm to diverge — even if the other holds strictly!'
+    B:
+      text: 'Either $s < H$ OR $p < \alpha$ (either one suffices alone).'
+      correct: false
+      misconception_id: M5-MISC-25
+      feedback: 'Because the integral factors into $\mathbb{E}[|L(1)|^p] \cdot \int r^{(H-s)p - 1} dr$, *both* factors must be finite simultaneously.'
+    C:
+      text: '$s < 1/2$ and $p = 2$, regardless of $(H, \alpha)$.'
+      correct: false
+      misconception_id: M5-MISC-26
+      feedback: '$p = 2$ immediately diverges whenever $\alpha < 2$.'
+    D:
+      text: '$s > H$ and $p > \alpha$.'
+      correct: false
+      misconception_id: M5-MISC-27
+      feedback: 'Both inequalities are reversed.'
+- id: M5-MCQ-010
+  status: active
+  objective_ref: M5-LO5
+  bloom_level: evaluate
+  difficulty: intermediate
+  stem: 'For an LFSM increment series with $\alpha = 1.3$, how do empirical FLOM curves $\bigl(\frac{1}{N}\sum_{i=1}^N |X_i|^p\bigr)^{1/p}$ behave for $p = 0.6$ versus $p = 2.0$ as $N$ grows from $256$ to $16384$?'
+  options:
+    A:
+      text: 'The $p = 0.6$ curve stabilizes flat near the true finite FLOM, while the $p = 2.0$ curve drifts upward via rare extreme jumps.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. $p = 0.6 < 1.3$ satisfies the LLN, whereas $p = 2.0 > 1.3$ violates finite variance.'
+    B:
+      text: 'Both curves converge cleanly to $1.0$.'
+      correct: false
+      misconception_id: M5-MISC-28
+      feedback: 'Only $p < \alpha$ converges; $p = 2.0$ drifts as $N^{1/\alpha - 1/2}$.'
+    C:
+      text: 'The $p = 0.6$ curve diverges while $p = 2.0$ stabilizes.'
+      correct: false
+      misconception_id: M5-MISC-29
+      feedback: 'This swaps the finite-moment and infinite-moment regimes.'
+    D:
+      text: 'Both curves shrink to $0$ as $N \to \infty$.'
+      correct: false
+      misconception_id: M5-MISC-30
+      feedback: 'The stationary marginal scale is strictly positive ($1.0$), so FLOM converges to a positive constant for $p < \alpha$.'
