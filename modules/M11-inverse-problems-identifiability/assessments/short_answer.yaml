@@ -1,0 +1,58 @@
+module_id: M11
+status: active
+min_rubric_score: 0.8
+items:
+- id: M11-SA-001
+  kind: derivation_proof
+  status: active
+  objective_ref: M11-LO1
+  prompt: |
+    Prove why the summary pair [sigma_mr, dfa_q2] cannot uniquely identify (H, alpha) for
+    alpha < 2, whereas adding [h_wav, h_shuf, d_hat, flom_gap] makes the map locally injective.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Writes Jacobian of [sigma, min(H, H - 1/alpha + 0.5)] showing rank 2 < 3 (1D nullspace H - 1/alpha = const).
+  - Shows adding h_wav = H and h_shuf = 1/alpha restores full column rank 3.
+- id: M11-SA-002
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M11-LO3
+  prompt: |
+    A team validates their SBI model by checking "mean posterior error = 0.02" and "SBC rank
+    histogram looks flat" — then deploys it on data with H = 0.25 outside their prior [0.55, 0.88].
+    Diagnose both the missing calibration metric (sharpness/prior-return check) and OOD failure.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Notes prior-only return passes flat SBC; always pair SBC with contraction/MAE and coverage.
+  - Flags NPE extrapolation failure outside the training prior support (misspecification).
+- id: M11-SA-003
+  kind: derivation_and_modeling
+  status: active
+  objective_ref: M11-LO2
+  prompt: |
+    Explain why minimizing the forward NLL E_{p(theta,x)}[-log q_phi(theta|x)] recovers the
+    true posterior p(theta|x) in expectation when q_phi is expressive enough.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Writes E_x[KL(p(theta|x) || q_phi(theta|x))] = E_{p(theta,x)}[-log q_phi(theta|x)] + const (independent of phi).
+  - Notes diagonal Gaussian q_phi can still misfit multimodal/ridge posteriors (motivates full summaries).
+- id: M11-SA-004
+  kind: evaluation
+  status: active
+  objective_ref: M11-LO3
+  prompt: |
+    Interpret three SBC rank shapes — flat, U-shaped, and dome-shaped — in terms of empirical
+    50% and 90% CI coverage and propose concrete remediation steps for each failure mode.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Flat = calibrated (~50%/~90%).
+  - U-shaped = overconfident/underdispersed (<50%/<90%); fix via more sims/capacity/regularization.
+  - Dome = underconfident/overdispersed (>50%/>90%); fix via better training/richer summaries.

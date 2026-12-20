@@ -1,0 +1,275 @@
+module_id: M11
+schema_ref: ../../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M11-MCQ-001
+  status: active
+  objective_ref: M11-LO1
+  bloom_level: analyze
+  difficulty: foundational
+  stem: 'Why does attempting to infer $(H, \alpha)$ using only classical $L^2$ DFA (`dfa_q2`) produce a diagonal non-identifiability ridge when $\alpha < 2$?'
+  options:
+    A:
+      text: 'Because `dfa_q2` saturates at $d + 0.5 = H - 1/\alpha + 0.5$, so infinitely many $(H, \alpha)$ pairs with identical $d$ yield identical expected summaries.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Any pair satisfying $H - 1/\alpha = \text{const}$ lies flat along the minimum of the profile likelihood.'
+    B:
+      text: 'Because $\alpha$ cannot affect `dfa_q2` at all when $\alpha < 2$.'
+      correct: false
+      misconception_id: M11-MISC-01
+      feedback: '$\alpha$ affects `dfa_q2` directly through $-1/\alpha$ — creating the exact coupling with $H$ that causes the ridge!'
+    C:
+      text: 'Because profile likelihood requires exact closed-form PDFs.'
+      correct: false
+      misconception_id: M11-MISC-02
+      feedback: 'Profile likelihood works on summary-based Gaussian/synthetic likelihoods too; the ridge is structural.'
+    D:
+      text: 'Because grid resolution is too coarse.'
+      correct: false
+      misconception_id: M11-MISC-03
+      feedback: 'Refining the $(H, \alpha)$ grid makes the continuous curve $H - 1/\alpha = \text{const}$ sharper, never eliminating it.'
+- id: M11-MCQ-002
+  status: active
+  objective_ref: M11-LO1
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'Which summary additions collapse the $(H, \alpha)$ profile-likelihood ridge?'
+  options:
+    A:
+      text: 'Adding `db3` log-abs wavelet $\hat{H}$, shuffled $\hat{H}_{\text{shuf}} \approx 1/\alpha$, memory $\hat{d}$, and the FLOM crossover gap.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Separately constraining $H$ and $1/\alpha$ breaks the $H - 1/\alpha = \text{const}$ degeneracy cleanly.'
+    B:
+      text: 'Repeating `dfa_q2` twice in the summary vector.'
+      correct: false
+      misconception_id: M11-MISC-04
+      feedback: 'Duplicating the same statistic adds zero Fisher information.'
+    C:
+      text: 'Dropping `sigma_mr` from the summary vector.'
+      correct: false
+      misconception_id: M11-MISC-05
+      feedback: 'Dropping `sigma_mr` removes identifiability of the branching ratio $\sigma$ as well.'
+    D:
+      text: 'Replacing the simulation seed.'
+      correct: false
+      misconception_id: M11-MISC-06
+      feedback: 'Changing the PRNG seed cannot resolve structural non-identifiability.'
+- id: M11-MCQ-003
+  status: active
+  objective_ref: M11-LO2
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'Why is amortized Neural Posterior Estimation (NPE) trained by minimizing $-\mathbb{E}_{(\theta,x)}[\log q_\phi(\theta \mid x)]$ better suited for SBC than rejection ABC in 6D summary space?'
+  options:
+    A:
+      text: 'Amortized NPE shares simulations across all observations via a learned neural conditional density, enabling millisecond posterior sampling for $100+$ SBC trials without the curse of dimensionality.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Rejection ABC degrades rapidly with summary dimension and must re-compare distances for every new observation.'
+    B:
+      text: 'Because NPE guarantees exact posteriors with zero training simulations.'
+      correct: false
+      misconception_id: M11-MISC-07
+      feedback: 'NPE requires simulated $(\theta, x)$ training pairs and must always be audited with SBC.'
+    C:
+      text: 'Because ABC cannot use Euclidean distance on standardized summaries.'
+      correct: false
+      misconception_id: M11-MISC-08
+      feedback: 'Standardized Euclidean distance is the standard ABC kernel, though inefficient in higher dimensions.'
+    D:
+      text: 'Because SBC works only for Gaussian posteriors.'
+      correct: false
+      misconception_id: M11-MISC-09
+      feedback: 'SBC applies to *any* posterior sampler (MCMC, SMC, VI, NPE, ABC).'
+- id: M11-MCQ-004
+  status: active
+  objective_ref: M11-LO2
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'In `GaussianNPE`, why are summary inputs `xs` and targets `thetas` standardized using training means and standard deviations before Adam optimization?'
+  options:
+    A:
+      text: 'To balance gradient scales across parameters with different ranges (e.g. $\sigma \in [0.55, 0.96]$ vs. $\alpha \in [1.25, 1.98]$) and keep `log_std` well-conditioned.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Standardization stabilizes Adam conditioning and speeds convergence dramatically.'
+    B:
+      text: 'Because Equinox linear layers accept only zero-mean integers.'
+      correct: false
+      misconception_id: M11-MISC-10
+      feedback: 'Equinox operates on arbitrary floating-point arrays.'
+    C:
+      text: 'Because standardization makes a non-identifiable problem identifiable.'
+      correct: false
+      misconception_id: M11-MISC-11
+      feedback: 'Linear rescaling is invertible and changes zero statistical identifiability.'
+    D:
+      text: 'To convert uniform priors into $\alpha$-stable priors.'
+      correct: false
+      misconception_id: M11-MISC-12
+      feedback: 'Shifting and scaling preserves the uniform shape up to affine bounds.'
+- id: M11-MCQ-005
+  status: active
+  objective_ref: M11-LO3
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'Suppose an SBC rank histogram for $\alpha$ across $120$ synthetic draws is strongly **U-shaped** (heavy spikes near rank $0$ and rank $L$). What does this diagnose?'
+  options:
+    A:
+      text: 'The posterior is **underdispersed (overconfident)**: true $\alpha^*$ falls outside the predicted credible intervals far too often.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. U-shaped SBC ranks are the canonical warning sign of overconfident uncertainty estimates (e.g. mean-field VI or under-regularized NPE).'
+    B:
+      text: 'The posterior is perfectly calibrated.'
+      correct: false
+      misconception_id: M11-MISC-13
+      feedback: 'A calibrated posterior yields a **flat (uniform)** rank histogram.'
+    C:
+      text: 'The posterior is overdispersed (too wide / underconfident).'
+      correct: false
+      misconception_id: M11-MISC-14
+      feedback: 'Overdispersed posteriors produce a **dome/hump-shaped** histogram concentrated near $L/2$.'
+    D:
+      text: 'The simulator ignores $\alpha$ completely.'
+      correct: false
+      misconception_id: M11-MISC-15
+      feedback: 'If the simulator ignored $\alpha$ and NPE returned the prior, SBC ranks would still look *flat*, not U-shaped.'
+- id: M11-MCQ-006
+  status: active
+  objective_ref: M11-LO3
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'What does a **dome-shaped** SBC rank histogram (peaked near the middle rank $L/2$) indicate?'
+  options:
+    A:
+      text: 'The posterior is **overdispersed (underconfident)**: 90% credible intervals cover closer to 99% of truths.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Underconfident posteriors wrap too broadly around the truth, pushing ranks toward the center.'
+    B:
+      text: 'Overconfident narrow intervals.'
+      correct: false
+      misconception_id: M11-MISC-16
+      feedback: 'Overconfidence gives a U-shaped histogram, not a dome.'
+    C:
+      text: 'Pure positive bias in the posterior mean.'
+      correct: false
+      misconception_id: M11-MISC-17
+      feedback: 'Positive bias shifts the entire histogram left toward rank $0$ (skewed, not symmetric dome).'
+    D:
+      text: 'Invalid KS test implementation.'
+      correct: false
+      misconception_id: M11-MISC-18
+      feedback: 'The dome reflects real posterior variance miscalibration.'
+- id: M11-MCQ-007
+  status: active
+  objective_ref: M11-LO3
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'Why should an inverse-problem audit report *both* SBC uniformity (KS/$\chi^2$) *and* posterior-mean MAE on blind holdouts?'
+  options:
+    A:
+      text: 'Returning the exact prior passes SBC uniformly despite terrible MAE, while an overconfident point predictor gets low MAE despite failing SBC.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. SBC audits *calibration* (prior-to-posterior consistency), while MAE/posterior contraction audits *informativeness*.'
+    B:
+      text: 'Because MAE and KS p-value measure the exact same number.'
+      correct: false
+      misconception_id: M11-MISC-19
+      feedback: 'They measure orthogonal properties: accuracy/sharpness vs. probabilistic calibration.'
+    C:
+      text: 'Because SBC fails automatically whenever MAE is small.'
+      correct: false
+      misconception_id: M11-MISC-20
+      feedback: 'Well-calibrated informative posteriors simultaneously achieve *low MAE* and *uniform SBC ranks*.'
+    D:
+      text: 'Because blind holdouts replace the need for a prior.'
+      correct: false
+      misconception_id: M11-MISC-21
+      feedback: 'Bayesian/SBI inversion still depends explicitly on prior specification.'
+- id: M11-MCQ-008
+  status: active
+  objective_ref: M11-LO4
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'In the Track 3 (`regularity_diagnostics`) DAG override for `M11`, which module is waived and what artifact replaces it?'
+  options:
+    A:
+      text: '`M6` is waived and replaced by `dpp_core.inference.prewrapped_sbi_harness`.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Track 3 learners still perform full SBC and identifiability audits using the pre-wrapped Equinox NPE harness.'
+    B:
+      text: '`M10` is waived and replaced by `dpp_core.diagnostic`.'
+      correct: false
+      misconception_id: M11-MISC-22
+      feedback: '`M10` is a mandatory hard prerequisite for `M11`.'
+    C:
+      text: '`M9` is waived.'
+      correct: false
+      misconception_id: M11-MISC-23
+      feedback: '`M9` is strictly required for Track 3.'
+    D:
+      text: 'No SBC checks are required in Track 3.'
+      correct: false
+      misconception_id: M11-MISC-24
+      feedback: 'SBC coverage gates remain mandatory for `M11` in every track.'
+- id: M11-MCQ-009
+  status: active
+  objective_ref: M11-LO4
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'In `run_sbc_calibration`, how is the discrete rank $r \in \{0, \dots, L\}$ computed for parameter $\theta_j^*$ given $L$ posterior draws $\{\theta_{\ell, j}\}$?'
+  options:
+    A:
+      text: '$r = \sum_{\ell=1}^L \mathbf{1}\{\theta_{\ell, j} < \theta_j^*\}$, tested for uniformity via $u = (r + 0.5)/(L + 1)$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. That is the exact Talts et al. (2018) rank statistic implemented in `dpp_core.testing.sbc_rank_uniformity_pvalue`.'
+    B:
+      text: '$r = |\theta_j^* - \bar{\theta}_j|$.'
+      correct: false
+      misconception_id: M11-MISC-25
+      feedback: 'That is absolute error, not a rank statistic.'
+    C:
+      text: '$r = \max_\ell \theta_{\ell, j} - \min_\ell \theta_{\ell, j}$.'
+      correct: false
+      misconception_id: M11-MISC-26
+      feedback: 'That is the posterior range, independent of the true parameter $\theta_j^*$.'
+    D:
+      text: '$r = \log p(\theta_j^*)$.'
+      correct: false
+      misconception_id: M11-MISC-27
+      feedback: 'That is the prior log-density, not a posterior rank.'
+- id: M11-MCQ-010
+  status: active
+  objective_ref: M11-LO5
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'If an observation falls outside the simulator''s prior box (model misspecification), what should a rigorous scientific validation report state?'
+  options:
+    A:
+      text: 'Flag posterior predictive / summary out-of-distribution mismatch and document the failure explicitly in `limitations_and_negative_results` rather than trusting NPE extrapolation.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Amortized neural posteriors can extrapolate arbitrarily poorly outside the training prior/simulator manifold.'
+    B:
+      text: 'Silently trust the predicted `sigma, H, alpha` because `log_std` is finite.'
+      correct: false
+      misconception_id: M11-MISC-28
+      feedback: 'Finite neural outputs give zero guarantee of validity under model misspecification.'
+    C:
+      text: 'Re-run with fewer epochs until the posterior narrows.'
+      correct: false
+      misconception_id: M11-MISC-29
+      feedback: 'Under-training hides uncertainty rather than fixing misspecification.'
+    D:
+      text: 'Delete the holdout case from the report.'
+      correct: false
+      misconception_id: M11-MISC-30
+      feedback: 'Suppressing negative results violates scientific integrity and the module rubric.'

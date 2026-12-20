@@ -1,0 +1,78 @@
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M11
+slug: inverse-problems-identifiability
+title: Inverse Problems, Identifiability & Scientific Validation
+depth: 7
+tier: applied_and_inverse
+status: active
+hours:
+  min: 20
+  max: 24
+tracks:
+- full_research
+- regularity_diagnostics
+prerequisites:
+  hard:
+  - M6
+  - M10
+  soft: []
+track_prereq_overrides:
+  regularity_diagnostics:
+    waived_hard:
+    - M6
+    replaced_by_artifact: dpp_core.inference.prewrapped_sbi_harness
+deliverable:
+  kind: mini_research_project
+  artifact: End-to-end Bayesian/SBI inversion recovering (sigma, H, alpha) from noisy synthetic neural recordings with SBC and non-identifiability ridge maps
+  stack:
+  - jax
+  - numpyro
+  - blackjax
+mastery_gate:
+  mcq_min_score: 0.85
+  rubric_min_score: 0.8
+  automated_tests:
+  - sbc_coverage_gate
+  - profile_likelihood_ridge_check
+  - blind_holdout_recovery
+pedagogy:
+  mode: cure_mini_project
+  entry_bypass: "Step 0 accordion in workbooks/inverse_problems_sbi_lab.py collapses SBC rank-uniformity theory."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M11-LO1
+  verb: Diagnose
+  statement: Diagnose structural non-identifiability ridges along d = H - 1/alpha in profile likelihood maps when shuffle/FLOM summaries are omitted.
+- id: M11-LO2
+  verb: Implement
+  statement: Implement amortized Equinox Gaussian Neural Posterior Estimation (NPE) and rejection ABC inside the pre-wrapped Track 3 SBI harness.
+- id: M11-LO3
+  verb: Audit
+  statement: Audit posterior calibration via Simulation-Based Calibration (SBC) rank-uniformity KS/chi-square tests and 50%/90% empirical CI coverage.
+- id: M11-LO4
+  verb: Recover
+  statement: Recover (sigma, H, alpha) on unseen blind holdout observations with explicit MAE bounds and uncertainty calibration checks.
+- id: M11-LO5
+  verb: Communicate
+  statement: Communicate negative results, prior-range limits, and identifiability failures honestly inside a scientific validation report.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (jax.random.key), deterministic fixtures, recorded hardware/XLA metadata
+  max_notebook_runtime_seconds: 120
+  max_test_suite_seconds: 90
+  target_hardware: cpu
+  memory_limit_mb: 4096
+artifacts:
+  notes: notes/
+  workbooks: workbooks/inverse_problems_sbi_lab.py
+  simulations: simulations/sbi_identifiability_audit.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  calibrated_exemplars: assessments/rubrics/calibrated_exemplars.md
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m11.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md

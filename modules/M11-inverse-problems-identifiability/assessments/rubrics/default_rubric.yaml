@@ -1,0 +1,32 @@
+module_id: M11
+rubric_id: M11-default-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.8
+required_reviews:
+- self_audit
+required_sections:
+- problem_statement_and_hypotheses
+- identifiability_ridge_analysis
+- sbi_npe_training_setup
+- sbc_and_blind_holdout_audit
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material inference or calibration gaps.
+  '2': Correct core result with minor omissions.
+  '3': Rigorous, SBC-calibrated, reproducible, and clearly documented.
+criteria:
+- id: identifiability_rigour
+  weight: 0.35
+  description: Exposes the d = H - 1/alpha non-identifiability ridge and proves mathematically how shuffle+FLOM summaries collapse it.
+- id: sbi_and_sbc_correctness
+  weight: 0.3
+  description: Equinox NPE passes SBC uniformity & 90% CI coverage gates and recovers blind holdout (sigma, H, alpha) accurately.
+- id: calibration_and_misspecification_audit
+  weight: 0.2
+  description: Evaluates posterior contraction vs prior, flags U/dome SBC pathologies, and documents OOD/prior-boundary limits.
+- id: reproducibility_and_clarity
+  weight: 0.15
+  description: Deterministic PRNG seeds, clear ridge/SBC plots, and honest limitations section.
