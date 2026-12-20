@@ -1,0 +1,255 @@
+module_id: M7
+schema_ref: ../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M7-MCQ-001
+  status: active
+  objective_ref: M7-LO1
+  stem: 'In this curriculum, what does the parameter $\beta \in (0, 1]$ represent in ${}^C D_t^\beta u(t) + \lambda u(t) = 0$, and how does it differ from $\alpha$?'
+  options:
+    A:
+      text: '$\beta$ is the fractional calculus derivative order governing temporal memory kernels, distinct from the Lévy stability index $\alpha \in (0, 2]$ governing jump tail heaviness.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Keeping $\beta$ (memory order) and $\alpha$ (tail index) separate prevents conflating non-local time memory with infinite-variance spatial jumps.'
+    B:
+      text: '$\beta$ is simply an alias for the Lévy stability index $\alpha$, restricted to $(0, 1]$.'
+      correct: false
+      misconception_id: M7-MISC-01
+      feedback: 'A process can have classical Gaussian tails ($\alpha=2$) with fractional memory ($\beta<1$), or memoryless jumps ($\beta=1$) with Cauchy tails ($\alpha=1$).'
+    C:
+      text: '$\beta$ is the Hurst exponent $H$ plus $1/2$.'
+      correct: false
+      misconception_id: M7-MISC-02
+      feedback: 'The fractional integral order for fBm is $H - 1/2$, not $H + 1/2$; here $\beta \in (0, 1]$ is the Caputo/GL derivative order.'
+    D:
+      text: '$\beta$ is the spatial dimension of the PDE domain.'
+      correct: false
+      misconception_id: M7-MISC-03
+      feedback: '$\beta$ controls the order of time differentiation, independent of state dimension.'
+- id: M7-MCQ-002
+  status: active
+  objective_ref: M7-LO1
+  stem: 'Which exact function solves the Caputo relaxation IVP ${}^C D_t^\beta u(t) + \lambda u(t) = 0$, $u(0) = u_0$, for $\beta \in (0, 1]$?'
+  options:
+    A:
+      text: '$u(t) = u_0 E_{\beta, 1}(-\lambda t^\beta)$, which exhibits algebraic $O(t^{-\beta})$ decay for $\beta < 1$ and reduces to $u_0 e^{-\lambda t}$ at $\beta = 1$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Differentiating the Mittag-Leffler series term-by-term yields ${}^C D_t^\beta E_{\beta,1}(-\lambda t^\beta) = -\lambda E_{\beta,1}(-\lambda t^\beta)$.'
+    B:
+      text: '$u(t) = u_0 e^{-\lambda t^\beta}$ (stretched exponential).'
+      correct: false
+      misconception_id: M7-MISC-04
+      feedback: 'The stretched exponential decays faster than any inverse power law and does not solve the linear Caputo relaxation equation.'
+    C:
+      text: '$u(t) = u_0 E_{\beta, 1}(-\lambda t)$ (without raising $t$ to $\beta$).'
+      correct: false
+      misconception_id: M7-MISC-05
+      feedback: 'Dimensional analysis of ${}^C D_t^\beta u = -\lambda u$ requires the dimensionless argument $-\lambda t^\beta$.'
+    D:
+      text: '$u(t) = u_0 (1 + \lambda t)^{-1}$ for every $\beta \in (0, 1]$.'
+      correct: false
+      misconception_id: M7-MISC-06
+      feedback: 'The tail exponent depends explicitly on $\beta$ as $t^{-\beta}/\Gamma(1-\beta)$; rational decay $(1+\lambda t)^{-1}$ does not solve the Caputo IVP.'
+- id: M7-MCQ-003
+  status: active
+  objective_ref: M7-LO1
+  stem: 'Why is the Caputo derivative generally preferred over the Riemann-Liouville derivative for classical initial-value problems?'
+  options:
+    A:
+      text: 'Caputo differentiation annihilates constants and uses classical initial values $u(0) = u_0$, whereas Riemann-Liouville IVPs require fractional integral/derivative initial data at $t = 0^+$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. ${}^C D_t^\beta c = 0$, and Laplace transforming ${}^C D_t^\beta u$ introduces $u(0)$ directly.'
+    B:
+      text: 'Because the Riemann-Liouville derivative is strictly local in time and ignores history.'
+      correct: false
+      misconception_id: M7-MISC-07
+      feedback: 'Both RL and Caputo operators are non-local convolution operators over $[0, t]$.'
+    C:
+      text: 'Because Caputo derivatives never exhibit weak initial singularities at $t = 0$.'
+      correct: false
+      misconception_id: M7-MISC-08
+      feedback: 'Caputo solutions famously display $t^\beta$ singularities at $t = 0$ even when the forcing $f(t)$ is smooth.'
+    D:
+      text: 'Because Riemann-Liouville integrals cannot be evaluated on uniform grids.'
+      correct: false
+      misconception_id: M7-MISC-09
+      feedback: 'RL integrals evaluate smoothly on uniform grids via negative-order Grünwald-Letnikov weights.'
+- id: M7-MCQ-004
+  status: active
+  objective_ref: M7-LO1
+  stem: 'Why does evaluating $E_{0.5, 1}(-10)$ via direct truncated Taylor series in `float64` lose accuracy compared to moderate $|z| \le 2$?'
+  options:
+    A:
+      text: 'Alternating terms grow large before decaying, causing catastrophic floating-point cancellation between positive and negative partial sums.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Direct series summation is reliable on small-to-moderate $|z|$; large negative arguments require Garrappa''s contour-integral Laplace inversion.'
+    B:
+      text: 'Because the Mittag-Leffler series has a finite radius of convergence equal to $1$.'
+      correct: false
+      misconception_id: M7-MISC-10
+      feedback: 'For $\beta > 0$, $E_{\beta,\gamma}(z)$ is an entire function with infinite radius of convergence; the issue is numerical conditioning, not divergence.'
+    C:
+      text: 'Because $\Gamma(0.5 k + 1)$ is undefined for odd integers $k$.'
+      correct: false
+      misconception_id: M7-MISC-11
+      feedback: 'The Gamma function is strictly positive and smooth on all positive real arguments, including half-integers.'
+    D:
+      text: 'Because `jax.lax.lgamma` works only on integer arrays.'
+      correct: false
+      misconception_id: M7-MISC-12
+      feedback: '`jax.lax.lgamma` supports arbitrary real `float32`/`float64` arrays natively.'
+- id: M7-MCQ-005
+  status: active
+  objective_ref: M7-LO2
+  stem: 'How fast do the Grünwald-Letnikov binomial weights $w_k = w_{k-1}(1 - (\beta+1)/k)$ decay as $k \to \infty$ for $\beta \in (0, 1)$, and what computational structure do they induce?'
+  options:
+    A:
+      text: 'Algebraically as $|w_k| = O(k^{-\beta-1})$, producing a dense lower-triangular Toeplitz operator that costs $O(N^2)$ directly or $O(N\log N)$ via zero-padded FFT.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Unlike classical finite differences (compact stencil), GL memory weights stay non-zero all the way back to $t=0$ with Toeplitz structure.'
+    B:
+      text: 'They vanish identically for all $k > 2$, producing a tridiagonal matrix.'
+      correct: false
+      misconception_id: M7-MISC-13
+      feedback: 'Weights vanish for $k > 1$ only at integer order $\beta = 1$; for $\beta \in (0, 1)$ every historical step contributes.'
+    C:
+      text: 'Exponentially as $e^{-k}$, so truncating after 5 steps is exact to machine precision.'
+      correct: false
+      misconception_id: M7-MISC-14
+      feedback: 'Algebraic $k^{-\beta-1}$ decay has heavy memory tails; short fixed truncation introduces persistent bias.'
+    D:
+      text: 'They diverge to infinity like $k^{\beta}$.'
+      correct: false
+      misconception_id: M7-MISC-15
+      feedback: 'For $\beta > 0$, $\sum_{k=0}^\infty w_k = 0$ converges absolutely since $|w_k| = O(k^{-\beta-1})$.'
+- id: M7-MCQ-006
+  status: active
+  objective_ref: M7-LO2
+  stem: 'When computing causal convolution of length-$N$ arrays `w` and `y` via `rfft`/`irfft`, why must both arrays be zero-padded to length $M \ge 2N - 1$ before multiplying spectra?'
+  options:
+    A:
+      text: 'To compute linear (acyclic) causal convolution instead of circular convolution, preventing wrap-around contamination from late time indices back into early indices.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Without zero-padding to at least $2N-1$, FFT multiplication wraps future tail values into $t \approx 0$ and breaks causality.'
+    B:
+      text: 'Because `jnp.fft.rfft` raises a runtime error unless the input length is strictly larger than $N$.'
+      correct: false
+      misconception_id: M7-MISC-16
+      feedback: '`rfft` accepts length $N$ directly without error, silently giving the wrong circular convolution.'
+    C:
+      text: 'To convert a real convolution into an imaginary Hermitian transform.'
+      correct: false
+      misconception_id: M7-MISC-17
+      feedback: 'Zero-padding preserves real-valued output; it only eliminates periodic wrap-around aliasing.'
+    D:
+      text: 'To reduce asymptotic complexity from $O(N\log N)$ down to $O(N)$.'
+      correct: false
+      misconception_id: M7-MISC-18
+      feedback: 'Zero-padding to the next power of 2 $\ge 2N-1$ keeps complexity $O(N\log N)$.'
+- id: M7-MCQ-007
+  status: active
+  objective_ref: M7-LO3
+  stem: 'For the discrete lower-triangular Toeplitz operator $z = \Delta t^{-\beta} T(w) y$, what is the exact adjoint (VJP pullback) $\bar{y} = (\partial z / \partial y)^\top g$ computed in $O(N\log N)$?'
+  options:
+    A:
+      text: '$\bar{y} = \Delta t^{-\beta}\,\mathrm{rev}(w *_{\text{causal}} \mathrm{rev}(g))$, i.e., reverse causal correlation.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Since $T_{ij} = w_{i-j}\mathbf{1}_{i\ge j}$, $(T^\top g)_j = \sum_{i\ge j} w_{i-j} g_i$, which equals reversing $g$, convolving causally with $w$, and reversing back.'
+    B:
+      text: '$\bar{y} = \Delta t^{-\beta}\,(w *_{\text{causal}} g)$ (same forward causal convolution).'
+      correct: false
+      misconception_id: M7-MISC-19
+      feedback: 'A lower-triangular Toeplitz matrix is not symmetric; its transpose is upper-triangular, propagating sensitivity backward from future outputs to earlier inputs.'
+    C:
+      text: '$\bar{y} = \Delta t^{+\beta} g$, ignoring $w$ entirely.'
+      correct: false
+      misconception_id: M7-MISC-20
+      feedback: 'Dropping $w$ discards all memory couplings across time indices and fails finite-difference gradchecks completely.'
+    D:
+      text: 'Exact matrix inversion $\Delta t^{+\beta} T(w)^{-1} g$.'
+      correct: false
+      misconception_id: M7-MISC-21
+      feedback: 'The adjoint of a linear map $A$ is its transpose $A^\top$, not its inverse $A^{-1}$.'
+- id: M7-MCQ-008
+  status: active
+  objective_ref: M7-LO3
+  stem: 'Which term is easy to forget when deriving the custom-VJP cotangent $\bar{\beta} = \langle g, \partial (\Delta t^{-\beta} (w(\beta) * y)) / \partial \beta \rangle$?'
+  options:
+    A:
+      text: 'The explicit $-\log(\Delta t)\,\mathrm{out}$ term arising from differentiating the prefactor $\Delta t^{-\beta}$ alongside the $\partial w / \partial \beta * y$ term.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. By the product rule, $\partial_\beta(\Delta t^{-\beta}(w*y)) = -\log(\Delta t)\,\Delta t^{-\beta}(w*y) + \Delta t^{-\beta}((\partial_\beta w)*y)$.'
+    B:
+      text: 'The derivative of the signal $y$ with respect to $\beta$, even though $y$ is an independent input.'
+      correct: false
+      misconception_id: M7-MISC-22
+      feedback: 'Partial differentiation holds the independent argument $y$ fixed.'
+    C:
+      text: 'The complex conjugate of $\log(\Delta t)$ even when $\Delta t > 0$ is real.'
+      correct: false
+      misconception_id: M7-MISC-23
+      feedback: 'For positive real time step $\Delta t > 0$, $\log(\Delta t)$ is purely real.'
+    D:
+      text: 'Dividing by $N$ because `jnp.fft.irfft` is unnormalized.'
+      correct: false
+      misconception_id: M7-MISC-24
+      feedback: '`jnp.fft.irfft` already includes the $1/M$ inverse normalization factor matching `rfft`.'
+- id: M7-MCQ-009
+  status: active
+  objective_ref: M7-LO4
+  stem: 'According to Stynes, O''Riordan & Gracia (2017), if a Caputo solution has a weak initial singularity $u(t) \sim u_0 + c t^\beta$, what max-norm convergence order does the Caputo L1 scheme achieve on a uniform mesh ($r=1$) vs. graded mesh $t_j = T(j/N)^r$ with $r = (2-\beta)/\beta$?'
+  options:
+    A:
+      text: 'Uniform ($r=1$) achieves only order $\beta$; optimal graded mesh ($r=(2-\beta)/\beta$) restores order $2-\beta$.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Global error is $O(N^{-\min(r\beta, 2-\beta)})$, so at $\beta=0.5$ grading with $r=3$ jumps the convergence order from $0.5$ to $1.5$.'
+    B:
+      text: 'Both meshes achieve order $2$ identically because L1 is piecewise linear.'
+      correct: false
+      misconception_id: M7-MISC-25
+      feedback: 'Even for smooth $u$, L1 reaches $2-\beta < 2$; with a $t^\beta$ initial singularity on a uniform grid it collapses to order $\beta$.'
+    C:
+      text: 'Uniform mesh achieves order $2-\beta$ while grading destroys stability and reduces order to $\beta$.'
+      correct: false
+      misconception_id: M7-MISC-26
+      feedback: 'Grading clusters nodes near $t=0$ precisely to resolve the $t^\beta$ singularity and improve the global order from $\beta$ to $2-\beta$.'
+    D:
+      text: 'Grading increases convergence order without bound as $r \to \infty$.'
+      correct: false
+      misconception_id: M7-MISC-27
+      feedback: 'Order caps at $2-\beta$ once $r \ge (2-\beta)/\beta$, while excessive $r$ wastes resolution near $0$ and coarsens the interior mesh.'
+- id: M7-MCQ-010
+  status: active
+  objective_ref: M7-LO5
+  stem: 'Which observation in a time-series problem justifies pairing fractional order $\beta \in (0, 1)$ with a Caputo memory model rather than only lowering $\alpha < 2$ in an i.i.d. Lévy noise model?'
+  options:
+    A:
+      text: 'Slow power-law relaxation or autocorrelation decay ($t^{-\beta}$ response) even when empirical fluctuations are finite-variance and light-tailed.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Non-local fractional derivatives model algebraic temporal memory, whereas $\alpha < 2$ captures heavy-tailed jump amplitudes.'
+    B:
+      text: 'Extreme single-step jump outliers with completely independent increments across time.'
+      correct: false
+      misconception_id: M7-MISC-28
+      feedback: 'Independent extreme jumps point to heavy-tailed Lévy noise ($\alpha < 2$), not fractional temporal memory ($\beta < 1$).'
+    C:
+      text: 'Pure exponential decay $e^{-\lambda t}$ with Gaussian white noise.'
+      correct: false
+      misconception_id: M7-MISC-29
+      feedback: 'Exponential relaxation with Gaussian noise is the classical Markovian integer-order case ($\beta = 1, \alpha = 2$).'
+    D:
+      text: 'Any dataset whose length $N$ is a power of 2.'
+      correct: false
+      misconception_id: M7-MISC-30
+      feedback: 'Power-of-2 length merely speeds up FFT computation; it is not a physical signature of fractional memory.'

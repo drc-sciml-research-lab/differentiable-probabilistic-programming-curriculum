@@ -17,6 +17,7 @@ on:
       - "tests/test_m04_assessments.py"
       - "tests/test_m05_assessments.py"
       - "tests/test_m06_assessments.py"
+      - "tests/test_m07_assessments.py"
       - "tests/test_m09_assessments.py"
       - "tests/test_m10_assessments.py"
       - "tests/test_m11_assessments.py"
@@ -38,6 +39,7 @@ on:
       - "tests/test_m04_assessments.py"
       - "tests/test_m05_assessments.py"
       - "tests/test_m06_assessments.py"
+      - "tests/test_m07_assessments.py"
       - "tests/test_m09_assessments.py"
       - "tests/test_m10_assessments.py"
       - "tests/test_m11_assessments.py"
@@ -95,6 +97,8 @@ jobs:
             modules/M05-stochastic-levy-lfsm/tests/test_m05.py \
             tests/test_m06_assessments.py \
             modules/M06-probabilistic-programming-sbi/tests/test_m06.py \
+            tests/test_m07_assessments.py \
+            modules/M07-fractional-calculus-spectral/tests/test_m07.py \
             tests/test_m09_assessments.py \
             modules/M09-lrd-heavy-tails-variance-trap/tests/test_m09.py \
             tests/test_m10_assessments.py \

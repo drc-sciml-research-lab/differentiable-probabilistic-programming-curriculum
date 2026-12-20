@@ -1,0 +1,79 @@
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M7
+slug: fractional-calculus-spectral
+title: Fractional Calculus, Memory Kernels & Spectral Methods
+depth: 4
+tier: core_theory
+status: active
+hours:
+  min: 22
+  max: 28
+tracks:
+- full_research
+- sciml_modeling
+prerequisites:
+  hard:
+  - M4
+  - M5
+  soft: []
+track_prereq_overrides:
+  sciml_modeling:
+    waived_hard:
+    - M5
+    replaced_by_artifact: primer:M5_stochastic_memory_and_fbm_quickstart
+theory_gates:
+- gl_binomial_algebraic_decay_and_toeplitz_fft_complexity
+deliverable:
+  kind: jax_library_module
+  artifact: RL, Caputo L1, and GL Toeplitz-FFT fractional operator suite with custom reverse-correlation VJP
+  stack:
+  - jax
+mastery_gate:
+  mcq_min_score: 0.85
+  short_answer_rubric_min: 0.8
+  automated_tests:
+  - mittag_leffler_exact_recovery
+  - fft_vs_direct_o_n2_equivalence
+  - custom_vjp_gradcheck
+  - initial_singularity_order_report
+pedagogy:
+  mode: productive_failure_and_primm
+  entry_bypass: "Step 0 accordion in workbooks/fractional_calculus_spectral_lab.py provides the M5 memory quickstart primer and Stynes graded-mesh summary."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M7-LO1
+  verb: Evaluate
+  statement: Evaluate Riemann-Liouville integrals, Caputo derivatives of order beta in (0, 1], and Mittag-Leffler functions E_{beta, gamma}(z) in float64.
+- id: M7-LO2
+  verb: Implement
+  statement: Implement O(N log N) causal Toeplitz-FFT Grünwald-Letnikov fractional differentiation and verify equivalence to the O(N^2) direct matrix baseline.
+- id: M7-LO3
+  verb: Derive
+  statement: Derive and verify a custom reverse-correlation VJP for gl_fractional_deriv_fft with respect to both signal y and fractional order beta.
+- id: M7-LO4
+  verb: Diagnose
+  statement: Diagnose the initial t^beta singularity order reduction of Caputo L1 on uniform meshes (order ~ beta) and restore order ~(2 - beta) via Stynes graded meshes r = (2 - beta)/beta.
+- id: M7-LO5
+  verb: Distinguish
+  statement: Distinguish fractional derivative order beta in (0, 1] from Lévy stability index alpha in (0, 2] when modeling power-law memory versus heavy-tailed jumps.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (jax.random.key), deterministic fixtures, recorded hardware/XLA metadata
+  max_notebook_runtime_seconds: 120
+  max_test_suite_seconds: 90
+  target_hardware: cpu
+  memory_limit_mb: 4096
+artifacts:
+  notes: notes/
+  workbooks: workbooks/fractional_calculus_spectral_lab.py
+  simulations: simulations/fractional_operator_benchmark.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  calibrated_exemplars: assessments/rubrics/calibrated_exemplars.md
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m07.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md

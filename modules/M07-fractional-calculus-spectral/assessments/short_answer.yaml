@@ -1,0 +1,51 @@
+module_id: M7
+status: active
+min_rubric_score: 0.8
+items:
+- id: M7-SA-001
+  kind: derivation
+  status: active
+  objective_ref: M7-LO1
+  prompt: 'Show by term-by-term Caputo differentiation that $u(t) = u_0 E_{\beta, 1}(-\lambda t^\beta)$ solves ${}^C D_t^\beta u(t) + \lambda u(t) = 0$ with $u(0) = u_0$ for $\beta \in (0, 1]$.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Apply ${}^C D_t^\beta (1) = 0$ to drop the $k = 0$ term.'
+  - 'Use ${}^C D_t^\beta t^{\beta k} = \frac{\Gamma(\beta k + 1)}{\Gamma(\beta(k-1) + 1)} t^{\beta(k-1)}$ for $k \ge 1$.'
+  - 'Re-index $m = k - 1$ to recover $-\lambda u_0 E_{\beta, 1}(-\lambda t^\beta)$.'
+- id: M7-SA-002
+  kind: derivation
+  status: active
+  objective_ref: M7-LO3
+  prompt: 'Derive the exact reverse-mode pullback $(\bar{y}, \bar{\beta})$ for $z = \Delta t^{-\beta}(w(\beta) *_{\text{causal}} y)$, including the recurrence for $\partial w_k / \partial \beta$.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Transpose the lower-triangular Toeplitz map to get $\bar{y} = \Delta t^{-\beta}\mathrm{rev}(w *_{\text{causal}} \mathrm{rev}(g))$.'
+  - 'Differentiate $w_k = w_{k-1}(1 - (\beta+1)/k)$ to obtain $dw_k = dw_{k-1}(1 - (\beta+1)/k) - w_{k-1}/k$.'
+  - 'Include both $-\log(\Delta t)\,\mathrm{out}$ and $\Delta t^{-\beta}(dw *_{\text{causal}} y)$ inside $\bar{\beta}$.'
+- id: M7-SA-003
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M7-LO2
+  prompt: 'A colleague replaces the zero-padded `rfft(..., n=M)` convolution with unpadded `rfft(..., n=N)` and implements the VJP pullback using forward convolution `w * g` instead of reverse correlation. Identify both bugs and their symptoms.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Bug 1: unpadded FFT performs circular convolution, wrapping late-time values into early time steps (fix: zero-pad to $M \ge 2N-1$).'
+  - 'Bug 2: forward convolution applies $T$ instead of $T^\top$, breaking the VJP dot-product test $\langle z, g \rangle = \langle y, \bar{y} \rangle$.'
+- id: M7-SA-004
+  kind: diagnostic_analysis
+  status: active
+  objective_ref: M7-LO4
+  prompt: 'For $\beta = 0.5$ on the singular test $u(t) = t^\beta + t^2$, explain why uniform Caputo L1 stagnates at slope $\approx 0.5$ while $r = (2-\beta)/\beta = 3$ lifts slope to $\approx 1.5$, and discuss the trade-off of choosing $r = 10$.'
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - 'Cite Stynes et al. (2017) bound $O(N^{-\min(r\beta, 2-\beta)})$.'
+  - 'Explain why $r = 3$ matches $r\beta = 1.5 = 2-\beta$ exactly.'
+  - 'Note that over-grading ($r = 10$) cannot exceed order $2-\beta = 1.5$ and degrades the constant by coarsening the grid near $t = 1$.'

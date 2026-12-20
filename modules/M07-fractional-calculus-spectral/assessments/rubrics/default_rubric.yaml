@@ -1,0 +1,32 @@
+module_id: M7
+rubric_id: M7-default-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.8
+required_reviews:
+- self_audit
+required_sections:
+- operator_definitions_and_notation
+- mittag_leffler_and_fft_equivalence
+- custom_vjp_reverse_correlation
+- stynes_graded_l1_singularity
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material fractional-calculus or autodiff gaps.
+  '2': Correct core operators with minor omissions in gradcheck or singularity analysis.
+  '3': Rigorous, float64-verified, $O(N\log N)$ clean, and clearly documented.
+criteria:
+- id: operator_theory_and_notation
+  weight: 0.25
+  description: Strictly distinguishes fractional order beta in (0,1] from Lévy alpha and validates Mittag-Leffler limits.
+- id: fft_and_custom_vjp
+  weight: 0.3
+  description: Matches O(N^2) direct GL baseline in O(N log N) via zero-padded FFT and passes VJP gradchecks for both y and beta.
+- id: graded_l1_convergence
+  weight: 0.3
+  description: Demonstrates uniform order ~beta vs. Stynes optimal graded order ~(2-beta) on the t^beta + t^2 test.
+- id: reproducibility_and_clarity
+  weight: 0.15
+  description: float64 hygiene, clear plots, and explicit discussion of Mittag-Leffler large-negative cancellation.
