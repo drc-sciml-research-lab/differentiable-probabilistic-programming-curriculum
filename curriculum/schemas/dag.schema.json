@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drc-sciml-research-lab.github.io/differentiable-probabilistic-programming-curriculum/schemas/dag.schema.json",
+  "title": "Curriculum DAG Manifest",
+  "description": "Strict Draft 2020-12 schema for curriculum/dag.yaml and compiled curriculum/dag.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "curriculum_id",
+    "title",
+    "status",
+    "canonical_format",
+    "compiled_json_artifact",
+    "notation",
+    "execution_defaults",
+    "hour_estimation_assumptions",
+    "mastery_policy",
+    "certificate_tiers",
+    "tracks",
+    "modules"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "#/$defs/semver" },
+    "curriculum_id": { "$ref": "#/$defs/slug" },
+    "title": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "review", "active", "deprecated", "archived"]
+    },
+    "canonical_format": { "const": "yaml" },
+    "compiled_json_artifact": { "type": "string", "minLength": 1 },
+    "notation": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "execution_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stack", "precision_policy", "reproducibility"],
+      "properties": {
+        "stack": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "precision_policy": { "type": "string", "minLength": 1 },
+        "reproducibility": { "type": "string", "minLength": 1 }
+      }
+    },
+    "hour_estimation_assumptions": { "type": "string", "minLength": 1 },
+    "mastery_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_mcq_pass",
+        "default_rubric_pass",
+        "default_automated_tests",
+        "bypass_rule"
+      ],
+      "properties": {
+        "default_mcq_pass": { "$ref": "#/$defs/unitScore" },
+        "default_rubric_pass": { "$ref": "#/$defs/unitScore" },
+        "default_automated_tests": { "type": "string", "minLength": 1 },
+        "bypass_rule": { "type": "string", "minLength": 1 }
+      }
+    },
+    "certificate_tiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/certificateTier" }
+    },
+    "tracks": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*$": { "$ref": "#/$defs/track" }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/module" }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "moduleId": {
+      "type": "string",
+      "pattern": "^M(?:0|[1-9]\\d*)$"
+    },
+    "unitScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "hourRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "type": "integer", "minimum": 0 },
+        "max": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "capstoneRule": {
+      "type": "string",
+      "pattern": "^(?:none|must_pass:M(?:0|[1-9]\\d*)|(?:at_least_one_of|all_of):M(?:0|[1-9]\\d*)(?:,M(?:0|[1-9]\\d*))*)$"
+    },
+    "endorsementRule": {
+      "type": "string",
+      "pattern": "^(?:must_pass:M(?:0|[1-9]\\d*)|(?:at_least_one_of|all_of):M(?:0|[1-9]\\d*)(?:,M(?:0|[1-9]\\d*))*)$"
+    },
+    "optionalEndorsement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "rule", "total_estimated_hours"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "rule": { "$ref": "#/$defs/endorsementRule" },
+        "total_estimated_hours": { "$ref": "#/$defs/hourRange" }
+      }
+    },
+    "certificateTier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "credential_standard",
+        "required_modules",
+        "capstone_rule",
+        "estimated_hours",
+        "verification_mode"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "title": { "type": "string", "minLength": 1 },
+        "credential_standard": { "type": "string", "minLength": 1 },
+        "track_id": { "$ref": "#/$defs/identifier" },
+        "required_modules": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/moduleId" }
+        },
+        "capstone_rule": { "$ref": "#/$defs/capstoneRule" },
+        "optional_endorsements": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/optionalEndorsement" }
+        },
+        "estimated_hours": { "$ref": "#/$defs/hourRange" },
+        "verification_mode": { "type": "string", "minLength": 1 },
+        "extra_requirements": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "prereqOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["waived_hard"],
+      "properties": {
+        "waived_hard": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/moduleId" }
+        },
+        "replaced_by_artifact": { "type": "string", "minLength": 1 },
+        "replaced_by_hard": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/moduleId" }
+        },
+        "note": { "type": "string", "minLength": 1 }
+      },
+      "anyOf": [
+        { "required": ["replaced_by_artifact"] },
+        { "required": ["replaced_by_hard"] }
+      ]
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "modules", "prereq_overrides"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "modules": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/moduleId" }
+        },
+        "required_core": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/moduleId" }
+        },
+        "capstone_choice": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/moduleId" }
+        },
+        "optional_primers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/moduleId" }
+        },
+        "estimated_hours": { "$ref": "#/$defs/hourRange" },
+        "estimated_hours_single_capstone": { "$ref": "#/$defs/hourRange" },
+        "estimated_hours_both_capstones": { "$ref": "#/$defs/hourRange" },
+        "prereq_overrides": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^M(?:0|[1-9]\\d*)$": { "$ref": "#/$defs/prereqOverride" }
+          }
+        }
+      },
+      "dependentRequired": {
+        "required_core": ["capstone_choice"],
+        "capstone_choice": ["required_core"],
+        "estimated_hours_single_capstone": ["required_core", "capstone_choice"],
+        "estimated_hours_both_capstones": ["required_core", "capstone_choice"]
+      },
+      "anyOf": [
+        { "required": ["estimated_hours"] },
+        { "required": ["estimated_hours_single_capstone"] }
+      ]
+    },
+    "softPrerequisite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "relation", "rationale"],
+      "properties": {
+        "id": { "$ref": "#/$defs/moduleId" },
+        "relation": {
+          "type": "string",
+          "enum": ["recommended_prior", "corequisite"]
+        },
+        "rationale": { "type": "string", "minLength": 1 }
+      }
+    },
+    "deliverable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "artifact", "stack"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "diagnostic",
+            "jax_lab",
+            "jax_library_module",
+            "benchmark_lab",
+            "mini_research_project",
+            "capstone_package_and_paper",
+            "capstone_monograph"
+          ]
+        },
+        "artifact": { "type": "string", "minLength": 1 },
+        "stack": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "masteryGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "mcq_min_score": { "$ref": "#/$defs/unitScore" },
+        "rubric_min_score": {
+          "anyOf": [
+            { "$ref": "#/$defs/unitScore" },
+            { "type": "null" }
+          ]
+        },
+        "short_answer_rubric_min": {
+          "anyOf": [
+            { "$ref": "#/$defs/unitScore" },
+            { "type": "null" }
+          ]
+        },
+        "coding_checks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "gate_artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "required_proof_check": { "type": "string", "minLength": 1 },
+        "automated_tests": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "required_reviews": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "required_sections": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "depth",
+        "tier",
+        "hours",
+        "prerequisites",
+        "tracks",
+        "deliverable",
+        "mastery_gate"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/moduleId" },
+        "slug": { "$ref": "#/$defs/slug" },
+        "title": { "type": "string", "minLength": 1 },
+        "depth": { "type": "integer", "minimum": 0 },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "entry",
+            "foundations",
+            "core_theory",
+            "convergence",
+            "applied_and_inverse",
+            "capstone"
+          ]
+        },
+        "hours": { "$ref": "#/$defs/hourRange" },
+        "prerequisites": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["hard", "soft"],
+          "properties": {
+            "hard": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/moduleId" }
+            },
+            "soft": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/softPrerequisite" }
+            }
+          }
+        },
+        "tracks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "theory_gates": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "deliverable": { "$ref": "#/$defs/deliverable" },
+        "mastery_gate": { "$ref": "#/$defs/masteryGate" }
+      }
+    }
+  }
+}

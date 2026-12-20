@@ -1,0 +1,115 @@
+name: Validate Curriculum
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "curriculum/**"
+      - "scripts/validate_dag.py"
+      - "scripts/scaffold_module.py"
+      - "tests/test_validate_dag.py"
+      - ".github/workflows/validate-curriculum.yml"
+      - "Makefile"
+      - "pyproject.toml"
+      - "uv.lock"
+  pull_request:
+    paths:
+      - "curriculum/**"
+      - "scripts/validate_dag.py"
+      - "scripts/scaffold_module.py"
+      - "tests/test_validate_dag.py"
+      - ".github/workflows/validate-curriculum.yml"
+      - "Makefile"
+      - "pyproject.toml"
+      - "uv.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-curriculum-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON: python
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  dag-and-sync:
+    name: DAG Invariants & JSON Sync
+    runs-on: ubuntu-latest
+    steps:
+      # Verify and optionally pin action refs to reviewed commit SHAs / latest tags when adding.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: |
+            pyproject.toml
+            uv.lock
+
+      - name: Install validator dependencies
+        run: make install-validator
+
+      - name: Verify schema JSON and validator syntax
+        run: |
+          python -m json.tool curriculum/schemas/dag.schema.json > /dev/null
+          python -m py_compile scripts/validate_dag.py
+
+      - name: Validate all 6 DAG invariants (strict)
+        run: make dag-validate
+
+      - name: Check curriculum/dag.json sync drift (strict)
+        run: make dag-check-sync
+
+      - name: Show JSON drift diff on failure
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f curriculum/dag.yaml ] && [ -f curriculum/dag.json ]; then
+            python scripts/validate_dag.py \
+              --yaml curriculum/dag.yaml \
+              --schema curriculum/schemas/dag.schema.json \
+              --out "${{ runner.temp }}/dag.expected.json" \
+              --strict || exit 0
+            diff -u curriculum/dag.json "${{ runner.temp }}/dag.expected.json" || true
+          fi
+
+      - name: Smoke-test module scaffolding (if present)
+        shell: bash
+        run: |
+          if [ ! -f scripts/scaffold_module.py ]; then
+            echo "::notice::scripts/scaffold_module.py not present yet; skipping scaffold smoke test."
+            exit 0
+          fi
+          python -m py_compile scripts/scaffold_module.py
+          FIRST_ID="$(python -c "import json; print(json.load(open('curriculum/dag.json', encoding='utf-8'))['modules'][0]['id'])")"
+          make scaffold-module ID="${FIRST_ID}" MODULES_DIR="${{ runner.temp }}/scaffold-smoke" DRY_RUN=1
+
+  pytest-validator:
+    name: Validator Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install test dependencies
+        run: make install-validator
+
+      - name: Run validator pytest suite
+        run: make test-dag

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drc-sciml-research-lab.github.io/differentiable-probabilistic-programming-curriculum/schemas/mcq.schema.json",
+  "title": "Diagnostic MCQ Bank Schema",
+  "description": "Strict Draft 2020-12 schema for module assessments/mcqs.yaml files. Every incorrect option must map to a named misconception_id with targeted high-information feedback.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "module_id",
+    "schema_ref",
+    "status",
+    "min_pass_score",
+    "items"
+  ],
+  "properties": {
+    "module_id": {
+      "type": "string",
+      "pattern": "^M(?:0|[1-9]\\d*)$"
+    },
+    "schema_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "review", "active", "archived"]
+    },
+    "min_pass_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/mcqItem" }
+    }
+  },
+  "$defs": {
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "correct", "misconception_id", "feedback"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "correct": { "type": "boolean" },
+        "misconception_id": {
+          "anyOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "feedback": { "type": "string", "minLength": 1 }
+      },
+      "if": {
+        "properties": { "correct": { "const": false } },
+        "required": ["correct"]
+      },
+      "then": {
+        "properties": {
+          "misconception_id": { "type": "string", "minLength": 1 }
+        }
+      },
+      "else": {
+        "properties": {
+          "misconception_id": { "type": "null" }
+        }
+      }
+    },
+    "mcqItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "objective_ref", "stem", "options"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^M(?:0|[1-9]\\d*)-MCQ-\\d{3}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "review", "active", "archived"]
+        },
+        "objective_ref": {
+          "type": "string",
+          "pattern": "^M(?:0|[1-9]\\d*)-LO\\d+$"
+        },
+        "bloom_level": {
+          "type": "string",
+          "enum": ["understand", "apply", "analyze", "evaluate", "create"]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["foundational", "intermediate", "research"]
+        },
+        "simulation_preset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stem": { "type": "string", "minLength": 1 },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["A", "B", "C", "D"],
+          "properties": {
+            "A": { "$ref": "#/$defs/option" },
+            "B": { "$ref": "#/$defs/option" },
+            "C": { "$ref": "#/$defs/option" },
+            "D": { "$ref": "#/$defs/option" }
+          }
+        }
+      }
+    }
+  }
+}

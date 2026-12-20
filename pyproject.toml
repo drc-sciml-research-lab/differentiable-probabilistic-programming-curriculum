@@ -1,40 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
 [project]
-name = "diffprobprog-curriculum"
-version = "0.1.0"
-description = "Curriculum spine for differentiable and probabilistic programming with JAX and NumPyro."
+name = "dpp-curriculum"
+version = "1.0.0"
+description = "Differentiable & Probabilistic Programming for Fractional, Heavy-Tailed & Critical Dynamics — local-first research course platform."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Davian Chin" }]
-license = { text = "MIT" }
+license = { text = "Apache-2.0 AND CC-BY-NC-SA-4.0" }
 dependencies = [
-    "jax",
-    "jaxlib",
-    "numpyro",
-    "optax",
-    "arviz",
-    "matplotlib",
-    "numpy",
-    "scipy",
-    "pandas",
-    "pyyaml",
-    "jsonschema",
-    "jupyterlab",
-    "ipykernel",
-    "pytest",
+    "pyyaml>=6.0",
+    "jsonschema>=4.18",
+    "reportlab>=4.0",
 ]
 
 [project.optional-dependencies]
-scientific = ["equinox", "diffrax", "jaxtyping", "chex", "blackjax", "distrax"]
-docs = ["mkdocs", "mkdocs-material"]
-dev = ["ruff", "mypy", "pre-commit", "nbstripout"]
+lab = [
+    "jax>=0.4.30",
+    "equinox>=0.11",
+    "diffrax>=0.6",
+    "optimistix>=0.0.8",
+    "lineax>=0.0.6",
+    "numpyro>=0.16",
+    "blackjax>=1.2",
+    "optax>=0.2",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
+    "marimo>=0.9",
+]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "chex>=0.1.86",
+    "ruff>=0.6",
+    "pypdf>=4.0",
+]
+cuda12 = [
+    "jax[cuda12]>=0.4.30; sys_platform == 'linux'",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dpp_core", "src/dpp_cert"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = [".", "src"]
+testpaths = ["tests", "modules"]
+pythonpath = ["src"]
+addopts = "-ra"
 
 [tool.ruff]
 line-length = 100
-src = ["src", "tests", "tools"]
+target-version = "py310"
+src = ["src", "scripts", "tests", "modules"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"modules/*/workbooks/*.py" = ["B018"]

@@ -1,0 +1,223 @@
+# Conceptual and diagnostic MCQ bank for M9 (validated against curriculum/schemas/mcq.schema.json).
+# Every distractor maps to a unique named misconception_id with high-information feedback (Wisniewski 2020).
+module_id: M9
+schema_ref: ../../curriculum/schemas/mcq.schema.json
+status: active
+min_pass_score: 0.85
+items:
+- id: M9-MCQ-001
+  status: active
+  objective_ref: M9-LO1
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'A time series consists of i.i.d. symmetric alpha-stable increments with alpha = 1.3 (zero temporal memory, d = 0). What does classical L^2 DFA (q = 2) asymptotically estimate for h(2), and why?'
+  options:
+    A:
+      text: 'h(2) = 1/2, because q = 2 > alpha places DFA in the extreme-value crossover regime h(q) = 1/q = 1/2, completely masking the tail self-similarity H = 1/1.3 ≈ 0.769.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. By Kantelhardt et al. (2002, Eq. 27), for i.i.d. alpha-stable noise, h(q) = 1/alpha for q <= alpha and h(q) = 1/q for q > alpha. Because 2 > 1.3, h(2) collapses to 1/2 despite H = 1/alpha ≈ 0.769.'
+    B:
+      text: 'h(2) = 1/1.3 ≈ 0.769, because DFA always recovers the self-similarity index H regardless of tail heaviness.'
+      correct: false
+      misconception_id: M9-MISC-01
+      feedback: 'Misconception (Universal L^2 Self-Similarity): L^2 moments diverge when alpha < 2. The LLN fails for F_2(s), so the single largest jump dominates and forces h(q) = d + 1/q = 1/2, not H = 1/alpha. Try setting alpha=1.3 in the Marimo crossover explorer.'
+    C:
+      text: 'h(2) diverges to +infinity, because the population variance of an alpha = 1.3 stable variable does not exist.'
+      correct: false
+      misconception_id: M9-MISC-02
+      feedback: 'Misconception (Infinite Variance Implies Divergent Slope): While the variance diverges as N -> infinity, the log-log scaling slope with respect to window size s remains finite because M_N ~ N^(1/alpha) factors out as an s-independent intercept, leaving slope h(2) = 1/2.'
+    D:
+      text: 'h(2) = 0, because i.i.d. innovations have zero autocorrelation at all nonzero lags.'
+      correct: false
+      misconception_id: M9-MISC-03
+      feedback: 'Misconception (Zero ACF Implies Zero Hurst): DFA integrates the series into a random walk profile Y_t. Even for Gaussian white noise (alpha = 2), Y_t has h(2) = 0.5, not 0.'
+- id: M9-MCQ-002
+  status: active
+  objective_ref: M9-LO1
+  bloom_level: apply
+  difficulty: research
+  stem: 'Consider an LFSM increment series with stability alpha = 1.4 and self-similarity H = 0.80 (memory d = H - 1/alpha ≈ 0.086). Under the theoretical MF-DFA crossover formula, what is h(4)?'
+  options:
+    A:
+      text: 'h(4) = 0.80, since q = 4 only amplifies the self-similarity exponent H.'
+      correct: false
+      misconception_id: M9-MISC-04
+      feedback: 'Misconception (Moment-Order Invariance of Monofractal LFSM): LFSM is monofractal in theory, yet its empirical finite-sample MF-DFA curve bends downward for q > alpha because E[F(nu,1)^q] = infinity.'
+    B:
+      text: 'h(4) = H - 1/alpha + 1/4 = 0.80 - 1/1.4 + 0.25 ≈ 0.336.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Since q = 4 > alpha = 1.4, the extreme-value branch applies: h(q) = d + 1/q = (0.80 - 0.7143) + 0.25 ≈ 0.336. Note this is strictly below H = 0.80 and below 1/2.'
+    C:
+      text: 'h(4) = 1/4 = 0.25, because all heavy-tailed processes share the same 1/q tail curve.'
+      correct: false
+      misconception_id: M9-MISC-05
+      feedback: 'Misconception (Confusing LFSM With i.i.d. Noise): h(q) = 1/q holds only when d = 0 (H = 1/alpha). When true memory d != 0, the giant jump excites the fractional kernel over scale s, adding d = H - 1/alpha to 1/q.'
+    D:
+      text: 'h(4) = 1/alpha ≈ 0.714, because alpha sets an upper floor on all fluctuation exponents.'
+      correct: false
+      misconception_id: M9-MISC-06
+      feedback: 'Misconception (Stability Ceiling Floor): 1/alpha is the self-similarity of i.i.d. stable noise (d = 0), not a floor for h(q). For q > alpha, h(q) decays toward d as q -> infinity.'
+- id: M9-MCQ-003
+  status: active
+  objective_ref: M9-LO2
+  bloom_level: analyze
+  difficulty: intermediate
+  stem: 'An empirical analyst computes MF-DFA on a neural recording, finds a strongly decreasing curve h(0.5) ≈ 0.78 -> h(2) ≈ 0.50 -> h(4) ≈ 0.26, and claims "genuine nonlinear multifractal cascades." Which single diagnostic best falsifies heavy-tail-induced spurious multifractality?'
+  options:
+    A:
+      text: 'Randomly shuffle the increment series and re-run MF-DFA / log-absolute wavelet estimation: if the curving h(q) and H ≈ 0.78 survive shuffling, the effect comes from the heavy-tailed marginal distribution rather than temporal correlations.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Permutation destroys temporal memory (forcing d = 0) while preserving the exact marginal distribution. Surviving curvature in h(q) is the classic signature of Type-1 heavy-tail spurious multifractality (Kantelhardt et al. 2002).'
+    B:
+      text: 'Increase the maximum moment order from q = 4 to q = 10 and check whether h(q) keeps decreasing.'
+      correct: false
+      misconception_id: M9-MISC-07
+      feedback: 'Misconception (Higher q Confirms Multifractality): Raising q drives h(q) = d + 1/q even further downward for monofractal heavy-tailed noise, amplifying the illusion rather than testing temporal structure.'
+    C:
+      text: 'Compute the sample kurtosis and discard the top 0.1% of samples before re-running Gaussian Whittle estimation.'
+      correct: false
+      misconception_id: M9-MISC-08
+      feedback: 'Misconception (Ad-Hoc Trimming Restores Finite Variance): Arbitrary clipping distorts the true generating tail law and introduces uncontrolled bias into memory estimates rather than diagnosing whether temporal dependence exists.'
+    D:
+      text: 'Switch from DFA-1 to DFA-3 on the same unshuffled series and compare h(2).'
+      correct: false
+      misconception_id: M9-MISC-09
+      feedback: 'Misconception (Higher Detrending Fixes Heavy Tails): Higher polynomial detrending removes polynomial trends, not infinite-variance jumps. On i.i.d. alpha-stable noise, DFA-3 still exhibits the exact same h(q) crossover.'
+- id: M9-MCQ-004
+  status: active
+  objective_ref: M9-LO3
+  bloom_level: understand
+  difficulty: foundational
+  stem: 'Why does the Stoev–Pipiras–Taqqu (2002) log-absolute wavelet estimator remain valid for all alpha in (0, 2], even when alpha <= 1 (no finite mean)?'
+  options:
+    A:
+      text: 'Because the Daubechies-3 wavelet transform maps alpha-stable random variables into Gaussian random variables at coarse scales.'
+      correct: false
+      misconception_id: M9-MISC-10
+      feedback: 'Misconception (Wavelets Gaussianize Stable Laws): Stable laws are closed under linear combinations (stability property!). A linear wavelet filter applied to alpha-stable increments produces alpha-stable detail coefficients with the same infinite variance.'
+    B:
+      text: 'Because E[|log|X||] < infinity holds for every alpha > 0 (since log grows slower than any positive power t^p), allowing the LLN to recover the scaling slope H + 1/2 across scales.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Even for Cauchy (alpha = 1) or alpha = 0.5 laws where E[|X|] = infinity, logarithmic moments are finite everywhere on (0, 2], so E[log2|d_{j,k}|] = j(H + 1/2) + const holds without knowing alpha in advance.'
+    C:
+      text: 'Because taking absolute values before averaging makes the sample variance finite.'
+      correct: false
+      misconception_id: M9-MISC-11
+      feedback: 'Misconception (Absolute Value Truncates Tails): Taking |X| folds negative tails onto the positive axis; the tail probability P(|X| > t) ~ C t^(-alpha) is completely unchanged.'
+    D:
+      text: 'Because the wavelet detail variance shrinks by 2^(-j) at coarse scales, canceling the tail divergence.'
+      correct: false
+      misconception_id: M9-MISC-12
+      feedback: 'Misconception (Scale Normalization Creates Moments): Multiplying an infinite-variance random variable by any finite positive constant 2^(-j) still leaves its variance infinite.'
+- id: M9-MCQ-005
+  status: active
+  objective_ref: M9-LO4
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'Why is the Daubechies-3 (db3) wavelet filter applied to the integrated profile Y_t = cumsum(x - mean(x)) immune to an additive linear trend a + b*t in the raw increment series x_t?'
+  options:
+    A:
+      text: 'Because db3 has 3 vanishing moments, so it annihilates polynomials up to degree 2 — and integrating a linear trend in x_t produces a quadratic trend in Y_t.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Integration raises polynomial degree by 1 (linear in x_t -> quadratic in Y_t). Because db3 satisfies sum k^m g_k = 0 for m = 0, 1, 2, boundary-free valid-convolution detail coefficients are identically zero on quadratics.'
+    B:
+      text: 'Because subtracting mean(x) before cumsum already removes both the intercept a and the linear slope b*t.'
+      correct: false
+      misconception_id: M9-MISC-13
+      feedback: 'Misconception (Mean Centering Removes Trends): Subtracting mean(x) removes only the constant offset (degree 0). The linear slope b*(t - t_bar) remains and integrates to a parabola in Y_t.'
+    C:
+      text: 'Because orthogonal wavelets annihilate polynomials of every finite degree.'
+      correct: false
+      misconception_id: M9-MISC-14
+      feedback: 'Misconception (All Wavelets Kill All Polynomials): A wavelet with M vanishing moments kills only polynomials up to degree M - 1 (e.g., Haar has M = 1 and kills constants only; db3 has M = 3 and kills quadratics, failing on cubics).'
+    D:
+      text: 'Because valid convolution automatically fits an OLS line inside each dyadic window.'
+      correct: false
+      misconception_id: M9-MISC-15
+      feedback: 'Misconception (Conflating DWT and DFA): Linear detrending via OLS projection occurs in DFA-1, not in DWT. Wavelets annihilate polynomials linearly via their filter vanishing-moment conditions.'
+- id: M9-MCQ-006
+  status: active
+  objective_ref: M9-LO5
+  bloom_level: evaluate
+  difficulty: research
+  stem: 'Why must JAX-based alpha-stable samplers and likelihoods enforce Nolan''s S^0 parameterisation instead of the classical S^1 parameterisation when running autodiff or MCMC across alpha = 1?'
+  options:
+    A:
+      text: 'Because S^1 cannot represent skewness beta != 0 for any alpha < 2.'
+      correct: false
+      misconception_id: M9-MISC-16
+      feedback: 'Misconception (S^1 Lacks Skewness): Both S^0 and S^1 represent all skewness values beta in [-1, 1]; they differ by a location shift -beta*gamma*tan(pi*alpha/2) for alpha != 1.'
+    B:
+      text: 'Because S^1 has a jump discontinuity at alpha = 1 (tan(pi*alpha/2) pole), breaking gradients and NUTS trajectories crossing alpha = 1, whereas S^0 is jointly continuous everywhere (with double-where guards in JAX).'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. S^0 removes the singular shift so densities, quantiles, and CMS samples vary smoothly through alpha = 1, enabling gradient-based MLE/VI/HMC across the Cauchy boundary.'
+    C:
+      text: 'Because S^0 guarantees finite variance for alpha in (1, 2).'
+      correct: false
+      misconception_id: M9-MISC-17
+      feedback: 'Misconception (Reparameterisation Changes Moment Existence): S^0 is purely a location convention. Tail index alpha still dictates E[|X|^p] < infinity iff p < alpha.'
+    D:
+      text: 'Because S^0 forces alpha = 2 to equal a standard normal N(0, 1) rather than N(0, 2).'
+      correct: false
+      misconception_id: M9-MISC-18
+      feedback: 'Misconception (Gaussian Scale Factor): In Nolan S^0, at alpha = 2 and scale gamma = 1, the characteristic function is exp(-t^2), which is N(0, 2) (variance 2*gamma^2), not N(0, 1).'
+- id: M9-MCQ-007
+  status: active
+  objective_ref: M9-LO3
+  bloom_level: analyze
+  difficulty: research
+  stem: 'When estimating Besov B^s_{p,q} wavelet norms for an alpha = 0.8 LFSM process, a learner chooses p = 0.6 < alpha. Which geometric property of L^p / B^s_{p,q} spaces is LOST compared to p >= 1?'
+  options:
+    A:
+      text: 'The triangle inequality and convexity fail (quasi-Banach space), replaced by p-subadditivity ||x + y||^p <= ||x||^p + ||y||^p and the quasi-triangle inequality.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. For 0 < p < 1, L^p and Besov B^s_{p,q} are quasi-Banach spaces (Aoki–Rolewicz). Hahn–Banach linear duality and convexity fail, though unconditional wavelet characterizations survive via p-subadditivity.'
+    B:
+      text: 'Wavelet norm equivalence completely breaks down for all p < 1.'
+      correct: false
+      misconception_id: M9-MISC-19
+      feedback: 'Misconception (No Wavelet Equivalence Below p = 1): Triebel (1983) and Cohen (2003) establish that Besov wavelet sequence equivalences remain valid for p in (0, 1) using quasi-norms.'
+    C:
+      text: 'Homogeneity ||c * x|| = |c| * ||x|| fails for scalar c.'
+      correct: false
+      misconception_id: M9-MISC-20
+      feedback: 'Misconception (Quasi-Norms Break Homogeneity): Absolute homogeneity ||cx|| = |c|||x|| and positivity still hold; only the subadditivity constant relaxes from 1 to 2^(1/p - 1).'
+    D:
+      text: 'Random variables stop having finite fractional lower-order moments for p = 0.6.'
+      correct: false
+      misconception_id: M9-MISC-21
+      feedback: 'Misconception (p < 1 Means Infinite FLOM): Because p = 0.6 < alpha = 0.8, E[|X|^0.6] is strictly finite! It is the Banach triangle inequality—not moment finiteness—that is lost.'
+- id: M9-MCQ-008
+  status: active
+  objective_ref: M9-LO5
+  bloom_level: apply
+  difficulty: intermediate
+  stem: 'In a JAX function computing `jnp.where(jnp.abs(alpha - 1.0) < 1e-7, branch_eq1(alpha), branch_neq1(alpha))`, why can `jax.grad` return NaN at alpha = 1.0 even though the forward pass returns a clean finite value?'
+  options:
+    A:
+      text: 'Because JAX reverse-mode AD differentiates both branches of jnp.where and computes 0.0 * inf/NaN = NaN inside the inactive branch unless the unsafe input is masked with a double-where.'
+      correct: true
+      misconception_id: null
+      feedback: 'Correct. Under IEEE-754 floating point, multiplying a NaN gradient from the unselected branch by a zero mask produces NaN. Masking alpha_safe = jnp.where(is_one, 1.5, alpha) inside branch_neq1 fixes it cleanly.'
+    B:
+      text: 'Because jnp.where is non-differentiable with respect to floating-point inputs in JAX.'
+      correct: false
+      misconception_id: M9-MISC-22
+      feedback: 'Misconception (jnp.where Blocks Gradients): jnp.where passes gradients cleanly through the selected branch whenever the inactive branch produces finite derivatives.'
+    C:
+      text: 'Because float64 disables automatic differentiation inside conditional expressions.'
+      correct: false
+      misconception_id: M9-MISC-23
+      feedback: 'Misconception (x64 Disables Branch AD): float64 fully supports AD; in fact it reduces cancellation in branch checks. The NaN originates strictly from IEEE 0 * NaN semantics in the unselected branch.'
+    D:
+      text: 'Because JAX evaluates jnp.where lazily without running the selected branch.'
+      correct: false
+      misconception_id: M9-MISC-24
+      feedback: 'Misconception (Lazy Evaluation Skips Branch): The exact opposite occurs — jnp.where is eager and evaluates both branches, which is why the inactive branch pole leaks NaN into the VJP.'

@@ -1,0 +1,37 @@
+# Content License — Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+
+Copyright (c) 2026 Davian Chin / DRC SciML Research Lab (Neuryte Learning Ltd).
+
+## Scope
+
+This license governs **curriculum content** in this repository, including but not limited to:
+
+- `docs/` (guides, audit reports, research synthesis, blueprint, certificate spec)
+- `modules/*/notes/` (derivations, proofs, failure-mode walk-throughs)
+- `modules/*/assessments/` (diagnostic MCQ banks, short-answer prompts, rubrics, calibrated exemplars)
+- `modules/*/mini_project/` (project briefs, report templates)
+- `resources/curated/` and prose/diagrams in `README.md` and `adr/`
+
+Software code (`src/`, `scripts/`, `tests/`, `modules/*/labs/starter/`, `modules/*/simulations/`, `modules/*/tests/`, `Makefile`, CI workflows) is licensed separately under the **Apache License 2.0** (see `LICENSE-CODE`).
+
+## Terms Summary
+
+You are free to:
+
+- **Share** — copy and redistribute the material in any medium or format.
+- **Adapt** — remix, transform, and build upon the material.
+
+Under the following terms:
+
+- **Attribution** — You must give appropriate credit, provide a link to the license, and indicate if changes were made.
+- **NonCommercial** — You may not use the material for commercial purposes.
+- **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.
+- **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+
+Full legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+## Commercial Licensing
+
+Commercial training, institutional redistribution, hosted SaaS platforms, corporate workshops, or derivative paid courses require a separate written commercial license from **Davian Chin / Neuryte Learning Ltd (DRC SciML Research Lab)**.
+
+Note: Private solution keys, hidden grading suites, and proctored assessment banks maintained outside this public repository are **All Rights Reserved**.

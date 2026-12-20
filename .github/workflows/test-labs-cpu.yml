@@ -1,0 +1,65 @@
+name: Test Labs (CPU float64)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/dpp_core/**"
+      - "modules/**"
+      - "scripts/scaffold_module.py"
+      - "tests/test_dpp_core.py"
+      - "tests/test_scaffold_module.py"
+      - "tests/test_m09_assessments.py"
+      - ".github/workflows/test-labs-cpu.yml"
+      - "pyproject.toml"
+      - "uv.lock"
+  pull_request:
+    paths:
+      - "src/dpp_core/**"
+      - "modules/**"
+      - "scripts/scaffold_module.py"
+      - "tests/test_dpp_core.py"
+      - "tests/test_scaffold_module.py"
+      - "tests/test_m09_assessments.py"
+      - ".github/workflows/test-labs-cpu.yml"
+      - "pyproject.toml"
+      - "uv.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-labs-cpu-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  pytest-labs-cpu:
+    name: JAX CPU float64 & M09 Golden Exemplar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Sync locked environment
+        run: uv sync --frozen --extra lab --extra dev
+
+      - name: Run dpp_core, scaffolder, and M09 tests
+        run: |
+          uv run --frozen pytest -v \
+            tests/test_scaffold_module.py \
+            tests/test_dpp_core.py \
+            tests/test_m09_assessments.py \
+            modules/M09-lrd-heavy-tails-variance-trap/tests/test_m09.py

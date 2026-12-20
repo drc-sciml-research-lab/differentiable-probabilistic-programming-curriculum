@@ -1,0 +1,869 @@
+{
+  "schema_version": "1.0.0",
+  "curriculum_id": "drc-dpp-sciml-v1",
+  "title": "Differentiable & Probabilistic Programming for Fractional, Heavy-Tailed & Critical Dynamics",
+  "status": "draft",
+  "canonical_format": "yaml",
+  "compiled_json_artifact": "curriculum/dag.json",
+  "notation": {
+    "alpha": "Levy stability index in (0, 2]",
+    "H": "Self-similarity (Hurst) exponent in (0, 1)",
+    "p": "Integrability and fluctuation moment order, requiring p < alpha for finite moments",
+    "s": "Fractional Sobolev-Slobodeckij / Besov smoothness order, requiring s < H a.s.",
+    "beta": "Fractional calculus derivative order in (0, 1] (distinct from alpha)",
+    "d": "Memory parameter d = H - 1/alpha"
+  },
+  "execution_defaults": {
+    "stack": [
+      "jax",
+      "equinox",
+      "diffrax",
+      "numpyro",
+      "blackjax"
+    ],
+    "precision_policy": "float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification",
+    "reproducibility": "explicit PRNG key splitting, deterministic fixtures, recorded hardware/XLA metadata"
+  },
+  "hour_estimation_assumptions": "Assumes undergraduate calculus, linear algebra, probability, and Python fluency; ranges reflect self-paced study variance.",
+  "mastery_policy": {
+    "default_mcq_pass": 0.85,
+    "default_rubric_pass": 0.8,
+    "default_automated_tests": "100% required test suite pass (unit, gradient-check, convergence, calibration)",
+    "bypass_rule": "M0 diagnostic may waive selected reading blocks only; module mastery gates remain mandatory for certification unless formally challenged via M0+lab submission."
+  },
+  "certificate_tiers": [
+    {
+      "id": "foundations_micro",
+      "title": "Foundations Micro-Credential",
+      "credential_standard": "Open Badges 3.0 / W3C VC JSON-LD compatible",
+      "required_modules": [
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "capstone_rule": "none",
+      "estimated_hours": {
+        "min": 80,
+        "max": 100
+      },
+      "verification_mode": "local_sha256_manifest"
+    },
+    {
+      "id": "applied_practitioner_sciml",
+      "title": "Applied Practitioner — Differentiable SciML",
+      "credential_standard": "Open Badges 3.0 / W3C VC JSON-LD compatible",
+      "track_id": "sciml_modeling",
+      "required_modules": [
+        "M0",
+        "M2",
+        "M4",
+        "M6",
+        "M7",
+        "M8",
+        "M12"
+      ],
+      "capstone_rule": "must_pass:M12",
+      "estimated_hours": {
+        "min": 146,
+        "max": 180
+      },
+      "verification_mode": "local_sha256_manifest"
+    },
+    {
+      "id": "applied_practitioner_diagnostics",
+      "title": "Applied Practitioner — Regularity & Criticality Diagnostics",
+      "credential_standard": "Open Badges 3.0 / W3C VC JSON-LD compatible",
+      "track_id": "regularity_diagnostics",
+      "required_modules": [
+        "M0",
+        "M1",
+        "M3",
+        "M5",
+        "M9",
+        "M10",
+        "M11",
+        "M13"
+      ],
+      "capstone_rule": "must_pass:M13",
+      "estimated_hours": {
+        "min": 174,
+        "max": 212
+      },
+      "verification_mode": "local_sha256_manifest"
+    },
+    {
+      "id": "research_fellow",
+      "title": "Research Fellow — Fractional & Critical Neural Dynamics",
+      "credential_standard": "Open Badges 3.0 / W3C VC JSON-LD compatible",
+      "track_id": "full_research",
+      "required_modules": [
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11"
+      ],
+      "capstone_rule": "at_least_one_of:M12,M13",
+      "optional_endorsements": [
+        {
+          "id": "dual_capstone",
+          "rule": "all_of:M12,M13",
+          "total_estimated_hours": {
+            "min": 318,
+            "max": 388
+          }
+        }
+      ],
+      "estimated_hours": {
+        "min": 278,
+        "max": 338
+      },
+      "verification_mode": "local_sha256_manifest",
+      "extra_requirements": [
+        "blind_synthetic_recovery_audit",
+        "negative_result_and_limitation_statement"
+      ]
+    }
+  ],
+  "tracks": {
+    "full_research": {
+      "title": "Full Theory-to-Code Research Track",
+      "modules": [
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "required_core": [
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11"
+      ],
+      "capstone_choice": [
+        "M12",
+        "M13"
+      ],
+      "estimated_hours_single_capstone": {
+        "min": 278,
+        "max": 338
+      },
+      "estimated_hours_both_capstones": {
+        "min": 318,
+        "max": 388
+      },
+      "prereq_overrides": {}
+    },
+    "sciml_modeling": {
+      "title": "SciML & Differentiable Modeling Track",
+      "modules": [
+        "M0",
+        "M2",
+        "M4",
+        "M6",
+        "M7",
+        "M8",
+        "M12"
+      ],
+      "optional_primers": [
+        "M1",
+        "M5"
+      ],
+      "estimated_hours": {
+        "min": 146,
+        "max": 180
+      },
+      "prereq_overrides": {
+        "M6": {
+          "waived_hard": [
+            "M5"
+          ],
+          "replaced_by_artifact": "primer:M5_distributional_and_alpha_stable_quickstart"
+        },
+        "M7": {
+          "waived_hard": [
+            "M5"
+          ],
+          "replaced_by_artifact": "primer:M5_stochastic_memory_and_fbm_quickstart"
+        },
+        "M12": {
+          "waived_hard": [
+            "M11"
+          ],
+          "replaced_by_hard": [
+            "M6",
+            "M8"
+          ],
+          "note": "Track-scoped capstone focuses on differentiable solver engineering and calibration without requiring the full M10/M11 criticality inverse-problem sequence."
+        }
+      }
+    },
+    "regularity_diagnostics": {
+      "title": "Regularity & Criticality Diagnostics Track",
+      "modules": [
+        "M0",
+        "M1",
+        "M3",
+        "M5",
+        "M9",
+        "M10",
+        "M11",
+        "M13"
+      ],
+      "estimated_hours": {
+        "min": 174,
+        "max": 212
+      },
+      "prereq_overrides": {
+        "M10": {
+          "waived_hard": [
+            "M8"
+          ],
+          "replaced_by_artifact": "dpp_core.simulators.phantom_brain_wrapper"
+        },
+        "M11": {
+          "waived_hard": [
+            "M6"
+          ],
+          "replaced_by_artifact": "dpp_core.inference.prewrapped_sbi_harness"
+        }
+      }
+    }
+  },
+  "modules": [
+    {
+      "id": "M0",
+      "slug": "entry-diagnostic",
+      "title": "Entry Diagnostic & Calibration",
+      "depth": 0,
+      "tier": "entry",
+      "hours": {
+        "min": 2,
+        "max": 4
+      },
+      "prerequisites": {
+        "hard": [],
+        "soft": []
+      },
+      "tracks": [
+        "full_research",
+        "sciml_modeling",
+        "regularity_diagnostics"
+      ],
+      "deliverable": {
+        "kind": "diagnostic",
+        "artifact": "Distractor-mapped remediation profile routing learners to M1, M2, or both",
+        "stack": [
+          "python",
+          "numpy"
+        ]
+      },
+      "mastery_gate": {
+        "mcq_min_score": 0.75,
+        "coding_checks": [
+          "array_broadcasting",
+          "eigendecomposition_sanity"
+        ],
+        "rubric_min_score": null,
+        "gate_artifacts": [
+          "diagnostic_report.json"
+        ]
+      }
+    },
+    {
+      "id": "M1",
+      "slug": "measure-lp-foundations",
+      "title": "Measure, Integration & L^p Foundations",
+      "depth": 1,
+      "tier": "foundations",
+      "hours": {
+        "min": 18,
+        "max": 22
+      },
+      "prerequisites": {
+        "hard": [
+          "M0"
+        ],
+        "soft": []
+      },
+      "tracks": [
+        "full_research",
+        "regularity_diagnostics"
+      ],
+      "theory_gates": [
+        "tonelli_layer_cake_moment_boundary: p < alpha"
+      ],
+      "deliverable": {
+        "kind": "jax_lab",
+        "artifact": "Pure-JAX float64 Gil-Pelaez / FFT characteristic-function inverter (Cauchy alpha=1 vs Gaussian alpha=2)",
+        "stack": [
+          "jax"
+        ]
+      },
+      "mastery_gate": {
+        "mcq_min_score": 0.85,
+        "short_answer_rubric_min": 0.8,
+        "required_proof_check": "moment_divergence_for_p_ge_alpha",
+        "automated_tests": [
+          "cf_inversion_accuracy_tol",
+          "tail_exponent_sanity",
+          "float64_guard"
+        ]
+      }
+    },
+    {
+      "id": "M2",
+      "slug": "jax-autodiff",
+      "title": "Functional-Pure Computing, JAX & Automatic Differentiation",
+      "depth": 1,
+      "tier": "foundations",
+      "hours": {
+        "min": 16,
+        "max": 20
+      },
+      "prerequisites": {
+        "hard": [
+          "M0"
+        ],
+        "soft": []
+      },
+      "tracks": [
+        "full_research",
+        "sciml_modeling"
+      ],
+      "deliverable": {
+        "kind": "jax_library_module",
+        "artifact": "Equinox damped fixed-point solver with custom VJP (IFT) and XLA memory/latency micro-benchmark",
+        "stack": [
+          "jax",
+          "equinox"
+        ]
+      },
+      "mastery_gate": {
+        "mcq_min_score": 0.85,
+        "short_answer_rubric_min": 0.8,
+        "automated_tests": [
+          "custom_vjp_vs_complex_step_gradcheck",
+          "jit_recompilation_count",
+          "prng_determinism"
+        ]
+      }
+    },
+    {
+      "id": "M3",
+      "slug": "functional-analysis-besov",
+      "title": "Functional Analysis, Operators & Regularity Spaces",
+      "depth": 2,
+      "tier": "foundations",
+      "hours": {
+        "min": 24,
+        "max": 30
+      },
+      "prerequisites": {
+        "hard": [
+          "M1"
+        ],
+        "soft": []
+      },
+      "tracks": [
+        "full_research",
+        "regularity_diagnostics"
+      ],
+      "theory_gates": [
+        "quasi_banach_geometry_p_lt_1",
+        "gagliardo_and_besov_wavelet_norm_equivalence"
+      ],
+      "deliverable": {
+        "kind": "jax_lab",
+        "artifact": "Discrete wavelet filter bank (lax.conv_general_dilated) estimating empirical B^s_{p,q} norms and W^{s,p} seminorms",
+        "stack": [
+          "jax"
+        ]
+      },
+      "mastery_gate": {
+        "mcq_min_score": 0.85,
+        "short_answer_rubric_min": 0.8,
+        "automated_tests": [
+          "weierstrass_regularity_slope",
+          "piecewise_smooth_norm_bound",
+          "parseval_l2_sanity"
+        ]
+      }
+    },
+    {
+      "id": "M4",
+      "slug": "numerical-stiff-neural-odes",
+      "title": "Numerical Analysis, Stiff Solvers & Differentiable ODEs",
+      "depth": 2,
+      "tier": "foundations",
+      "hours": {
+        "min": 20,
+        "max": 24
+      },
+      "prerequisites": {
+        "hard": [
+          "M2"
+        ],
+        "soft": [
+          {
+            "id": "M3",
+            "relation": "corequisite",
+            "rationale": "Operator spectrum and semigroup stability inform stiff solver A-/L-stability intuition"
+          }
+        ]
+      },
+      "tracks": [
+        "full_research",
+        "sciml_modeling"
+      ],
+      "deliverable": {
+        "kind": "benchmark_lab",
+        "artifact": "Diffrax stiff-ODE lab comparing BacksolveAdjoint, RecursiveCheckpointAdjoint, and ImplicitAdjoint on bias, stability, and peak memory",
+        "stack": [
+          "jax",
+          "equinox",
+          "diffrax"
+        ]
+      },
+      "mastery_gate": {
+        "mcq_min_score": 0.85,
+        "short_answer_rubric_min": 0.8,
+        "automated_tests": [
+          "convergence_order_verification",
+          "adjoint_gradient_bias_bound",
+          "stiff_stability_regime"
+        ]
+      }
+    },
+    {
+      "id": "M5",
+      "slug": "stochastic-levy-lfsm",
+      "title": "Stochastic Processes, Levy/alpha-Stable Laws & LFSM",
+      "depth": 3,
+      "tier": "core_theory",
+      "hours": {
+        "min": 24,
+        "max": 28
+      },
+      "prerequisites": {
+        "hard": [
+          "M3"
+        ],
+        "soft": []
+      },
+      "tracks": [
+        "full_research",
+        "regularity_diagnostics"
+      ],
+      "theory_gates": [
+        "sample_path_regularity_s_lt_H_under_p_lt_alpha",
+        "flom_and_codifference_well_posedness"
+      ],
+      "deliverable": {
+        "kind": "jax_library_module",
+        "artifact": "Pure-JAX fBm (Davies-Harte), Chambers-Mallows-Stuck alpha-stable sampler, and FFT-based LFSM generator",
+        "stack": [
+          "jax"
+        ]
+      },
+      "mastery_gate": {
+        "mcq_min_score": 0.85,
+        "short_answer_rubric_min": 0.8,
+        "required_proof_check": "lfsm_gagliardo_finiteness_iff_s_lt_H_and_p_lt_alpha",
+        "automated_tests": [
+          "cms_ks_or_ecf_gof",
+          "fbm_covariance_exactness",
+          "flom_stability_vs_divergence"
+        ]
+      }
+    },
+    {
+      "id": "M6",
+      "slug": "probabilistic-programming-sbi",
+      "title": "Differentiable Probabilistic Programming & Inference",
+      "depth": 4,
+      "tier": "core_theory",
+      "hours": {
+        "min": 22,
+        "max": 26
+      },
+      "prerequisites": {
+        "hard": [
+          "M2",
+          "M5"
+        ],
+        "soft": []
+      },
+      "tracks": [
+        "full_research",
+        "sciml_modeling"
+      ],
+      "deliverable": {
+        "kind": "benchmark_lab",
+        "artifact": "NumPyro + BlackJAX/SBI benchmark comparing NUTS, SMC, SVI, and NPE on light- vs heavy-tailed hierarchical models with SBC histograms",
+        "stack": [
+          "jax",
+          "numpyro",
+          "blackjax"
+        ]
+      },
+      "mastery_gate": {
+        "mcq_min_score": 0.85,
+        "short_answer_rubric_min": 0.8,
+        "automated_tests": [
+          "sbc_uniformity_check",
+          "heavy_tail_ergodicity_diagnostic",
+          "elbo_gradient_estimator_check"
+        ]
+      }
+    },
+    {
+      "id": "M7",
+      "slug": "fractional-calculus-spectral",
+      "title": "Fractional Calculus, Memory Kernels & Spectral Methods",
+      "depth": 4,
+      "tier": "core_theory",
+      "hours": {
+        "min": 22,
+        "max": 28
+      },
+      "prerequisites": {
+        "hard": [
+          "M4",
+          "M5"
+        ],
+        "soft": []
+      },
+      "tracks": [
+        "full_research",
+        "sciml_modeling"
+      ],
+      "theory_gates": [
+        "gl_binomial_algebraic_decay_and_toeplitz_fft_complexity"
+      ],
+      "deliverable": {
+        "kind": "jax_library_module",
+        "artifact": "RL, Caputo L1, and GL Toeplitz-FFT fractional operator suite with custom reverse-correlation VJP",
+        "stack": [
+          "jax"
+        ]
+      },
+      "mastery_gate": {
+        "mcq_min_score": 0.85,
+        "short_answer_rubric_min": 0.8,
+        "automated_tests": [
+          "mittag_leffler_exact_recovery",
+          "fft_vs_direct_o_n2_equivalence",
+          "custom_vjp_gradcheck",
+          "initial_singularity_order_report"
+        ]
+      }
+    },
+    {
+      "id": "M8",
+      "slug": "neural-sdes-levy-fnodes",
+      "title": "Neural SDEs, CDEs, Levy-SDEs & Fractional Neural Models",
+      "depth": 5,
+      "tier": "convergence",
+      "hours": {
+        "min": 24,
+        "max": 28
+      },
+      "prerequisites": {
+        "hard": [
+          "M7"
+        ],
+        "soft": [
+          {
+            "id": "M6",
+            "relation": "recommended_prior",
+            "rationale": "VI/SBI context supports uncertainty-aware stochastic training objectives"
+          }
+        ]
+      },
+      "tracks": [
+        "full_research",
+        "sciml_modeling"
+      ],
+      "deliverable": {
+        "kind": "mini_research_project",
+        "artifact": "Equinox + Diffrax ablation comparing Neural SDE, Levy-driven SDE, and Caputo fNODE on anomalous-diffusion data with ECF/FLOM losses",
+        "stack": [
+          "jax",
+          "equinox",
+          "diffrax"
+        ]
+      },
+      "mastery_gate": {
+        "mcq_min_score": 0.85,
+        "rubric_min_score": 0.8,
+        "automated_tests": [
+          "strong_weak_order_sanity",
+          "jump_girsanov_guard",
+          "ecf_flom_loss_finite_grad_alpha_lt_2"
+        ]
+      }
+    },
+    {
+      "id": "M9",
+      "slug": "lrd-heavy-tails-variance-trap",
+      "title": "Long-Range Dependence, Heavy Tails & The Variance Trap",
+      "depth": 4,
+      "tier": "convergence",
+      "hours": {
+        "min": 22,
+        "max": 26
+      },
+      "prerequisites": {
+        "hard": [
+          "M5"
+        ],
+        "soft": []
+      },
+      "tracks": [
+        "full_research",
+        "regularity_diagnostics"
+      ],
+      "theory_gates": [
+        "mfdfa_heavy_tail_crossover: h(q) = H - 1/alpha + 1/q for q > alpha"
+      ],
+      "deliverable": {
+        "kind": "benchmark_lab",
+        "artifact": "vmap-vectorised JAX benchmark heatmap scoring classical, wavelet, Besov/FLOM, and neural estimators across pure, trended, outlier, and (H, alpha) LFSM grids",
+        "stack": [
+          "jax",
+          "equinox"
+        ]
+      },
+      "mastery_gate": {
+        "mcq_min_score": 0.85,
+        "short_answer_rubric_min": 0.8,
+        "required_proof_check": "mfdfa_crossover_and_d_vs_H_separation",
+        "automated_tests": [
+          "fgn_unbiased_recovery",
+          "iid_alpha_stable_false_lrd_flag",
+          "reproducible_grid_checksum"
+        ]
+      }
+    },
+    {
+      "id": "M10",
+      "slug": "statistical-physics-criticality",
+      "title": "Statistical Physics, Criticality & Neural Dynamics",
+      "depth": 6,
+      "tier": "applied_and_inverse",
+      "hours": {
+        "min": 24,
+        "max": 28
+      },
+      "prerequisites": {
+        "hard": [
+          "M8",
+          "M9"
+        ],
+        "soft": []
+      },
+      "tracks": [
+        "full_research",
+        "regularity_diagnostics"
+      ],
+      "deliverable": {
+        "kind": "mini_research_project",
+        "artifact": "Criticality-tunable phantom-brain simulator parameterised by (sigma, beta, alpha) with CSN power-law and Besov/FLOM mimicry audit",
+        "stack": [
+          "jax",
+          "equinox",
+          "diffrax"
+        ]
+      },
+      "mastery_gate": {
+        "mcq_min_score": 0.85,
+        "rubric_min_score": 0.8,
+        "automated_tests": [
+          "branching_critical_point_sanity",
+          "csn_null_rejection_test",
+          "subsampling_bias_reproduction"
+        ]
+      }
+    },
+    {
+      "id": "M11",
+      "slug": "inverse-problems-identifiability",
+      "title": "Inverse Problems, Identifiability & Scientific Validation",
+      "depth": 7,
+      "tier": "applied_and_inverse",
+      "hours": {
+        "min": 20,
+        "max": 24
+      },
+      "prerequisites": {
+        "hard": [
+          "M6",
+          "M10"
+        ],
+        "soft": []
+      },
+      "tracks": [
+        "full_research",
+        "regularity_diagnostics"
+      ],
+      "deliverable": {
+        "kind": "mini_research_project",
+        "artifact": "End-to-end Bayesian/SBI inversion recovering (sigma, H, alpha) from noisy synthetic neural recordings with SBC and non-identifiability ridge maps",
+        "stack": [
+          "jax",
+          "numpyro",
+          "blackjax"
+        ]
+      },
+      "mastery_gate": {
+        "mcq_min_score": 0.85,
+        "rubric_min_score": 0.8,
+        "automated_tests": [
+          "sbc_coverage_gate",
+          "profile_likelihood_ridge_check",
+          "blind_holdout_recovery"
+        ]
+      }
+    },
+    {
+      "id": "M12",
+      "slug": "capstone-neural-dynamics-engine",
+      "title": "Capstone A: Fractional & Heavy-Tailed Neural Dynamics Engine",
+      "depth": 8,
+      "tier": "capstone",
+      "hours": {
+        "min": 40,
+        "max": 50
+      },
+      "prerequisites": {
+        "hard": [
+          "M11"
+        ],
+        "soft": [
+          {
+            "id": "M8",
+            "relation": "recommended_prior",
+            "rationale": "Direct technical continuity for custom spectral/stochastic solver engineering"
+          }
+        ]
+      },
+      "tracks": [
+        "full_research",
+        "sciml_modeling"
+      ],
+      "deliverable": {
+        "kind": "capstone_package_and_paper",
+        "artifact": "Open-source JAX fNODE/fSDE or Levy-SDE engine + automated benchmark/test suite + 6-8 page technical paper",
+        "stack": [
+          "jax",
+          "equinox",
+          "diffrax"
+        ]
+      },
+      "mastery_gate": {
+        "rubric_min_score": 0.85,
+        "required_reviews": [
+          "self_audit",
+          "independent_or_panel_rubric_review"
+        ],
+        "automated_tests": [
+          "full_ci_pass",
+          "reproducible_paper_figures",
+          "gradient_and_stability_suite"
+        ],
+        "required_sections": [
+          "convergence_and_stability_analysis",
+          "uncertainty_calibration",
+          "limitations_and_negative_results"
+        ]
+      }
+    },
+    {
+      "id": "M13",
+      "slug": "capstone-dependency-atlas",
+      "title": "Capstone B: Dependency Atlas & Criticality Regime Monograph",
+      "depth": 8,
+      "tier": "capstone",
+      "hours": {
+        "min": 40,
+        "max": 50
+      },
+      "prerequisites": {
+        "hard": [
+          "M11"
+        ],
+        "soft": [
+          {
+            "id": "M9",
+            "relation": "recommended_prior",
+            "rationale": "Direct methodological continuity for heavy-tail variance-trap diagnostics and benchmark atlas construction"
+          },
+          {
+            "id": "M10",
+            "relation": "recommended_prior",
+            "rationale": "Provides the criticality-vs-mimicry experimental taxonomy synthesized in the monograph"
+          }
+        ]
+      },
+      "tracks": [
+        "full_research",
+        "regularity_diagnostics"
+      ],
+      "deliverable": {
+        "kind": "capstone_monograph",
+        "artifact": "Reproducible Dependency Atlas & Criticality Regime Monograph benchmarking classical, wavelet, Besov/FLOM, and neural estimators with SBC and blind recovery audits",
+        "stack": [
+          "jax",
+          "equinox",
+          "numpyro",
+          "blackjax"
+        ]
+      },
+      "mastery_gate": {
+        "rubric_min_score": 0.85,
+        "required_reviews": [
+          "self_audit",
+          "independent_or_panel_rubric_review"
+        ],
+        "automated_tests": [
+          "full_ci_pass",
+          "reproducible_atlas_checksums",
+          "blind_synthetic_recovery_audit"
+        ],
+        "required_sections": [
+          "moment_and_regularity_regime_map",
+          "identifiability_and_mimicry_audit",
+          "limitations_and_negative_results"
+        ]
+      }
+    }
+  ]
+}

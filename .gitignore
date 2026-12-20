@@ -12,6 +12,9 @@ venv/
 build/
 dist/
 site/
+_site/
+.quarto/
+cert_out/
 *.egg-info/
 data/raw/*
 !data/raw/.gitkeep

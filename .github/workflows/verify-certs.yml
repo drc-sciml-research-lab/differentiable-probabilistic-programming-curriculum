@@ -1,0 +1,59 @@
+name: Verify Certificates
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/dpp_cert/**"
+      - "scripts/verify_certificate.py"
+      - "curriculum/dag.json"
+      - "curriculum/schemas/open_badge_v3.schema.json"
+      - "tests/test_dpp_cert.py"
+      - ".github/workflows/verify-certs.yml"
+      - "pyproject.toml"
+      - "uv.lock"
+  pull_request:
+    paths:
+      - "src/dpp_cert/**"
+      - "scripts/verify_certificate.py"
+      - "curriculum/dag.json"
+      - "curriculum/schemas/open_badge_v3.schema.json"
+      - "tests/test_dpp_cert.py"
+      - ".github/workflows/verify-certs.yml"
+      - "pyproject.toml"
+      - "uv.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-certs-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  verify-certs:
+    name: Open Badges 3.0 Schema & SHA-256 PDF Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Sync locked environment (core + dev, no JAX required)
+        run: uv sync --frozen --extra dev
+
+      - name: Run dpp_cert pytest suite
+        run: uv run --frozen pytest -v tests/test_dpp_cert.py
+
+      - name: Dry-run certificate issuance and offline verification
+        run: uv run --frozen python scripts/verify_certificate.py --dry-run-issue --dag curriculum/dag.json

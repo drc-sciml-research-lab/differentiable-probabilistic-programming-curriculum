@@ -1,0 +1,20 @@
+# Overview {.unnumbered}
+
+This Quarto documentation site publishes the architecture, grounded audit, multi-track literature synthesis, 14-module curriculum blueprint, and Open Badges 3.0 certificate specification for **Differentiable & Probabilistic Programming for Fractional, Heavy-Tailed & Critical Dynamics**.
+
+- Canonical DAG manifest: `curriculum/dag.yaml` (compiled mirror: `curriculum/dag.json`)
+- Architectural Decision Records: `adr/0001`–`adr/0004`
+- Golden exemplar module: `modules/M09-lrd-heavy-tails-variance-trap/`
+- Interactive workbooks: **Marimo** `.py` modules run locally via `uv` (`JAX_ENABLE_X64=1`)
+- Initial pre-audit scaffold: preserved in git commit `4ada454c`
+
+## Core Notation
+
+| Symbol | Meaning | Boundary / Caveat |
+| :--- | :--- | :--- |
+| $\alpha \in (0, 2]$ | Lévy stability index (Nolan $S^0$) | $\mathbb{E}[\|X\|^p] < \infty \iff p < \alpha$; variance infinite for $\alpha < 2$ |
+| $H \in (0, 1)$ | Self-similarity (Hurst) exponent | Distinct from memory parameter $d$ when $\alpha < 2$ |
+| $d = H - 1/\alpha$ | Memory parameter of LFSM | $d = 0 \implies$ i.i.d. $\alpha$-stable increments (no LRD!) |
+| $p$ | Moment / Besov integrability order | Requires $p < \alpha$; quasi-Banach geometry when $p < 1$ |
+| $s$ | Fractional Sobolev / Besov smoothness | Sample paths lie in $B^s_{p,q}$ for $s < H$ a.s. under $p < \alpha$ |
+| $\beta \in (0, 1]$ | Fractional calculus derivative order | Kept distinct from stability index $\alpha$ |

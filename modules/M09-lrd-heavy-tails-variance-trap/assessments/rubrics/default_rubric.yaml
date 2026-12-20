@@ -1,0 +1,33 @@
+# Self/peer grading rubric for M9 (validated against curriculum/schemas/rubric.schema.json).
+module_id: M9
+rubric_id: M9-default-rubric
+schema_ref: ../../../curriculum/schemas/rubric.schema.json
+status: active
+min_weighted_score: 0.8
+required_reviews:
+- self_audit
+required_sections:
+- problem_statement_and_hypotheses
+- mathematical_and_numerical_setup
+- experimental_design_and_reproducibility
+- results_and_calibration_audit
+- limitations_and_negative_results
+calibrated_exemplars_ref: assessments/rubrics/calibrated_exemplars.md
+scale:
+  '0': Missing, incorrect, or unsupported claims.
+  '1': Partially correct with material mathematical, numerical, or assumption gaps.
+  '2': Correct core result with minor omissions or incomplete edge-case checks.
+  '3': Rigorous, reproducible, edge-case verified, and clearly documented.
+criteria:
+- id: mathematical_rigour
+  weight: 0.35
+  description: Assumptions (p < alpha, d = H - 1/alpha, quasi-Banach p < 1), MF-DFA crossover derivation, and edge cases are stated accurately.
+- id: numerical_and_code_correctness
+  weight: 0.3
+  description: Pure-JAX float64 implementation passes all automated tests (fGn recovery, false-LRD flag, crossover, trend invariance, AD grad check, grid checksum).
+- id: uncertainty_and_failure_audit
+  weight: 0.2
+  description: Explicitly diagnoses variance trap, spurious multifractality, outlier/trend biases, and finite-sample estimation limits (including negative results).
+- id: reproducibility_and_clarity
+  weight: 0.15
+  description: Deterministic typed PRNG keys, Nolan S^0 documentation, hardware/JAX version log, and concise publication-grade plots/exposition.

@@ -1,0 +1,27 @@
+project:
+  type: book
+  output-dir: _site
+
+book:
+  title: "Differentiable & Probabilistic Programming"
+  subtitle: "Fractional, Heavy-Tailed & Critical Dynamics — Research-Grade Curriculum"
+  author: "Davian Chin / DRC SciML Research Lab"
+  date: "2026-12-20"
+  chapters:
+    - index.qmd
+    - audit-and-gap-matrix.md
+    - research-synthesis.md
+    - curriculum-blueprint.md
+    - certificate-spec.md
+
+bibliography: ../resources/bibliography.bib
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    html-math-method: katex
+  typst:
+    toc: true

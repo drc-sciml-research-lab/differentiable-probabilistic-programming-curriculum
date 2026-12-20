@@ -1,0 +1,81 @@
+# Short-answer, proof, and "spot the flaw" prompts for M9.
+# Full worked reference solutions live in the separate private companion repository.
+module_id: M9
+status: active
+min_rubric_score: 0.8
+items:
+- id: M9-SA-001
+  kind: derivation_proof
+  status: active
+  objective_ref: M9-LO1
+  prompt: |
+    Prove (with complete scaling steps) that for a symmetric alpha-stable LFSM with
+    self-similarity H in (0, 1), stability alpha in (0, 2], and memory d = H - 1/alpha,
+    the MF-DFA fluctuation exponent obeys:
+      h(q) = H               for 0 <= q <= alpha,
+      h(q) = H - 1/alpha + 1/q = d + 1/q   for q > alpha.
+    Then prove why randomly permuting the increment series isolates d = H_orig - H_shuffled.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: mfdfa_crossover_and_d_vs_H_separation
+  solution_location: private-companion-repo
+  key_elements:
+  - States finite-moment boundary E[|X|^q] < inf iff q < alpha via tail/layer-cake integration.
+  - Handles q = 0 continuously via E[|log F(nu,1)|] < inf for all alpha > 0.
+  - Identifies extreme-value jump dominance M_N ~ N^(1/alpha) and window response s^d * M_N for q > alpha.
+  - Derives F_q(s) ~ (s/N)^(1/q) * s^(H - 1/alpha) * N^(1/alpha) => slope H - 1/alpha + 1/q.
+  - Explains that random permutation kills memory (d -> 0) while keeping marginal alpha-stable tails (H_shuf -> 1/alpha).
+- id: M9-SA-002
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M9-LO2
+  prompt: |
+    A preprint reports EEG amplitude-envelope DFA-1 results claiming: "We observed
+    h(2) = 0.52 with narrow Gaussian OLS confidence intervals (+/- 0.01), proving
+    near-memoryless dynamics; however, MF-DFA gave h(0.5) = 0.79 and h(4) = 0.27,
+    proving the cortex operates in a multifractal cascade."
+    Identify at least THREE distinct statistical flaws in this claim and specify the
+    exact JAX/diagnostic tests needed to refute or confirm it.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Flags infinite-variance variance trap: h(2) ~ 0.5 and h(4) ~ 0.25 are consistent with i.i.d. alpha ~ 1.27 stable noise (1/1.27 ~ 0.79).
+  - Flags invalid Gaussian OLS confidence intervals under alpha < 2 (non-Gaussian stable limit laws, Mikosch et al. 1995).
+  - Flags failure to run random-shuffle null / log-absolute wavelet estimator to separate d from 1/alpha.
+  - Recommends checking non-stationarity / additive polynomial trends (db3 vs Haar) and reporting (H, alpha, d) jointly.
+- id: M9-SA-003
+  kind: spot_the_flaw
+  status: active
+  objective_ref: M9-LO5
+  prompt: |
+    A colleague implements `sample_lfsn_fft` in JAX float32 using grid `u = jnp.arange(K) / mesh`,
+    Nolan S^1 sampling with `tan(pi * alpha / 2)`, and a single `jnp.where(alpha == 1, eq1, neq1)`.
+    When differentiating a loss with respect to `(H, alpha)` at `(H=0.7, alpha=1.0)`, gradients
+    return `NaN` even though forward passes look finite at `alpha=1.2`.
+    Diagnose all three numerical bugs and provide exact fixes.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Identifies u=0 singularity in u^d when d = H - 1/alpha < 0 (fix: midpoint grid u = (j+0.5)/mesh + mask on u-1 > 0).
+  - Identifies S^1 discontinuity at alpha = 1 (fix: Nolan S^0 parameterization).
+  - Identifies JAX jnp.where inactive-branch 0 * NaN gradient leak (fix: double-where masking alpha_safe = jnp.where(is_one, 1.5, alpha)).
+  - Notes ADR-0003 float64 requirement (JAX_ENABLE_X64=1) for reliable scaling slopes and gradient verification.
+- id: M9-SA-004
+  kind: derivation_and_modeling
+  status: active
+  objective_ref: M9-LO4
+  prompt: |
+    Compare the practical bias-variance trade-off of (a) L^2 DFA-1, (b) db3 log-absolute
+    wavelet regression, and (c) Besov/FLOM wavelet norms at p = 0.5 across:
+    (i) clean Gaussian fGn (H=0.75, alpha=2),
+    (ii) LFSM (H=0.80, alpha=1.4) + linear trend, and
+    (iii) pure i.i.d. alpha = 1.2 stable noise + 1% large additive outliers.
+    Predict which estimator wins in each regime and justify mathematically.
+  rubric_ref: assessments/rubrics/default_rubric.yaml
+  required_proof_check: null
+  solution_location: private-companion-repo
+  key_elements:
+  - Regime (i): DFA-1 and db3/FLOM all unbiased; Gaussian L^2 achieves lowest asymptotic variance.
+  - Regime (ii): DFA-1 severely biased to d + 0.5 ~ 0.586; both db3 log-abs and FLOM p=0.5 < 1.4 recover H=0.80 unbiasedly and kill the linear trend (3 vanishing moments).
+  - Regime (iii): DFA-1 gives h(2) ~ 0.5 (blind to heavy tail); log-abs/FLOM p=0.5 recover H ~ 1/1.2 ~ 0.833; shuffle check gives d ~ 0 flagging false LRD. Explains outlier resistance of log-abs/FLOM vs L^2.

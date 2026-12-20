@@ -1,0 +1,78 @@
+# Golden exemplar module metadata for M9 (canonical DAG edges/hours live in curriculum/dag.yaml).
+module_schema_version: '1.0.0'
+curriculum_id: drc-dpp-sciml-v1
+curriculum_schema_version: 1.0.0
+id: M9
+slug: lrd-heavy-tails-variance-trap
+directory: M09-lrd-heavy-tails-variance-trap
+title: Long-Range Dependence, Heavy Tails & The Variance Trap
+depth: 4
+tier: convergence
+status: golden_exemplar
+hours:
+  min: 22
+  max: 26
+tracks:
+- full_research
+- regularity_diagnostics
+prerequisites:
+  hard:
+  - M5
+  soft: []
+track_prereq_overrides: {}
+theory_gates:
+- 'mfdfa_heavy_tail_crossover: h(q) = H - 1/alpha + 1/q for q > alpha'
+deliverable:
+  kind: benchmark_lab
+  artifact: vmap-vectorised JAX benchmark heatmap scoring classical, wavelet, Besov/FLOM, and neural
+    estimators across pure, trended, outlier, and (H, alpha) LFSM grids
+  stack:
+  - jax
+  - equinox
+mastery_gate:
+  mcq_min_score: 0.85
+  short_answer_rubric_min: 0.8
+  required_proof_check: mfdfa_crossover_and_d_vs_H_separation
+  automated_tests:
+  - fgn_unbiased_recovery
+  - iid_alpha_stable_false_lrd_flag
+  - reproducible_grid_checksum
+pedagogy:
+  mode: productive_failure_primm_fading
+  entry_bypass: "Self-check Step 0 in workbooks/variance_trap_lab.py collapses foundational derivations for high-prior-knowledge learners."
+  retrieval_schedule_days: [1, 5, 21, 60]
+learning_objectives:
+- id: M9-LO1
+  verb: Derive
+  statement: Derive the exact MF-DFA / Besov-FLOM heavy-tail crossover h(q) = H (q <= alpha) and h(q) = H - 1/alpha + 1/q (q > alpha) for LFSM with memory d = H - 1/alpha.
+- id: M9-LO2
+  verb: Diagnose
+  statement: Diagnose spurious LRD and spurious Type-1 multifractality produced by L^2 DFA (q = 2) on i.i.d. alpha-stable noise via random increment shuffling.
+- id: M9-LO3
+  verb: Implement
+  statement: Implement pure-JAX float64, vmap-vectorised classical MF-DFA, Daubechies-3 log-absolute wavelet, and smooth Besov/FLOM estimators with finite gradients at alpha < 2.
+- id: M9-LO4
+  verb: Contrast
+  statement: Contrast estimator bias and variance under pure LFSM, linearly trended series, and additive heavy-tail outlier contamination.
+- id: M9-LO5
+  verb: Audit
+  statement: Audit estimator calibration reproducibly with explicit typed PRNG keys, Nolan S^0 parameterization, and deterministic grid checksums.
+runtime_limits:
+  precision_policy: float64 required for characteristic-function inversion, stiff ODEs, and Gagliardo/wavelet convergence tests; float32 permitted for neural ablations after verification
+  reproducibility_policy: explicit PRNG key splitting (jax.random.key), deterministic fixtures, recorded hardware/XLA metadata
+  max_notebook_runtime_seconds: 120
+  max_test_suite_seconds: 90
+  target_hardware: cpu
+  memory_limit_mb: 4096
+artifacts:
+  notes: notes/
+  workbooks: workbooks/variance_trap_lab.py
+  simulations: simulations/crossover_sweep.py
+  mcqs: assessments/mcqs.yaml
+  short_answer: assessments/short_answer.yaml
+  rubric: assessments/rubrics/default_rubric.yaml
+  calibrated_exemplars: assessments/rubrics/calibrated_exemplars.md
+  lab_starter: labs/starter/lab_stub.py
+  tests: tests/test_m09.py
+  project_brief: mini_project/README.md
+  report_template: mini_project/report_template.md

@@ -1,100 +1,75 @@
-# Differentiable and Probabilistic Programming
+# Differentiable & Probabilistic Programming for Fractional, Heavy-Tailed & Critical Dynamics
 
-**Theory, Algorithms, and Scientific Implementation with JAX and NumPyro**
+[![Validate Curriculum](https://img.shields.io/badge/DAG-6%2F6%20invariants-2ea44f)](curriculum/dag.yaml)
+[![Code License](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE-CODE)
+[![Content License](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-orange)](LICENSE-CONTENT)
 
-This repository is a curriculum spine for a research-facing learning guide on differentiable and probabilistic programming. It balances mathematical foundations, algorithmic understanding, practical implementation, Bayesian workflow, and scientific machine learning applications.
+A rigorous, local-first, research-grade course platform integrating **measure-theoretic and functional-analytic intuition**, **numerical stability & operator analysis**, **functionally pure JAX scientific computing**, and **heavy-tailed / fractional / critical neural dynamics**—designed for personal research mastery first and clean commercialisation readiness second.
 
-The primary implementation stack is **JAX** and **NumPyro**, with optional extensions using Optax, ArviZ, Equinox, Diffrax, BlackJAX, PyMC, Pyro, TensorFlow Probability, and Stan.
+> **Status:** Pass 1 architecture complete on `feat/v1-platform-redesign`. The canonical 14-module DAG (`M0`–`M13`), ADRs, research synthesis, blueprint, `dpp_core`, `dpp_cert`, and the **M09 golden exemplar** (`modules/M09-lrd-heavy-tails-variance-trap/`) are live and CI-verified. Remaining modules (`M00`–`M08`, `M10`–`M13`) are specified in the blueprint and ready to scaffold with `make scaffold-module` after golden exemplar review.
 
-## Repository purpose
+---
 
-This repo is designed to support three things:
+## Quick Start
 
-1. A structured written guide.
-2. Executable notebook laboratories.
-3. Reproducible curriculum metadata that can be validated and transformed into syllabuses, websites, checklists, or assessment plans.
-
-## High-level curriculum map
-
-| Part | Theme | Modules |
-|---|---|---|
-| P01 | Orientation and conceptual foundations | M01 |
-| P02 | JAX as a differentiable programming substrate | M02--M04 |
-| P03 | Generative modelling and NumPyro fundamentals | M05--M06 |
-| P04 | Inference algorithms and Bayesian workflow | M07--M11 |
-| P05 | Differentiable probabilistic ML and scientific models | M12--M15 |
-| P06 | Capstone and research practice | M16 |
-
-## Quick start
+Requires Python `3.10+` (`3.12` recommended) and [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
-# Create environment with conda/mamba
-mamba env create -f environment.yml
-mamba activate diffprobprog
+# 1. Install locked CPU JAX, Equinox, Diffrax, NumPyro, BlackJAX, Marimo, ReportLab & dev tools
+uv sync --extra lab --extra dev
 
-# Validate the curriculum metadata
-make validate
+# 2. Validate canonical DAG invariants, JSON sync drift, and validator test suite
+make ci
 
-# Run tests
-make test
+# 3. Run all tests (DAG, scaffolder, dpp_core, dpp_cert, M09 numerical & assessment checks)
+JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 uv run --frozen pytest -v
 
-# Build docs locally, if using MkDocs
-make docs
+# 4. Issue & offline-verify a synthetic Foundations Micro-Credential (OB 3.0 JSON-LD + PDF)
+uv run --frozen python scripts/verify_certificate.py --dry-run-issue --dag curriculum/dag.json
+
+# 5. Launch the M09 golden exemplar interactive Marimo workbook
+JAX_ENABLE_X64=1 uv run --frozen marimo edit modules/M09-lrd-heavy-tails-variance-trap/workbooks/variance_trap_lab.py
+
+# 6. Scaffold another module skeleton from curriculum/dag.yaml (dry-run preview)
+make scaffold-module ID=M5 DRY_RUN=1
 ```
 
-## Core directories
+Linux GPU users can add the optional CUDA extra: `uv sync --extra lab --extra dev --extra cuda12`.
 
-```text
-docs/          Written learning guide pages.
-curriculum/    Machine-readable curriculum metadata.
-schema/        JSON Schema definitions for curriculum validation.
-notebooks/     Jupyter notebooks for practical laboratories.
-labs/          Lab briefs and exercise specifications.
-projects/      Capstone and extension project templates.
-assessment/    Rubrics, grading schemas, and checklists.
-src/           Small helper package for data loading, plotting, and validation.
-tools/         Utility scripts.
-tests/         Automated checks for schema validity and broken paths.
-```
+---
 
-## Pedagogical pattern
+## Curriculum Overview (`curriculum/dag.yaml`)
 
-Each module should include:
+14 modules (`M0`–`M13`) across 3 tracks and 4 Open Badges 3.0–compatible certificate tiers:
 
-1. Conceptual motivation.
-2. Mathematical formulation.
-3. Algorithmic view.
-4. JAX or NumPyro implementation.
-5. Failure modes.
-6. Diagnostics.
-7. Extension exercise.
-8. Research connection.
+| Track | Modules | Estimated Hours | Certificate Tier |
+| :--- | :--- | :---: | :--- |
+| **`full_research`** | `M0`–`M11` + `M12` or `M13` *(or both)* | 278–338 h *(318–388 h dual)* | Research Fellow *(optional `dual_capstone`)* |
+| **`sciml_modeling`** | `M0`, `M2`, `M4`, `M6`, `M7`, `M8`, `M12` | 146–180 h | Applied Practitioner — Differentiable SciML |
+| **`regularity_diagnostics`** | `M0`, `M1`, `M3`, `M5`, `M9`, `M10`, `M11`, `M13` | 174–212 h | Applied Practitioner — Regularity & Criticality Diagnostics |
+| *Milestone micro-credential* | `M0`–`M4` | 80–100 h | Foundations Micro-Credential |
 
-## Curriculum metadata
+Canonical source of truth: [`curriculum/dag.yaml`](curriculum/dag.yaml) → compiled mirror [`curriculum/dag.json`](curriculum/dag.json) (enforced by [`scripts/validate_dag.py`](scripts/validate_dag.py)).
 
-The main curriculum metadata file is:
+---
 
-```text
-curriculum/index.yml
-```
+## First-Pass Deliverables & Navigation
 
-It is validated against:
+- **Audit & Gap Matrix:** [`docs/audit-and-gap-matrix.md`](docs/audit-and-gap-matrix.md) *(initial scaffold preserved in git commit `4ada454c`)*
+- **Multi-Track Research Synthesis (Tracks A–D):** [`docs/research-synthesis.md`](docs/research-synthesis.md) & [`resources/bibliography.bib`](resources/bibliography.bib)
+- **Curriculum & Assessment Blueprint (`M00`–`M13`):** [`docs/curriculum-blueprint.md`](docs/curriculum-blueprint.md)
+- **Verifiable Certificate Spec (OB 3.0 / W3C VC 2.0):** [`docs/certificate-spec.md`](docs/certificate-spec.md)
+- **Architectural Decision Records:**
+  - [`adr/0001-dag-manifest-single-source.md`](adr/0001-dag-manifest-single-source.md)
+  - [`adr/0002-workbook-runtime-choice.md`](adr/0002-workbook-runtime-choice.md)
+  - [`adr/0003-jax-precision-and-prng-policy.md`](adr/0003-jax-precision-and-prng-policy.md)
+  - [`adr/0004-mvp-vs-commercial-boundary.md`](adr/0004-mvp-vs-commercial-boundary.md)
+- **Golden Exemplar Module (`M09`):** [`modules/M09-lrd-heavy-tails-variance-trap/`](modules/M09-lrd-heavy-tails-variance-trap/)
+- **Shared Core & Certificate Packages:** [`src/dpp_core/`](src/dpp_core/) and [`src/dpp_cert/`](src/dpp_cert/)
 
-```text
-schema/curriculum.schema.json
-```
+---
 
-The metadata is intentionally explicit: each module records its prerequisites, learning outcomes, theory topics, practical topics, frameworks, labs, notebooks, and assessment deliverables.
+## Dual Licensing
 
-## Suggested authoring workflow
-
-1. Add or edit module metadata in `curriculum/index.yml`.
-2. Add the corresponding written lesson in `docs/modules/`.
-3. Add a lab brief in `labs/`.
-4. Add a notebook in `notebooks/`.
-5. Run `make validate`.
-6. Add tests or path checks if the module introduces new assets.
-
-## Licence
-
-This scaffold uses the MIT Licence by default. Replace it if the curriculum content should use a different licence, such as CC BY 4.0 for educational materials.
+- **Code** (`src/`, `scripts/`, `tests/`, `modules/*/labs/starter/`, `modules/*/simulations/`, `modules/*/tests/`, `Makefile`, CI workflows): **Apache-2.0** ([`LICENSE-CODE`](LICENSE-CODE)).
+- **Content** (`docs/`, `adr/`, `modules/*/notes/`, `modules/*/assessments/`, `modules/*/mini_project/`, `resources/curated/`): **CC BY-NC-SA 4.0** ([`LICENSE-CONTENT`](LICENSE-CONTENT)). Commercial licensing inquiries: Neuryte Learning Ltd / DRC SciML Research Lab.

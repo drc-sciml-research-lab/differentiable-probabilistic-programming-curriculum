@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drc-sciml-research-lab.github.io/differentiable-probabilistic-programming-curriculum/schemas/open_badge_v3.schema.json",
+  "title": "Open Badges 3.0 / W3C Verifiable Credential 2.0 Payload",
+  "description": "Schema aligned with 1EdTech Open Badges 3.0 Final Release (May 2024, context-3.0.3.json) and W3C Verifiable Credentials Data Model v2.0 (May 2025). Phase 1 omits cryptographic proof and anchors integrity via a separate local SHA-256 manifest; Phase 2+ adds W3C DataIntegrityProof (eddsa-rdfc-2022).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "@context",
+    "id",
+    "type",
+    "issuer",
+    "validFrom",
+    "credentialSubject"
+  ],
+  "properties": {
+    "@context": {
+      "type": "array",
+      "minItems": 2,
+      "prefixItems": [
+        { "const": "https://www.w3.org/ns/credentials/v2" },
+        { "const": "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json" }
+      ],
+      "items": {
+        "anyOf": [
+          { "type": "string", "minLength": 1 },
+          { "type": "object" }
+        ]
+      }
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 },
+      "allOf": [
+        { "contains": { "const": "VerifiableCredential" } },
+        { "contains": { "const": "OpenBadgeCredential" } }
+      ]
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "issuer": { "$ref": "#/$defs/profile" },
+    "validFrom": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "awardedDate": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "validUntil": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "credentialSubject": { "$ref": "#/$defs/achievementSubject" },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/evidence" }
+    },
+    "credentialStatus": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 }
+      }
+    },
+    "proof": {
+      "anyOf": [
+        { "$ref": "#/$defs/dataIntegrityProof" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/dataIntegrityProof" }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "type", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "array",
+          "contains": { "const": "Profile" },
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 1 }
+      }
+    },
+    "identifierEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "identityHash", "identityType", "hashed"],
+      "properties": {
+        "type": { "const": "IdentityObject" },
+        "identityHash": { "type": "string", "minLength": 1 },
+        "identityType": { "type": "string", "minLength": 1 },
+        "hashed": { "type": "boolean" },
+        "salt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "narrative": { "type": "string", "minLength": 1 }
+      },
+      "anyOf": [
+        { "required": ["id"] },
+        { "required": ["narrative"] }
+      ]
+    },
+    "achievement": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "type", "name", "description", "criteria"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "array",
+          "contains": { "const": "Achievement" },
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "achievementType": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "criteria": { "$ref": "#/$defs/criteria" },
+        "creator": { "$ref": "#/$defs/profile" }
+      }
+    },
+    "achievementSubject": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["type", "achievement"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "array",
+          "contains": { "const": "AchievementSubject" },
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "identifier": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/identifierEntry" }
+        },
+        "achievement": { "$ref": "#/$defs/achievement" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["type"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "array",
+          "contains": { "const": "Evidence" },
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "narrative": { "type": "string", "minLength": 1 },
+        "genre": { "type": "string", "minLength": 1 },
+        "audience": { "type": "string", "minLength": 1 }
+      }
+    },
+    "dataIntegrityProof": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["type", "cryptosuite", "proofPurpose", "verificationMethod", "proofValue"],
+      "properties": {
+        "type": { "const": "DataIntegrityProof" },
+        "cryptosuite": { "type": "string", "minLength": 1 },
+        "created": { "type": "string", "minLength": 1 },
+        "proofPurpose": { "type": "string", "minLength": 1 },
+        "verificationMethod": { "type": "string", "minLength": 1 },
+        "proofValue": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
